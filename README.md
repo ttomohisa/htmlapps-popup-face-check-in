@@ -49,7 +49,7 @@ Download the versioned `.html` file from [GitHub Releases](https://github.com/tt
 4. Copy `dist/index.html` wherever you need it.
 5. Open that single HTML file in a current browser.
 
-Python and Node.js are not required. The setup/build scripts use Windows PowerShell.
+Python and Node.js are not required. The setup/build scripts use Windows PowerShell. They keep the original SFace model and prepare a copy for development and distribution with duplicate inputs for fixed weights removed.
 
 ### Local development
 

@@ -52,7 +52,7 @@
       "assets": [
         {
           "key": "model",
-          "path": "assets/face_recognition_sface_2021dec_int8.onnx",
+          "path": "assets/face_recognition_sface_2021dec_int8.static.onnx",
           "mime": "application/octet-stream",
           "compression": "auto"
         }

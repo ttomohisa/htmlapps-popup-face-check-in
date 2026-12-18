@@ -27,7 +27,7 @@
 
 ## 4. Functional requirements
 
-- YuNet + SFace INT8をONNX Runtime Webで実行する。
+- YuNet + SFace INT8をONNX Runtime Webで実行する。SFaceの入力は画像データだけとし、固定の重みや既存の登録データとの互換性を維持する。
 - OpenCV.jsを使用せず、画像処理・顔位置合わせはCanvas / JavaScriptで行う。
 - 顔写真で登録した人は1〜3件の照合用データを保持し、最大一致度を人物スコアとする。
 - 保存期間は「今日だけ / ブラウザを閉じるまで / 手動で削除」。
@@ -67,7 +67,7 @@
 
 - 受付中のUIを推論で固めない。
 - カメラ推論は約0.8秒間隔。
-- 単一HTMLはgzip内包により実用的なサイズを維持する（v1.1.0の配布サイズは約13.5 MiB。実測値は `dist/build-size-report.json`）。
+- 単一HTMLはgzip内包により実用的なサイズを維持する（v1.1.1の配布サイズは約13.5 MiB。実測値は `dist/build-size-report.json`）。
 
 ## 9. Browser target
 

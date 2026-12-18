@@ -1,9 +1,9 @@
 {
   "app": "Pop-up Face Check-in",
-  "version": "1.1.0",
-  "builtAtUtc": "2026-11-28T17:35:59.7372678Z",
+  "version": "1.1.1",
+  "builtAtUtc": "2026-12-18T16:21:52.9672029Z",
   "output": "dist/index.html",
-  "outputBytes": 14158812,
+  "outputBytes": 14157762,
   "outputMiB": 13.5,
   "runtimeNetworkBlocked": true,
   "assets": [
@@ -33,9 +33,9 @@
     },
     {
       "label": "SFace INT8",
-      "rawBytes": 9896933,
-      "packedBytes": 6897317,
-      "gzipBytes": 6897317,
+      "rawBytes": 9890838,
+      "packedBytes": 6896386,
+      "gzipBytes": 6896386,
       "savingPercent": 30.3,
       "compression": "gzip"
     }

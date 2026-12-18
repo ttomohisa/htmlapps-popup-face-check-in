@@ -6,7 +6,7 @@ $required=@(
 'components\README.md','components\async-state.html','components\confirm-dialog.html','components\mobile-bottom-bar.html','components\popover-menu.html','components\setting-field.html','components\toast.html',
 'docs\ARCHITECTURE.md','docs\COMPONENTS.md','docs\COMPONENTS.ja.md','docs\DEPENDENCIES.md','docs\LLM_WORKFLOW.md','docs\LLM_WORKFLOW.ja.md',
 'examples\dependencies.dayjs.json','schemas\app-config.schema.json','schemas\dependencies.schema.json',
-'scripts\build-self-extract.ps1','scripts\check-repository.ps1','scripts\verify-self-extract.ps1','scripts\verify-standalone.ps1','src\index.template.html','assets\screenshot.png','assets\screenshot-mobile.png',
+'scripts\build-self-extract.ps1','scripts\check-repository.ps1','scripts\prepare-sface.ps1','scripts\verify-self-extract.ps1','scripts\verify-standalone.ps1','src\index.template.html','assets\screenshot.png','assets\screenshot-mobile.png',
 '.github\ISSUE_TEMPLATE\bug_report.yml','.github\ISSUE_TEMPLATE\config.yml','.github\ISSUE_TEMPLATE\feature_request.yml','.github\pull_request_template.md','.github\workflows\build-standalone.yml','.github\workflows\deploy-pages.yml'
 )
 foreach($relative in $required){if(-not(Test-Path(Join-Path $Root $relative))){throw "Required htmlapps-template path is missing: $relative"}}
