@@ -19,6 +19,8 @@ function setup() {
   h.context.console = { error() {} };
   h.context.performance = { now: (() => { let time = 0; return () => (time += 137); })() };
   h.context.self = { crossOriginIsolated: false };
+  h.context.URL = URL;
+  h.context.document.baseURI = 'http://localhost:8765/test/dev.html';
   h.run(`openDb=async()=>{}; purgeExpired=async()=>[]; resolveSession=async()=>{};
     loadPersistentPeople=async()=>[]; assetBytes=async()=>new Uint8Array();
     bindUi=()=>{}; openSessionDialog=()=>{};`);
@@ -28,6 +30,17 @@ function language(h, lang) { h.run(`lang='${lang}'; updateLang()`); }
 function engine(h, inputNames = ['input']) {
   h.context.window.ort = { env: { wasm: {} }, InferenceSession: { create: async () => ({ inputNames }) } };
 }
+
+test('ORT uses a document-relative absolute URL in development and embedded URLs in releases', async () => {
+  const h = setup();
+  engine(h);
+  await h.run('waitOrt()');
+  assert.equal(h.context.window.ort.env.wasm.wasmPaths, 'http://localhost:8765/test/assets/');
+  const embedded = { mjs: 'blob:local-module', wasm: 'blob:local-wasm' };
+  h.context.window.__FACE_CHECK_ORT_WASM_URLS__ = Promise.resolve(embedded);
+  await h.run('waitOrt()');
+  assert.equal(h.context.window.ort.env.wasm.wasmPaths, embedded);
+});
 
 test('subtitle and initial preparation status follow repeated JA/EN switches', () => {
   const h = setup();

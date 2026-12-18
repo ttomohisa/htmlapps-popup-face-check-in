@@ -102,10 +102,12 @@ Download-Asset 'ort-wasm-simd-threaded.wasm' 'https://cdn.jsdelivr.net/npm/onnxr
 Download-VerifiedAsset 'face_detection_yunet_2026may.onnx' 'https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/face_detection_yunet_2026may.onnx' 229738 'ebafce4e3c118d6554634be5c27ab333b4c047a9a8c3faf1d7cf93101c22f0f0' | Out-Null
 Download-VerifiedAsset 'face_recognition_sface_2021dec_int8.onnx' 'https://github.com/opencv/opencv_zoo/raw/main/models/face_recognition_sface/face_recognition_sface_2021dec_int8.onnx' 9896933 '2b0e941e6f16cc048c20aee0c8e31f569118f65d702914540f7bfdc14048d78a' | Out-Null
 
+& (Join-Path $PSScriptRoot 'prepare-sface.ps1') -Assets $Assets | Out-Null
+
 Write-Host ''
 Write-Host 'Runtime/model size:'
 $total = 0L
-foreach ($name in @('ort.wasm.min.js','ort-wasm-simd-threaded.mjs','ort-wasm-simd-threaded.wasm','face_detection_yunet_2026may.onnx','face_recognition_sface_2021dec_int8.onnx')) {
+foreach ($name in @('ort.wasm.min.js','ort-wasm-simd-threaded.mjs','ort-wasm-simd-threaded.wasm','face_detection_yunet_2026may.onnx','face_recognition_sface_2021dec_int8.static.onnx')) {
   $path = Join-Path $Assets $name
   if (Test-Path $path -PathType Leaf) {
     $bytes = (Get-Item $path).Length
@@ -115,4 +117,4 @@ foreach ($name in @('ort.wasm.min.js','ort-wasm-simd-threaded.mjs','ort-wasm-sim
 }
 Write-Host ("  {0,-48} {1,7} MiB" -f 'TOTAL', [Math]::Round($total / 1MB, 2))
 Write-Host ''
-Write-Host 'Assets ready. YuNet + standard SFace INT8 run on ONNX Runtime Web. OpenCV is not used.'
+Write-Host 'Assets ready. YuNet + single-input SFace INT8 run on ONNX Runtime Web. OpenCV is not used.'

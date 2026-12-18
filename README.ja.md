@@ -47,7 +47,7 @@ GitHub Pagesから最初のHTMLを取得した後、顔検出・特徴抽出・�
 4. 生成された `dist/index.html` を必要な場所へコピーします。
 5. そのHTMLファイル1つを対応ブラウザで開きます。
 
-PythonやNode.jsは不要です。セットアップとビルドにはWindows PowerShellを利用します。
+PythonやNode.jsは不要です。セットアップとビルドにはWindows PowerShellを利用します。SFaceは取得した原本を残し、固定の重みと重複する入力定義を除いたコピーを開発版と配布版で使います。
 
 ### ローカル確認
 

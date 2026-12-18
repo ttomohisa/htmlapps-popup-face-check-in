@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1
+
+- Prepare SFace INT8 with only the image input to prevent 144 ONNX Runtime initializer warnings at startup. The weights, 128-dimensional output and roster compatibility are unchanged.
+- Resolve the local development server's WASM module directory against the document URL so the browser can load the matching engine.
+- Check the embedded models and fail the browser test if the console reports warnings or errors.
+
 ## 1.1.0
 
 - Stop camera tracks when permission arrives after leaving reception and clear the previous match when a new photo cannot be matched.

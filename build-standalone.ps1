@@ -91,7 +91,7 @@ $ortJs = Get-Content (Join-Path $Assets 'ort.wasm.min.js') -Raw -Encoding UTF8
 $ortMjs = Join-Path $Assets 'ort-wasm-simd-threaded.mjs'
 $ortWasm = Join-Path $Assets 'ort-wasm-simd-threaded.wasm'
 $yunet = Join-Path $Assets 'face_detection_yunet_2026may.onnx'
-$sface = Join-Path $Assets 'face_recognition_sface_2021dec_int8.onnx'
+$sface = & (Join-Path $Root 'scripts\prepare-sface.ps1') -Assets $Assets
 
 $ortMjsInfo = New-PayloadInfo 'ORT MJS' $ortMjs ($ortMjs + '.gz') 5.0 $false
 # WASM is highly compressible and dominates the standalone payload, so always use gzip.
@@ -135,6 +135,9 @@ window.__FACE_CHECK_ASSETS__={yunet:$yunetPayload,sface:$sfacePayload};
 $ortJs
 </script>
 "@
+
+# The PowerShell here-string inherits CRLF. Use LF for the tracked HTML on every host.
+$bootstrap = $bootstrap.Replace("`r`n", "`n")
 
 $pattern = '(?s)<script>\s*window\.__FACE_CHECK_EMBEDDED__ = false;.*?</script>\s*<script src="assets/ort\.wasm\.min\.js"></script>'
 $html = [System.Text.RegularExpressions.Regex]::Replace(

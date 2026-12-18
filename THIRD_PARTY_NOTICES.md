@@ -74,7 +74,7 @@ SOFTWARE.
 
 ## SFace 2021dec INT8
 
-The matching model is the standard INT8 version of face_recognition_sface_2021dec from OpenCV Zoo. [Upstream notice](https://github.com/opencv/opencv_zoo/blob/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_recognition_sface/LICENSE)
+This app uses a modified copy of face_recognition_sface_2021dec INT8 from OpenCV Zoo. Pop-up Face Check-in removes 144 duplicate graph input declarations for fixed initializers. All model weights, operators and outputs are unchanged. [Upstream notice](https://github.com/opencv/opencv_zoo/blob/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_recognition_sface/LICENSE)
 
 ~~~~text
                                  Apache License
