@@ -57,6 +57,7 @@ for (const target of targets) {
       assert.equal(dialog.open, true);
     }
     dialog.dispatch('click', { target: {}, clientX: 500, clientY: 100 });
+    dialog.dispatch('click', { target: dialog, clientX: 0, clientY: 0, detail: 0 });
     dialog.dispatch('click', { target: dialog });
     assert.equal(dialog.open, true);
     assert.equal(dialog.closeCount, 0);

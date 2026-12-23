@@ -6,11 +6,11 @@
 
 [日本語版 README](README.ja.md)
 
-A privacy-focused, single-HTML face-matching check-in app for temporary events and gatherings. Register participants, match faces at reception, fall back to manual check-in when needed, and remove the data when the event is over.
+Keep an attendance list for a short event. Check guests in by name, or register a photo to use the camera at the door. You can record a single arrival or track people coming and going.
 
 Face matching runs locally in the browser. The app does not upload registration photos or camera frames to a server.
 
-## 🚀 Live demo
+## Live demo
 
 ### [Open Pop-up Face Check-in on GitHub Pages](https://ttomohisa.github.io/htmlapps-popup-face-check-in/)
 
@@ -18,7 +18,7 @@ GitHub Pages delivers the initial HTML. After it loads, face detection, feature 
 
 [![Pop-up Face Check-in registration screen with English controls](assets/screenshot-en.png)](https://ttomohisa.github.io/htmlapps-popup-face-check-in/)
 
-The screenshot shows the registration screen in English. See the [Japanese registration screen](assets/screenshot.png) and the [mobile check-in screen](assets/screenshot-mobile.png).
+[Registration in Japanese](assets/screenshot.png) · [Check-in on a phone](assets/screenshot-mobile.png). The examples use fictional guests with no face data.
 
 ## Features
 
@@ -72,6 +72,8 @@ Then open the local URL printed by the script. `localhost` is treated as a secur
 7. Export all attendance history as CSV or JSON when needed. History filters affect only the displayed list; both exports always include every record in the session. These exports do not include face thumbnails or face-matching data.
 8. Open **History → Finish session** to review the full record count and optionally save a CSV. **Review data to delete** opens a separate confirmation for deleting the local roster and history. The app cannot delete exported files. Remove any CSV, JSON, or `.popupface` files you no longer need.
 
+Use the **?** in the header for instructions, data handling and app information. Expand **App information** at the end of Help for the version, app license and UTC build time. On a phone, use the bottom navigation to move between registration, the desk and the roster.
+
 ### Check-in and Entry / Exit modes
 
 **Check-in** stores the first attendance time for each person and does not overwrite it on later matches.
@@ -111,13 +113,7 @@ Because `.popupface` files contain data that can be used to identify people, tre
 
 ## Publish with GitHub Pages
 
-The repository includes a workflow that builds the standalone HTML and deploys it to GitHub Pages.
-
-1. Push the repository to GitHub as `htmlapps-popup-face-check-in`.
-2. Open **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
-3. Run `setup-assets.bat` locally when developing, or let the repository workflow prepare the required build inputs as configured.
-4. Push to `main`, or manually run **Deploy standalone app to GitHub Pages** from the Actions tab.
-5. After a successful deployment, the app is available at `https://ttomohisa.github.io/htmlapps-popup-face-check-in/`.
+Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. Merging a PR into `main` starts the Pages build and deployment. If the PR changes the version in `app.config.json`, a separate workflow verifies the build, tags the merged commit and publishes the HTML, distribution ZIP and `SHA256SUMS.txt` in GitHub Releases. PR checks alone do not publish a release.
 
 ## Development and build layout
 
@@ -135,6 +131,7 @@ The repository follows [`ttomohisa/htmlapps-template`](https://github.com/ttomoh
 ├─ components/                   # Reusable htmlapps-template UI references
 ├─ assets/
 │  ├─ screenshot.png
+│  ├─ screenshot-en.png
 │  └─ screenshot-mobile.png
 └─ dist/index.html               # Generated single-HTML artifact
 ```

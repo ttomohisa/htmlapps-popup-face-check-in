@@ -67,7 +67,7 @@
 
 - 受付中のUIを推論で固めない。
 - カメラ推論は約0.8秒間隔。
-- 単一HTMLはgzip内包により実用的なサイズを維持する（v1.1.1の配布サイズは約13.5 MiB。実測値は `dist/build-size-report.json`）。
+- 単一HTMLはgzip内包により実用的なサイズを維持する（実測値は同じビルドの `dist/build-size-report.json`）。
 
 ## 9. Browser target
 
@@ -83,37 +83,11 @@ Current stable Chromium / Firefox / Safari on desktop and mobile. Camera use req
 - `assets/screenshot.png`、`assets/screenshot-en.png`、`assets/screenshot-mobile.png` が現在UIを表す。
 - ダークモードを追加しない。
 
-## Header normalization (1.0.1)
+## Shared shell and Help
 
-- The language control shows EN in Japanese and JA in English, with a destination title and accessible name localized to the current UI language. Existing header Help attributes are localized.
-- Existing Japanese local-processing badges use 完全ローカル処理, with accurate English wording retained. Layout, processing boundaries, persistence, model/camera behavior, and their existing limitations are unchanged.
-
-- Help closes on a backdrop click outside its actual rectangle, keeps inside clicks open, and restores focus to its opener.
-- In v1.1.0 the Help instructions and privacy guidance follow the selected language.
-
-## Startup localization
-
-- The header subtitle and current initialization status follow the selected Japanese / English language without reloading.
-- Language switches preserve the current loading phase, ready elapsed time, and startup error detail/state. Model initialization, camera access, sessions and data handling are unchanged.
-
-## Brand icon consistency
-
-- Brand backgrounds use #16624f with corner radii equal to exactly 25% of each background axis. Preserve foreground artwork, placement, and existing canvas padding across SVG assets, app headers, and embedded favicons.
-- The supplied 64 x 64 SVG is the canonical header and favicon artwork. Keep assets/favicon.svg byte-for-byte unchanged and embed the complete SVG in every generated release, preserving the existing header footprint.
-
-## Modal scrolling (1.0.6)
-
-- Lock page-root scrolling only while a native modal dialog is open; keep the Help header and its close control in place while the Help body scrolls.
-- Keep the local-processing badge accurate and use a decorative shield; its equivalent English label follows the canonical wording documented below.
-
-## Informational footer and Help metadata
-
-- Hide only the informational footer at the existing 640px phone breakpoint; preserve functional bottom controls and existing badge visibility.
-- The equivalent English local-processing badge reads `Fully local processing`.
-- Startup diagnostics, model/camera behavior, retention and biometric-data safeguards are unchanged.
-
-## UI symbol consistency (v1.0.7)
-
-- Use a question-mark Help icon with a clearly visible bottom dot while preserving localized accessible names and Help behavior.
-
-- Keep the complete current header version visible at 320px, 360px and 390px; only the app title may truncate, never the version or header controls.
+- Keep the official app icon: `assets/favicon.svg` is the reference for the inline header and embedded favicon. Preserve its artwork, #16624f background and padding.
+- Keep the complete app title readable in both languages, including at 320 px. Use the same type size and weight in Japanese and English. The header has no version.
+- The language button indicates its destination (EN or JA). Switching languages does not restart the matching engine or reset the current session. Loading, ready and error messages follow the selected language.
+- Help opens from the question-mark button. The close button, Escape and a click outside the dialog close it; clicking inside does not. The heading and close control stay in view as the body scrolls. Closing Help returns focus to its opener.
+- At the end of Help, the expandable 「アプリ情報」 / “App information” section shows the app version, the MIT license of the app itself and the UTC timestamp set when this HTML was built. Keep the bundled third-party license notices available offline.
+- The desktop local-processing label reads 「完全ローカル処理」 / “Fully local processing”. On phones, hide this label and the informational footer, not the navigation used to register people, run the desk and view records.

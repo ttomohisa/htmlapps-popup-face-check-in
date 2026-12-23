@@ -7,7 +7,7 @@ const { harness, source, element } = require('./helpers/app-harness.cjs');
 function setup() {
   const h = harness();
   const translated = [];
-  for (const [selector, el] of [['class="brand-meta"', element()], ['id="runtimeText"', h.get('runtimeText')]]) {
+  for (const [selector, el] of [['class="intro-copy"', element()], ['id="runtimeText"', h.get('runtimeText')]]) {
     const match = source.match(new RegExp(`<[^>]*${selector}[^>]*>([^<]*)`));
     assert.ok(match);
     el.textContent = match[1];
@@ -42,11 +42,11 @@ test('ORT uses a document-relative absolute URL in development and embedded URLs
   assert.equal(h.context.window.ort.env.wasm.wasmPaths, embedded);
 });
 
-test('subtitle and initial preparation status follow repeated JA/EN switches', () => {
+test('intro and initial preparation status follow repeated JA/EN switches', () => {
   const h = setup();
   for (const lang of ['en', 'ja', 'en']) {
     language(h, lang);
-    assert.equal(h.subtitle.textContent, lang === 'en' ? 'Temporary, on-device face matching for events and gatherings' : 'イベントや集まりの受付向け・一時利用・端末内完結の顔照合ツール');
+    assert.equal(h.subtitle.textContent, lang === 'en' ? 'Record check-ins, entries, and exits by face or by name.' : '顔照合または名前で、参加者の受付・入退場を記録できます。');
     assert.equal(h.get('runtimeText').textContent, lang === 'en' ? 'Preparing face matching…' : '顔照合の準備をしています…');
   }
 });

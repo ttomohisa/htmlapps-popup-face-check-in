@@ -6,17 +6,19 @@
 
 [English README](README.md)
 
-イベントや集まりの受付で一時的に使う、**端末内完結・単一HTMLの顔照合受付ツール**です。参加者を事前登録し、当日はカメラで受付。うまく照合できないときは手動受付へ切り替え、イベント終了後は顔データをまとめて削除できます。
+イベントの受付で、来場した人の名前と時刻を記録します。名簿から名前を選ぶほか、事前に写真を登録してカメラで照合することもできます。1回だけの受付と、途中退場・再入場の両方に対応します。
 
 顔照合はブラウザ内で行い、登録写真やカメラ映像をアプリのサーバーへアップロードしません。
 
-## 🚀 Live demo
+## ブラウザで試す
 
 ### [GitHub PagesでPop-up Face Check-inを開く](https://ttomohisa.github.io/htmlapps-popup-face-check-in/)
 
 GitHub Pagesから最初のHTMLを取得した後、顔検出・特徴抽出・照合・登録・履歴管理・出力は端末内で処理します。配布用の単一HTMLには、必要なランタイムとモデルも内包されます。
 
-[![Pop-up Face Check-in screenshot](assets/screenshot.png)](https://ttomohisa.github.io/htmlapps-popup-face-check-in/)
+[![参加者の登録画面](assets/screenshot.png)](https://ttomohisa.github.io/htmlapps-popup-face-check-in/)
+
+[英語の登録画面](assets/screenshot-en.png)・[スマホの受付画面](assets/screenshot-mobile.png)。画面例には架空の名前を使い、顔写真は登録していません。
 
 ## 主な機能
 
@@ -70,6 +72,8 @@ start-local.bat
 7. 必要に応じて受付履歴をCSV / JSONで保存します。絞り込みは一覧表示だけに適用され、出力には常にこのセッションの全履歴を含めます。顔画像や照合用データは出力しません。
 8. 「履歴」→「受付を終了」で全記録の件数を確認できます。必要ならCSVを保存し、「削除内容を確認」から端末の名簿と履歴を削除してください。アプリから出力済みのファイルは削除できません。不要なCSV・JSON・`.popupface` は別途削除してください。
 
+右上の「？」から「使い方と注意事項」を開けます。末尾の「アプリ情報」を開くと、バージョン、アプリのライセンス、ビルド日時（UTC）を確認できます。スマホでは画面下で登録・受付・履歴などを切り替えます。
+
 ### 受付と入退場
 
 **受付**は、1人につき最初の受付時刻を1回だけ保存します。あとから同じ人を照合しても時刻を上書きしません。
@@ -109,13 +113,9 @@ start-local.bat
 
 ## GitHub Pagesで公開する
 
-このリポジトリには、単一HTMLをビルドしてGitHub Pagesへ公開するworkflowを含めます。
+**Settings → Pages → Build and deployment → Source** は **GitHub Actions** を選びます。PRを `main` にマージすると、Pages用のビルドと公開が始まります。
 
-1. `htmlapps-popup-face-check-in` としてGitHubへpushします。
-2. **Settings → Pages → Build and deployment → Source** で **GitHub Actions** を選びます。
-3. 開発時は必要に応じて `setup-assets.bat` で固定バージョンのランタイム / モデルを準備します。
-4. `main` へpushするか、Actionsから **Deploy standalone app to GitHub Pages** を手動実行します。
-5. 成功すると `https://ttomohisa.github.io/htmlapps-popup-face-check-in/` で利用できます。
+`app.config.json` のバージョンを上げた場合は、別のワークフローが検証を通した後、マージコミットにタグを作成し、単体HTML・配布用ZIP・`SHA256SUMS.txt` をGitHub Releaseに公開します。PRの検証だけでは公開されません。
 
 ## 開発・ビルド構成
 
@@ -133,6 +133,7 @@ start-local.bat
 ├─ components/                   # htmlapps-template共通UIの参照実装
 ├─ assets/
 │  ├─ screenshot.png
+│  ├─ screenshot-en.png
 │  └─ screenshot-mobile.png
 └─ dist/index.html               # 生成される単一HTML
 ```
