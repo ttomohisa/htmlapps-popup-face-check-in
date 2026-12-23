@@ -22,6 +22,38 @@ async function assertHeaderTitleFits(page, width, height, label) {
   assert.ok(box.width > 0 && box.height > 0 && box.x >= box.left - .5 && box.right <= box.clipRight + .5 && box.y >= box.top - .5 && box.bottom <= box.clipBottom + .5 && !box.overlapsActions, label + ': full title glyphs fit viewport/ancestor clips without action overlap ' + JSON.stringify(box));
 }
 
+async function assertHeaderActionPalette(page, label) {
+  const read = locator => locator.evaluate(button => {
+    const css = getComputedStyle(button);
+    return { color: css.color, background: css.backgroundColor, outline: css.outlineStyle,
+      outlineWidth: css.outlineWidth, focusVisible: button.matches(':focus-visible') };
+  });
+  const waitForColor = (selector, color) => page.waitForFunction(
+    ([selector, color]) => getComputedStyle(document.querySelector(selector)).color === color, [selector, color]);
+  for (const selector of [cfg.lang, cfg.open]) {
+    const button = page.locator(selector);
+    await page.mouse.move(0, 0);
+    await waitForColor(selector, 'rgb(102, 105, 99)');
+    let css = await read(button);
+    assert.equal(css.color, 'rgb(102, 105, 99)', label + ': neutral header action ' + selector);
+    assert.equal(css.background, 'rgba(0, 0, 0, 0)', label + ': transparent header action ' + selector);
+    await button.hover();
+    await waitForColor(selector, 'rgb(32, 33, 31)');
+    css = await read(button);
+    assert.equal(css.color, 'rgb(32, 33, 31)', label + ': darker hover header action ' + selector);
+    assert.equal(css.background, 'rgba(0, 0, 0, 0)', label + ': no hover fill ' + selector);
+    await page.mouse.move(0, 0);
+    await page.keyboard.press('Tab');
+    await button.focus();
+    await waitForColor(selector, 'rgb(102, 105, 99)');
+    css = await read(button);
+    assert.ok(css.focusVisible && css.outline === 'solid' && parseFloat(css.outlineWidth) >= 2,
+      label + ': visible keyboard outline ' + selector);
+    assert.equal(css.color, 'rgb(102, 105, 99)', label + ': keyboard focus retains neutral text ' + selector);
+    await button.evaluate(el => el.blur());
+  }
+}
+
 async function main(){const evidence=path.resolve(process.env.BROWSER_EVIDENCE_DIR || 'test-results/mobile-footer');fs.mkdirSync(evidence,{recursive:true});const browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL || undefined});
 try{const cases=[];for(const language of ['ja','en'])for(const [width,height]of [[1360,900],[cfg.bp+1,568],[cfg.bp,568],[601,568],[600,568],[320,568],[360,640],[390,844],[393,252]])cases.push({file:'dist/index.html',language,width,height});cases.push({file:cfg.slug+'.html',language:'en',width:360,height:640});if(cfg.slug!=='popup-face-check-in')cases.push({file:'dist/index.self-extract.html',language:'ja',width:360,height:640});
 for(const {file,language,width,height}of cases){const context=await browser.newContext({viewport:{width,height},locale:language,reducedMotion:'reduce'}),page=await context.newPage(),errors=[],requests=[],label=`${file} ${language} ${width}x${height}`;
@@ -34,6 +66,7 @@ try{await page.goto(pathToFileURL(path.resolve(file)).href);await page.locator(c
 if(cfg.slug==='popup-face-check-in'){await page.locator('#sessionDialog').waitFor();await page.locator('#privacyAck').check();await page.locator('#sessionStartBtn').click();await page.locator('#sessionDialog').waitFor({state:'hidden'});await page.locator('#runtime.ready').waitFor({timeout:60000});}
 if(await page.locator('html').getAttribute('lang')!==language)await page.locator(cfg.lang).click();
 await assertHeaderTitleFits(page, width, height, label);
+if (cfg.slug==='popup-face-check-in' && [320, 1360].includes(width)) await assertHeaderActionPalette(page, label);
 if (width === 320) {
   await page.locator(cfg.nav+' [data-view="check"]').click();
   const measured = await page.evaluate(() => ({page:document.documentElement.scrollWidth,viewport:innerWidth,panels:[...document.querySelectorAll('#view-check .check-layout > .workspace')].map(el=>el.getBoundingClientRect().right)}));
