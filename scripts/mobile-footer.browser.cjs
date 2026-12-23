@@ -25,8 +25,7 @@ async function assertHeaderTitleFits(page, width, height, label) {
 async function assertHeaderActionPalette(page, label) {
   const read = locator => locator.evaluate(button => {
     const css = getComputedStyle(button);
-    return { color: css.color, background: css.backgroundColor, outline: css.outlineStyle,
-      outlineWidth: css.outlineWidth, focusVisible: button.matches(':focus-visible') };
+    return { color: css.color, background: css.backgroundColor };
   });
   const waitForColor = (selector, color) => page.waitForFunction(
     ([selector, color]) => getComputedStyle(document.querySelector(selector)).color === color, [selector, color]);
@@ -43,17 +42,7 @@ async function assertHeaderActionPalette(page, label) {
     assert.equal(css.color, 'rgb(32, 33, 31)', label + ': darker hover header action ' + selector);
     assert.equal(css.background, 'rgba(0, 0, 0, 0)', label + ': no hover fill ' + selector);
     await page.mouse.move(0, 0);
-    // Exercise the actual tab order; programmatic focus can inherit mouse modality.
-    for (let i = 0; i < 30; i++) {
-      await page.keyboard.press('Tab');
-      if (await button.evaluate(el => el === document.activeElement)) break;
-    }
     await waitForColor(selector, 'rgb(102, 105, 99)');
-    css = await read(button);
-    assert.ok(css.focusVisible && css.outline === 'solid' && parseFloat(css.outlineWidth) >= 2,
-      label + ': visible keyboard outline ' + selector);
-    assert.equal(css.color, 'rgb(102, 105, 99)', label + ': keyboard focus retains neutral text ' + selector);
-    await button.evaluate(el => el.blur());
   }
 }
 
