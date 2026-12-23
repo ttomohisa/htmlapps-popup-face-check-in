@@ -177,6 +177,28 @@ async function verify(browser, width, height, workflow) {
     assert.deepEqual((await page.locator('#peopleGrid [data-name-hint]').evaluateAll(inputs => inputs.map(i => i.value))).sort(), ['Group A','Group B']);
     assert.equal(await byId('embeddingTotal').textContent(), '0');
     assert.equal(await byId('historyCount').textContent(), '0');
+
+    // Load a comma-containing name, an existing name, and a blank from a real CSV.
+    await nav('register');
+    await page.locator('label:has(#methodName)').click();
+    await byId('csvRosterOpen').click();
+    await byId('csvRosterFile').setInputFiles({name:'event-names.csv', mimeType:'text/csv',
+      buffer:Buffer.from('Code,Name,Notes\r\n001,"Guest, Blue",ignored\r\n002,Test Guest,private\r\n003,,not a name\r\n')});
+    await byId('csvRosterColumn').selectOption('1');
+    assert.equal(await byId('csvRosterPreview').locator('li').count(), 2);
+    assert.match(await byId('csvRosterPreview').innerText(), /Name already registered/);
+    assert.match(await byId('csvRosterSummary').innerText(), /1 blank row skipped/);
+    await byId('csvRosterSubmit').click();
+    await byId('csvRosterDialog').waitFor({state:'hidden'});
+    await page.waitForFunction(() => document.querySelector('#registerCount').textContent === '5');
+    await page.reload();
+    await page.waitForFunction(() => document.querySelector('#registerCount').textContent === '5');
+    await nav('people');
+    const names = await page.locator('#peopleGrid [data-name]').evaluateAll(inputs=>inputs.map(input=>input.value));
+    assert.equal(names.filter(name=>name==='Test Guest').length, 2, 'Same name remains a separate registration');
+    assert.ok(names.includes('Guest, Blue'), 'CSV quoting preserved the comma');
+    assert.equal(await byId('embeddingTotal').textContent(), '0');
+    assert.equal(await byId('historyCount').textContent(), '0');
     assert.deepEqual(errors, []);
     assert.deepEqual(network, []);
     console.log('PASS', workflow, width + 'x' + height, 'offline, including encrypted restore');
@@ -217,10 +239,17 @@ async function verifyDeniedCamera(browser) {
     await (await chooser).setFiles({name:'legacy.popupface',mimeType:'application/octet-stream',buffer:photoRosterFixture()});
     await page.fill('#registrationImportPassword','test-roster-password');
     await page.click('#registrationImportDecrypt');
+    await page.locator('input[name="importRetention"][value="manual"]').check();
     await page.check('#registrationImportAck');
     await page.click('#registrationImportApply');
     await page.locator('#view-people.active').waitFor();
     await page.locator('#runtime.ready').waitFor();
+    // The second tab still has the photo and no attendance record when the first tab checks in.
+    const second = await context.newPage();
+    await second.goto(pathToFileURL(path.resolve('dist/index.html')).href);
+    await second.waitForFunction(() => document.querySelector('#registerCount').textContent === '1');
+    await second.locator('[data-view="people"]:visible').click();
+    assert.equal(await second.locator('#historyCount').textContent(), '0');
     await page.locator('[data-view="check"]:visible').click();
     await page.click('#receptionModeBtn');
     await page.locator('#preflightDialog[open]').waitFor();
@@ -231,6 +260,35 @@ async function verifyDeniedCamera(browser) {
     await page.click('[data-manual-reception]');
     await page.waitForFunction(() => document.querySelector('#historyCount').textContent === '1');
     console.log('PASS camera permission denied with a compatible version 1 roster');
+    await second.locator('#peopleGrid [data-remove-face-data]').click();
+    await second.click('#faceRemovalConfirm');
+    await second.locator('#faceRemovalDialog').waitFor({state:'hidden'});
+    assert.equal(await second.locator('#historyCount').textContent(), '1', 'Removal preserves newer durable attendance');
+    await page.click('#manualReceptionClose');
+    await page.locator('[data-view="people"]:visible').click();
+    const staleName = page.locator('#peopleGrid [data-name]');
+    await staleName.fill('Stale tab attempted to rename');
+    await staleName.press('Tab');
+    await page.locator('#rosterReloadNotice').waitFor();
+    assert.match(await page.locator('#rosterReloadMessage').innerText(), /Reload this page/);
+    let staleDownloads = 0;
+    page.on('download', () => staleDownloads++);
+    await page.click('#registrationExportBtn');
+    await page.fill('#registrationPassword','test-roster-password');
+    await page.fill('#registrationPasswordConfirm','test-roster-password');
+    await page.click('#registrationExportConfirm');
+    await page.waitForFunction(() => /Reload this page/.test(document.querySelector('#registrationExportError').textContent));
+    assert.equal(staleDownloads,0,'A stale photo roster must not reach a new backup');
+    await page.click('#registrationExportClose');
+    await page.click('#rosterReloadBtn');
+    await page.waitForFunction(() => document.querySelector('#registerCount').textContent === '1');
+    await page.locator('[data-view="people"]:visible').click();
+    assert.equal(await page.locator('#peopleGrid [data-name]').inputValue(), 'Fixture Guest');
+    assert.equal(await page.locator('#peopleGrid img').count(), 0);
+    assert.equal(await page.locator('#embeddingTotal').textContent(), '0');
+    assert.equal(await page.locator('#historyCount').textContent(), '1');
+    await second.close();
+    console.log('PASS another tab cannot restore removed face data or overwrite the newer record');
   } finally { await context.close(); }
 }
 

@@ -101,7 +101,7 @@ html:has(dialog:modal),body:has(dialog:modal){overflow:hidden}
   body.check-view .intro-copy{display:none}
   body.check-view .intro{padding-bottom:8px}
   body.check-view:not(.reception-mode) .check-privacy-toggle{display:inline-flex;margin-bottom:10px}
-  body.check-view .check-privacy-toggle[aria-expanded="false"]+.biometric-warning{display:none}
+  /* Privacy disclosure is placed in the desk strip at all widths. */
   .check-actions .button{flex:1 1 120px}
 }
 #helpDialog[open] {
@@ -215,7 +215,7 @@ html:has(dialog:modal),body:has(dialog:modal){overflow:hidden}
 .header-btn,.header-btn.icon-only,.dialog-close {width:44px;height:44px;min-width:44px}
 .header-btn {font-size:13px;color:var(--accent);border-radius:6px}
 .header-btn .ui-icon {width:20px;height:20px}
-:where(button,summary,select,a):focus-visible,.dropzone:focus-within {outline:2px solid var(--accent);outline-offset:3px}
+:where(button,summary,select,a,#csvRosterPreview):focus-visible,.dropzone:focus-within {outline:2px solid var(--accent);outline-offset:3px}
 .main {padding-top:18px}
 .intro {align-items:center;padding-bottom:8px}
 .session-badge {background:none;border:none;border-radius:0;padding:4px 0;font-weight:600}
@@ -278,6 +278,47 @@ html:has(dialog:modal),body:has(dialog:modal){overflow:hidden}
   #sessionDialog .session-actions {gap:4px}
 }
 
+/* Keep session settings in reach without making them compete with check-in. */
+.desk-strip {display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;padding:0 2px;margin:0 0 10px}
+.desk-strip .runtime {margin:0;min-height:32px;min-width:0;padding:4px 0;gap:6px;line-height:1.4;overflow-wrap:anywhere}
+.desk-strip .runtime .dot {width:6px;height:6px;flex:none}
+.desk-strip .runtime.error {color:var(--danger)}
+.desk-setting,.check-privacy-toggle {align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 2px;border:0;background:none;color:var(--accent);font:inherit;font-size:13px;line-height:1.4;text-align:start;cursor:pointer}
+.desk-setting {display:inline-flex;font-weight:600}
+.desk-setting[hidden] {display:none}
+.desk-setting .ui-icon {width:15px;height:15px;flex:none}
+.desk-setting:hover span,.check-privacy-toggle:hover span,.manual-action:hover span,.reception-mode-btn:hover .button-label {text-decoration:underline;text-underline-offset:3px}
+body.check-view:not(.reception-mode) .check-privacy-toggle {display:inline-flex;margin:0 0 0 auto}
+.desk-chevron {width:14px;height:14px;flex:none}
+.check-privacy-toggle[aria-expanded="true"] .desk-chevron {transform:rotate(180deg)}
+body.check-view .desk-strip:has(#checkPrivacy[aria-expanded="false"])+#handlingNotice {display:none}
+body.reception-mode .desk-strip,body.reception-mode #receptionModeBtn {display:none}
+.camera-heading.workspace-head {display:block;margin:0 0 14px}
+.camera-heading-line {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 16px}
+.camera-heading-line .checkin-progress {font-size:12px;color:var(--muted);line-height:1.5;gap:5px}
+.camera-heading-line .checkin-progress strong {font-size:15px;color:var(--text)}
+.camera-heading p {margin:5px 0 0;max-width:64ch}
+.camera-workspace .check-actions {display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin:0 0 14px}
+.camera-workspace .check-actions .button {flex:0 1 auto;width:auto;min-width:0;min-height:44px;white-space:normal}
+.camera-workspace #cameraStartBtn {padding-inline:16px}
+.camera-workspace #checkManualBtn,.camera-workspace #receptionModeBtn {border:0;background:none;color:var(--accent);box-shadow:none;text-align:start;padding-inline:2px;min-height:44px}
+.camera-workspace #checkManualBtn {font-weight:650}
+.camera-workspace #receptionModeBtn {font-size:13px}
+.camera-workspace .camera-toolbar {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin-top:2px}
+.camera-workspace .camera-actions {display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.camera-stage:not(.active)~.camera-toolbar #cameraSwitchBtn:disabled {display:none}
+body:not(.reception-mode) .camera-stage:not(.active) {height:clamp(108px,12vw,166px);min-height:0;aspect-ratio:auto;background:#f5f6f3;border:0;border-radius:4px}
+.camera-stage:not(.active) .camera-placeholder {display:grid;justify-items:center;gap:6px;padding:12px;color:var(--muted)}
+.camera-stage:not(.active) .camera-placeholder strong {font-size:13px;font-weight:500;color:inherit;margin:0}
+.camera-stage:not(.active) .camera-placeholder .ui-icon {width:24px;height:24px}
+body.reception-mode .camera-stage:not(.active) .camera-placeholder {color:#d9ddd8}
+@media(max-width:720px){
+  .desk-strip {gap:0 12px;margin-bottom:6px}
+  body.check-view .intro {padding-bottom:0}
+  .desk-setting,.check-privacy-toggle {font-size:12px}
+  .camera-workspace .check-actions {gap:2px 12px}
+  .camera-workspace .camera-toolbar .camera-actions {width:auto;max-width:100%;flex:0 1 auto}
+}
     .build-details { border:0;border-radius:0;background:transparent; margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line); }
     .build-details>summary { display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 2px;cursor:pointer;list-style:none;font-size:14px;font-weight:650;color:var(--text); }
     .build-details>summary::-webkit-details-marker { display:none; }
@@ -301,6 +342,34 @@ html:has(dialog:modal),body:has(dialog:modal){overflow:hidden}
     .footer-link:hover { text-decoration:underline; }
     .footer-link:focus-visible { outline:3px solid var(--focus);outline-offset:3px; }
     .footer-link svg { width:15px;height:15px; }
+
+/* CSV import follows the name-only registration flow. */
+.name-only-actions {display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.name-only-actions .csv-open {border:0;padding-inline:7px;color:var(--accent);background:transparent}
+.name-only-actions .csv-open:hover {background:var(--accent-soft)}
+.csv-roster[open] {display:flex;flex-direction:column;max-height:85dvh;overflow:hidden}
+.csv-roster .dialog-head {flex:none}
+.csv-roster .dialog-body {min-height:0;max-height:calc(85dvh - 75px);overflow:auto;overscroll-behavior:contain}
+.csv-roster .dialog-body>p {margin:0 0 10px;font-size:13px}
+.csv-source {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 12px}
+#csvRosterFilename {min-width:0;overflow-wrap:anywhere;color:var(--muted);font-size:13px}
+.csv-columns {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.csv-columns label {display:grid;gap:3px;min-width:0;font-size:13px;font-weight:650}
+.csv-columns select {min-width:0;width:100%;min-height:44px;padding:7px 8px;border:1px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--text);font:inherit}
+.csv-header {display:flex;align-items:center;min-height:44px;gap:6px;font-size:13px}
+.csv-header input {width:16px;height:16px;accent-color:var(--accent)}
+.csv-summary:empty,.csv-error:empty,#csvRosterPreview:empty {display:none}
+.csv-roster .csv-error {color:var(--danger)}
+#csvRosterPreview {min-height:0;max-height:min(30dvh,16rem);overflow:auto;overscroll-behavior:contain;margin:0 0 12px;padding:0;list-style:none;border-block:1px solid var(--line)}
+#csvRosterPreview li {display:grid;grid-template-columns:2.8rem minmax(0,1fr);gap:0 8px;padding:6px 2px;overflow-wrap:anywhere;font-size:13px}
+#csvRosterPreview li+li {border-top:1px solid var(--line)}
+#csvRosterPreview b {color:var(--text)}
+#csvRosterPreview small {grid-column:2;font-size:12px;color:#6e530d}
+.csv-actions {display:flex;flex:none;justify-content:flex-end;flex-wrap:wrap;gap:8px;padding:8px 16px;border-top:1px solid var(--line)}
+@media(max-width:420px){.csv-columns {grid-template-columns:minmax(0,1fr);gap:6px}}
+
+.face-removal-status{margin:0;color:var(--muted)}
+.face-removal-status:not(:empty){margin:0 0 12px}
 </style>
 </head>
 <body class="has-mobile-bottom-bar">
@@ -364,8 +433,14 @@ html:has(dialog:modal),body:has(dialog:modal){overflow:hidden}
   <path d="m39.5 42.4 2.13 2.35 3.66-4.1" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
 </svg></div><div class="brand-copy"><h1 class="brand-name"><span class="brand-title">Pop-up Face <span class="title-ending">Check-in</span></span></h1></div></div><div class="header-actions"><button class="header-btn" id="langBtn" type="button" title="英語に切り替え" aria-label="英語に切り替え">EN</button><button class="header-btn icon-only" id="helpBtn" type="button" aria-label="使い方と注意事項" title="使い方と注意事項"><svg class="ui-icon" aria-hidden="true"><use href="#i-help"></use></svg></button></div></div></header>
 <main class="main">
-<div class="intro"><p class="intro-copy" data-ja="顔照合または名前で、参加者の受付・入退場を記録できます。" data-en="Record check-ins, entries, and exits by face or by name.">顔照合または名前で、参加者の受付・入退場を記録できます。</p><div class="intro-badges"><div class="local-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6z"/><path d="m9 12 2 2 4-5"/></svg><span data-ja="完全ローカル処理" data-en="Fully local processing">完全ローカル処理</span></div><div id="sessionStatus" class="session-badge" data-ja="保存期間: 未設定" data-en="Retention: not set">保存期間: 未設定</div><button id="sessionChangeBtn" class="session-change-btn" type="button" hidden data-ja="保存期間を変更" data-en="Change retention"><svg class="ui-icon" aria-hidden="true"><use href="#i-settings"></use></svg><span class="button-label">保存期間を変更</span></button></div></div>
-<div id="runtime" class="runtime" role="status" aria-live="polite"><span class="dot"></span><span id="runtimeText" data-ja="顔照合の準備をしています…" data-en="Preparing face matching…">顔照合の準備をしています…</span></div><button class="session-change-btn check-privacy-toggle" id="checkPrivacy" type="button" aria-expanded="false" aria-controls="handlingNotice" data-ja="顔データの取扱い" data-en="Handling face data">顔データの取扱い</button><div class="biometric-warning" id="handlingNotice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3Z" stroke-linejoin="round"/><path d="M12 9v5m0 3h.01" stroke-linecap="round"/></svg><div><strong data-ja="顔写真を使うときは参加者の同意を確認してください" data-en="Check consent before using a participant’s photo">顔写真を使うときは参加者の同意を確認してください</strong><span data-ja="小さな顔画像と照合データは端末に保存されます。不要になったら「登録者」から削除してください。" data-en="A thumbnail and matching data stay on this device. Delete them in People when no longer needed.">小さな顔画像と照合データは端末に保存されます。不要になったら「登録者」から削除してください。</span></div></div>
+<div class="intro"><p class="intro-copy" data-ja="顔照合または名前で、参加者の受付・入退場を記録できます。" data-en="Record check-ins, entries, and exits by face or by name.">顔照合または名前で、参加者の受付・入退場を記録できます。</p><div class="intro-badges"><div class="local-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6z"/><path d="m9 12 2 2 4-5"/></svg><span data-ja="完全ローカル処理" data-en="Fully local processing">完全ローカル処理</span></div></div></div>
+<div class="desk-strip">
+  <button id="sessionChangeBtn" class="desk-setting" type="button" aria-haspopup="dialog" aria-controls="sessionDialog" hidden><svg class="ui-icon" aria-hidden="true"><use href="#i-settings"></use></svg><span id="sessionStatus">—</span></button>
+  <div id="runtime" class="runtime" role="status" aria-live="polite"><span class="dot"></span><span id="runtimeText" data-ja="顔照合の準備をしています…" data-en="Preparing face matching…">顔照合の準備をしています…</span></div>
+  <button class="check-privacy-toggle" id="checkPrivacy" type="button" aria-expanded="false" aria-controls="handlingNotice"><span data-ja="顔データの扱い" data-en="Face data">顔データの扱い</span><svg class="desk-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+</div>
+<div class="biometric-warning" id="handlingNotice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3Z" stroke-linejoin="round"/><path d="M12 9v5m0 3h.01" stroke-linecap="round"/></svg><div><strong data-ja="顔写真を使うときは参加者の同意を確認してください" data-en="Check consent before using a participant’s photo">顔写真を使うときは参加者の同意を確認してください</strong><span data-ja="小さな顔画像と照合データは端末に保存されます。不要になったら「登録者」から削除してください。" data-en="A thumbnail and matching data stay on this device. Delete them in People when no longer needed.">小さな顔画像と照合データは端末に保存されます。不要になったら「登録者」から削除してください。</span></div></div>
+<div id="rosterReloadNotice" class="notice warn" role="alert" hidden><span id="rosterReloadMessage"></span> <button id="rosterReloadBtn" class="button compact-button" type="button" data-ja="再読み込み" data-en="Reload">再読み込み</button></div>
 <div id="modelNotice" class="notice warn" hidden></div>
 <nav class="tabs" aria-label="画面" data-en-aria="Views"><button class="tab active" aria-current="page" data-view="register" data-ja="登録" data-en="Register"><svg class="ui-icon" aria-hidden="true"><use href="#i-register"></use></svg><span class="button-label">登録</span></button><button class="tab" data-view="check" data-ja="受付" data-en="Check in"><svg class="ui-icon" aria-hidden="true"><use href="#i-checkin"></use></svg><span class="button-label">受付</span></button><button class="tab" data-view="history" data-ja="履歴" data-en="History"><svg class="ui-icon" aria-hidden="true"><use href="#i-history"></use></svg><span class="button-label">履歴</span></button><button class="tab" data-view="people" data-ja="登録者" data-en="People"><svg class="ui-icon" aria-hidden="true"><use href="#i-people"></use></svg><span class="button-label">登録者</span></button></nav><div id="receptionBar" class="reception-bar" aria-live="polite"><div class="reception-brand"><span data-ja="受付モード" data-en="Reception mode">受付モード</span><span id="receptionSessionLabel" class="reception-session-label">未設定</span></div><div class="reception-stats"><div class="reception-stat"><strong id="receptionChecked">0</strong><span id="receptionCheckedLabel" data-ja="受付済み" data-en="checked in">受付済み</span></div><div class="reception-stat"><strong id="receptionRemaining">0</strong><span id="receptionRemainingLabel" data-ja="未受付" data-en="remaining">未受付</span></div><div class="reception-stat"><strong id="receptionTotal">0</strong><span data-ja="登録" data-en="registered">登録</span></div></div><button id="receptionManualBtn" class="button reception-manual" type="button"><svg class="ui-icon" aria-hidden="true"><use href="#i-people"></use></svg><span class="button-label">手動で受付</span></button><button id="receptionExitBtn" class="button reception-exit" type="button" data-ja="通常画面へ" data-en="Exit"><svg class="ui-icon" aria-hidden="true"><use href="#i-exit"></use></svg><span class="button-label">通常画面へ</span></button></div>
 <section id="view-register" class="panel active">
@@ -381,18 +456,21 @@ html:has(dialog:modal),body:has(dialog:modal){overflow:hidden}
   <label for="attendeeName" data-ja="参加者の名前" data-en="Attendee name">参加者の名前</label>
   <input id="attendeeName" type="text" maxlength="80" autocomplete="off" required>
   <div id="attendeeHintField" hidden><label for="attendeeHint" data-ja="同姓同名の区別（所属・受付番号など、任意）" data-en="Group or ticket number to tell people apart (optional)">同姓同名の区別（所属・受付番号など、任意）</label><input id="attendeeHint" type="text" maxlength="40" autocomplete="off"></div>
-  <button type="submit" class="button primary" id="nameOnlySubmit" data-ja="名簿に追加" data-en="Add to roster">名簿に追加</button>
+  <div class="name-only-actions"><button type="submit" class="button primary" id="nameOnlySubmit" data-ja="名簿に追加" data-en="Add to roster">名簿に追加</button><button id="csvRosterOpen" class="button csv-open" type="button" data-ja="CSVでまとめて登録" data-en="Import names from CSV"><svg class="ui-icon" aria-hidden="true"><use href="#i-table"></use></svg><span class="button-label">CSVでまとめて登録</span></button></div>
 </form>
 <div id="registerProgress" class="progress"><div class="progress-track"><div id="registerBar" class="progress-bar"></div></div><div class="progress-copy"><span id="registerStatus">0 / 0</span><span id="registerDetail"></span></div></div><div id="registerBatchSummary" class="batch-summary" hidden><div class="batch-summary-copy"><strong id="registerBatchTitle"></strong><span id="registerBatchDetail"></span></div><div class="batch-summary-actions"><button id="registerFailureBtn" class="button" type="button" hidden data-ja="スキップを確認" data-en="Review skipped"><svg class="ui-icon" aria-hidden="true"><use href="#i-list"></use></svg><span class="button-label">スキップを確認</span></button><button id="registerRetryBtn" class="button" type="button" hidden data-ja="失敗分を選び直す" data-en="Choose replacements"><svg class="ui-icon" aria-hidden="true"><use href="#i-retry"></use></svg><span class="button-label">失敗分を選び直す</span></button><input id="registerRetryFiles" class="sr-only" type="file" accept="image/*" multiple></div></div>
 </div>
 <div class="workspace"><div class="workspace-head"><div><h2 data-ja="登録者" data-en="People">登録者</h2><p><span id="registerCount">0</span> <span data-ja="人登録済み" data-en="registered">人登録済み</span></p></div><div class="button-row"><button class="button" data-go="people" type="button" data-ja="一覧を開く" data-en="Open list"><svg class="ui-icon" aria-hidden="true"><use href="#i-people"></use></svg><span class="button-label">一覧を開く</span></button><button class="button primary" data-go="check" type="button" data-ja="受付へ" data-en="Check in"><svg class="ui-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg><span class="button-label">受付へ</span></button></div></div><div id="registerPreview" class="people-grid"></div></div>
 </section>
 <section id="view-check" class="panel">
-<div class="check-layout"><div class="workspace camera-workspace"><div class="workspace-head"><div><h2 id="cameraWorkflowTitle" data-ja="カメラで受付" data-en="Camera check-in">カメラで受付</h2><p id="cameraWorkflowLead" data-ja="同じ人と2回連続で一致したら、自動で受付時刻を記録します。" data-en="A check-in is recorded after the same person matches twice in a row.">同じ人と2回連続で一致したら、自動で受付時刻を記録します。</p></div><div class="button-row"><div class="checkin-progress"><strong id="checkinCountText">0 / 0</strong><span id="checkinProgressLabel" data-ja="受付済み" data-en="checked in">受付済み</span></div><button id="receptionModeBtn" class="button reception-mode-btn" type="button" data-ja="受付モード" data-en="Reception mode"><svg class="ui-icon" aria-hidden="true"><use href="#i-checkin"></use></svg><span class="button-label">受付モード</span></button></div></div><div class="check-actions">
+<div class="check-layout"><div class="workspace camera-workspace"><div class="workspace-head camera-heading">
+  <div class="camera-heading-line"><h2 id="cameraWorkflowTitle" data-ja="カメラで受付" data-en="Camera check-in">カメラで受付</h2><div class="checkin-progress"><strong id="checkinCountText">0 / 0</strong><span id="checkinProgressLabel" data-ja="受付済み" data-en="checked in">受付済み</span></div></div>
+  <p id="cameraWorkflowLead" data-ja="同じ人と2回連続で一致したら、自動で受付時刻を記録します。" data-en="A check-in is recorded after the same person matches twice in a row.">同じ人と2回連続で一致したら、自動で受付時刻を記録します。</p>
+</div><div class="check-actions">
   <button id="cameraStartBtn" class="button primary" type="button" data-ja="カメラを開始" data-en="Start camera"><svg class="ui-icon" aria-hidden="true"><use href="#i-camera"></use></svg><span class="button-label">カメラを開始</span></button>
-  <button type="button" id="checkManualBtn" class="button " data-ja="名前で手動受付" data-en="Search for manual check-in">名前で手動受付</button>
+  <button type="button" id="checkManualBtn" class="button manual-action"><svg class="ui-icon" aria-hidden="true"><use href="#i-search"></use></svg><span data-ja="名前で受付" data-en="Find by name">名前で受付</span></button>
 </div>
-<div id="cameraStage" class="camera-stage" data-feedback="idle"><video id="cameraVideo" playsinline muted></video><canvas id="cameraOverlay"></canvas><div id="cameraGuide" class="camera-guide" aria-live="polite"></div><div id="cameraResultBadge" class="camera-result-badge" aria-live="polite"><span id="cameraResultIcon" class="camera-result-icon"></span><div class="camera-result-copy"><div id="cameraResultTitle" class="camera-result-title"></div><div id="cameraResultDetail" class="camera-result-detail"></div></div></div><div class="camera-placeholder"><strong data-ja="カメラはまだ開始していません" data-en="Camera is not running">カメラはまだ開始していません</strong><span data-ja="「カメラを開始」を押してください" data-en="Select Start camera to begin">「カメラを開始」を押してください</span></div></div><div class="camera-toolbar"><div id="cameraStatus" class="camera-status"><span class="camera-status-dot"></span><span id="cameraStatusText" data-ja="待機中" data-en="Waiting">待機中</span></div><div class="camera-actions"><button id="cameraSwitchBtn" class="button" type="button" disabled data-ja="前後を切替" data-en="Switch camera"><svg class="ui-icon" aria-hidden="true"><use href="#i-switch-camera"></use></svg><span class="button-label">前後を切替</span></button></div></div><div class="camera-note" data-ja="カメラ映像や照合フレームは保存しません。カメラはこの画面を離れると自動停止します。" data-en="Camera video and match frames are never stored. The camera stops when you leave this screen.">カメラ映像や照合フレームは保存しません。カメラはこの画面を離れると自動停止します。</div></div><div class="workspace result-workspace"><div class="workspace-head"><div><h2 data-ja="照合結果" data-en="Match result">照合結果</h2><p data-ja="受付判断を大きく表示し、判定値とTop3は必要なときに確認できます。" data-en="Shows the check-in decision prominently, with metrics and Top 3 available when needed.">受付判断を大きく表示し、判定値とTop3は必要なときに確認できます。</p></div></div><div id="resultHero" class="result-hero" data-state="idle" aria-live="polite"><div class="result-status-row"><span id="resultStatusIcon" class="result-status-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg></span><div class="result-status-copy"><div id="resultLabel" class="result-label" data-ja="待機中" data-en="Waiting">待機中</div><div id="resultStateHint" class="result-state-hint" data-ja="カメラを開始すると自動判定します" data-en="Start the camera for automatic matching">カメラを開始すると自動判定します</div></div></div><div class="result-main"><div class="result-person"><img id="resultThumb" class="result-thumb" alt=""><span class="result-person-placeholder">•</span></div><div><div id="resultName" class="result-name">—</div><div id="resultSub" class="result-sub" data-ja="カメラを開始してください" data-en="Start the camera">カメラを開始してください</div></div></div><div id="resultConfirm" class="result-confirm"><span class="result-confirm-label" data-ja="連続確認" data-en="Confirmation">連続確認</span><span id="confirmDots" class="confirm-dots"></span><span id="confirmValue" class="result-confirm-value">0 / 2</span></div><details class="advanced-settings result-diagnostics"><summary data-ja="判定の詳細" data-en="Match details">判定の詳細</summary><div class="advanced-settings-body"><div id="resultMetrics" class="result-metrics empty"><div class="result-metric"><div class="metric-head"><span class="metric-label" data-ja="顔の一致度" data-en="Face similarity">顔の一致度</span><strong id="resultScore" class="metric-value">—</strong></div><div class="score-meter"><div id="resultScoreBar" class="score-meter-bar"></div><span id="resultThresholdMark" class="score-meter-threshold"></span></div><div id="resultThresholdText" class="metric-foot">—</div></div><div class="result-metric"><div class="metric-head"><span class="metric-label">Top1 − Top2</span><strong id="resultMargin" class="metric-value">—</strong></div><div id="resultMarginText" class="metric-foot">—</div></div></div></div></details></div><details id="rankingDetails" class="ranking-details" hidden><summary><span data-ja="Top3候補" data-en="Top 3 candidates">Top3候補</span><span id="rankingSummary" class="ranking-summary"></span></summary><div id="ranking" class="ranking"></div></details><div class="recent-checkins"><div class="recent-checkins-head"><span id="recentWorkflowTitle" class="recent-checkins-title" data-ja="直近の受付" data-en="Recent check-ins">直近の受付</span><button class="recent-checkins-link" type="button" data-go="history" data-ja="履歴を開く" data-en="Open history"><svg class="ui-icon" aria-hidden="true"><use href="#i-history"></use></svg><span class="button-label">履歴を開く</span></button></div><div id="recentCheckins" class="recent-checkin-list"></div></div><div class="notice" style="margin-top:10px"><span data-ja="標準設定では、同じ人と2回連続で一致したときに記録します。数値の調整は「判定の厳しさ」の詳細設定から行えます。" data-en="With standard settings, a record is made after two consecutive matches. Numeric tuning is available under Advanced settings.">標準設定では、同じ人と2回連続で一致したときに記録します。数値の調整は「判定の厳しさ」の詳細設定から行えます。</span></div></div></div>
+<div id="cameraStage" class="camera-stage" data-feedback="idle"><video id="cameraVideo" playsinline muted></video><canvas id="cameraOverlay"></canvas><div id="cameraGuide" class="camera-guide" aria-live="polite"></div><div id="cameraResultBadge" class="camera-result-badge" aria-live="polite"><span id="cameraResultIcon" class="camera-result-icon"></span><div class="camera-result-copy"><div id="cameraResultTitle" class="camera-result-title"></div><div id="cameraResultDetail" class="camera-result-detail"></div></div></div><div class="camera-placeholder"><svg class="ui-icon" aria-hidden="true"><use href="#i-camera"></use></svg><strong data-ja="カメラは停止中です" data-en="Camera is off">カメラは停止中です</strong></div></div><div class="camera-toolbar"><div id="cameraStatus" class="camera-status"><span class="camera-status-dot"></span><span id="cameraStatusText" data-ja="待機中" data-en="Waiting">待機中</span></div><div class="camera-actions"><button id="receptionModeBtn" class="button reception-mode-btn" type="button" data-ja="受付モード" data-en="Reception mode"><svg class="ui-icon" aria-hidden="true"><use href="#i-checkin"></use></svg><span class="button-label">受付モード</span></button><button id="cameraSwitchBtn" class="button" type="button" disabled data-ja="前後を切替" data-en="Switch camera"><svg class="ui-icon" aria-hidden="true"><use href="#i-switch-camera"></use></svg><span class="button-label">前後を切替</span></button></div></div><div class="camera-note" data-ja="カメラ映像や照合フレームは保存しません。カメラはこの画面を離れると自動停止します。" data-en="Camera video and match frames are never stored. The camera stops when you leave this screen.">カメラ映像や照合フレームは保存しません。カメラはこの画面を離れると自動停止します。</div></div><div class="workspace result-workspace"><div class="workspace-head"><div><h2 data-ja="照合結果" data-en="Match result">照合結果</h2><p data-ja="受付判断を大きく表示し、判定値とTop3は必要なときに確認できます。" data-en="Shows the check-in decision prominently, with metrics and Top 3 available when needed.">受付判断を大きく表示し、判定値とTop3は必要なときに確認できます。</p></div></div><div id="resultHero" class="result-hero" data-state="idle" aria-live="polite"><div class="result-status-row"><span id="resultStatusIcon" class="result-status-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg></span><div class="result-status-copy"><div id="resultLabel" class="result-label" data-ja="待機中" data-en="Waiting">待機中</div><div id="resultStateHint" class="result-state-hint" data-ja="カメラを開始すると自動判定します" data-en="Start the camera for automatic matching">カメラを開始すると自動判定します</div></div></div><div class="result-main"><div class="result-person"><img id="resultThumb" class="result-thumb" alt=""><span class="result-person-placeholder">•</span></div><div><div id="resultName" class="result-name">—</div><div id="resultSub" class="result-sub" data-ja="カメラを開始してください" data-en="Start the camera">カメラを開始してください</div></div></div><div id="resultConfirm" class="result-confirm"><span class="result-confirm-label" data-ja="連続確認" data-en="Confirmation">連続確認</span><span id="confirmDots" class="confirm-dots"></span><span id="confirmValue" class="result-confirm-value">0 / 2</span></div><details class="advanced-settings result-diagnostics"><summary data-ja="判定の詳細" data-en="Match details">判定の詳細</summary><div class="advanced-settings-body"><div id="resultMetrics" class="result-metrics empty"><div class="result-metric"><div class="metric-head"><span class="metric-label" data-ja="顔の一致度" data-en="Face similarity">顔の一致度</span><strong id="resultScore" class="metric-value">—</strong></div><div class="score-meter"><div id="resultScoreBar" class="score-meter-bar"></div><span id="resultThresholdMark" class="score-meter-threshold"></span></div><div id="resultThresholdText" class="metric-foot">—</div></div><div class="result-metric"><div class="metric-head"><span class="metric-label">Top1 − Top2</span><strong id="resultMargin" class="metric-value">—</strong></div><div id="resultMarginText" class="metric-foot">—</div></div></div></div></details></div><details id="rankingDetails" class="ranking-details" hidden><summary><span data-ja="Top3候補" data-en="Top 3 candidates">Top3候補</span><span id="rankingSummary" class="ranking-summary"></span></summary><div id="ranking" class="ranking"></div></details><div class="recent-checkins"><div class="recent-checkins-head"><span id="recentWorkflowTitle" class="recent-checkins-title" data-ja="直近の受付" data-en="Recent check-ins">直近の受付</span><button class="recent-checkins-link" type="button" data-go="history" data-ja="履歴を開く" data-en="Open history"><svg class="ui-icon" aria-hidden="true"><use href="#i-history"></use></svg><span class="button-label">履歴を開く</span></button></div><div id="recentCheckins" class="recent-checkin-list"></div></div><div class="notice" style="margin-top:10px"><span data-ja="標準設定では、同じ人と2回連続で一致したときに記録します。数値の調整は「判定の厳しさ」の詳細設定から行えます。" data-en="With standard settings, a record is made after two consecutive matches. Numeric tuning is available under Advanced settings.">標準設定では、同じ人と2回連続で一致したときに記録します。数値の調整は「判定の厳しさ」の詳細設定から行えます。</span></div></div></div>
 <div class="workspace"><div class="workspace-head"><div><h2 data-ja="画像で照合" data-en="Match a photo">画像で照合</h2><p data-ja="検証用です。画像での照合は受付時刻を記録しません。" data-en="For testing. Photo matching does not record a check-in.">検証用です。画像での照合は受付時刻を記録しません。</p></div><label class="button"><input id="checkFile" class="sr-only" type="file" accept="image/*"><svg class="ui-icon" aria-hidden="true"><use href="#i-image"></use></svg><span data-ja="画像を選択" data-en="Choose photo">画像を選択</span></label><input id="checkFileFallback" class="sr-only" type="file"><button type="button" class="file-fallback-button" data-target="checkFileFallback" data-ja="ファイルから選択" data-en="Choose from files">ファイルから選択</button></div><div id="checkPreview" class="preview-box compact-preview"><span data-ja="ここに照合画像を表示します" data-en="Match photo preview appears here">ここに照合画像を表示します</span></div></div>
 <div class="workspace threshold-settings"><div class="workspace-head"><div><h2 data-ja="判定の厳しさ" data-en="Match strictness">判定の厳しさ</h2><p data-ja="受付で使いやすい3段階から選ぶか、スライダーで細かく調整できます。変更はこの端末だけに保存され、次の判定から反映されます。" data-en="Choose one of three practical presets or fine-tune with sliders. Changes are saved only on this device and apply to the next match.">受付で使いやすい3段階から選ぶか、スライダーで細かく調整できます。変更はこの端末だけに保存され、次の判定から反映されます。</p></div><button id="settingsResetBtn" class="button compact-button" type="button" data-ja="標準に戻す" data-en="Reset to default"><svg class="ui-icon" aria-hidden="true"><use href="#i-reset"></use></svg><span class="button-label">標準に戻す</span></button></div>
 <div class="preset-row" role="group" aria-label="判定プリセット" data-en-aria="Matching preset"><button class="preset-button" type="button" data-preset="easy"><strong data-ja="見つけやすい" data-en="Easier match">見つけやすい</strong><span data-ja="照合しやすさを優先" data-en="Prioritize easier matching">照合しやすさを優先</span></button><button class="preset-button" type="button" data-preset="standard"><strong data-ja="標準" data-en="Standard">標準</strong><span data-ja="迷ったらこれ" data-en="Recommended default">迷ったらこれ</span></button><button class="preset-button" type="button" data-preset="strict"><strong data-ja="慎重" data-en="Stricter">慎重</strong><span data-ja="誤一致を抑えたいとき" data-en="Reduce false matches">誤一致を抑えたいとき</span></button></div>
@@ -438,13 +516,13 @@ html:has(dialog:modal),body:has(dialog:modal){overflow:hidden}
       <div class="roster-file-row"><div><strong><span data-ja="登録データ" data-en="Registration file">登録データ</span></strong><small><span data-ja="パスワード保護 · .popupface" data-en="Encrypted · .popupface">パスワード保護 · .popupface</span></small></div><div class="roster-actions" role="group" aria-label="登録データ" data-en-aria="Registration file"><button id="registrationExportBtn" class="button roster-action" type="button" data-ja="保存" data-en="Save"><svg class="ui-icon" aria-hidden="true"><use href="#i-save-copy"></use></svg><span class="button-label">保存</span></button><button id="registrationImportBtn" class="button roster-action" type="button" data-ja="読み込み" data-en="Load"><svg class="ui-icon" aria-hidden="true"><use href="#i-folder-open"></use></svg><span class="button-label">読み込み</span></button></div></div>
     </div>
   </div>
-<div class="people-toolbar"><label class="people-search"><svg class="ui-icon" aria-hidden="true"><use href="#i-search"></use></svg><input id="peopleSearch" type="search" placeholder="名前で検索" aria-label="名前で検索" data-en-aria="Search by name"></label><div id="peopleFilters" class="filter-tabs" role="group" aria-label="登録者の絞り込み" data-en-aria="Filter people"><button class="filter-tab active" type="button" data-people-filter="all" data-ja="すべて" data-en="All">すべて</button><button class="filter-tab" type="button" data-people-filter="pending">未受付</button><button class="filter-tab" type="button" data-people-filter="done">受付済み</button></div></div><div id="peopleGrid" class="people-grid"></div>
+<div class="people-toolbar"><label class="people-search"><svg class="ui-icon" aria-hidden="true"><use href="#i-search"></use></svg><input id="peopleSearch" type="search" placeholder="名前で検索" aria-label="名前で検索" data-en-aria="Search by name"></label><div id="peopleFilters" class="filter-tabs" role="group" aria-label="登録者の絞り込み" data-en-aria="Filter people"><button class="filter-tab active" type="button" data-people-filter="all" data-ja="すべて" data-en="All">すべて</button><button class="filter-tab" type="button" data-people-filter="pending">未受付</button><button class="filter-tab" type="button" data-people-filter="done">受付済み</button></div></div><p id="faceRemovalStatus" class="face-removal-status" role="status"></p><div id="peopleGrid" class="people-grid"></div>
   <div class="roster-foot"><span data-ja="カードで変更した名前は自動保存されます。" data-en="Name changes on each card are saved automatically.">カードで変更した名前は自動保存されます。</span><button id="deleteAllBtn" class="button roster-delete" type="button" data-ja="すべての登録データを削除" data-en="Delete all registration data"><svg class="ui-icon" aria-hidden="true"><use href="#i-trash"></use></svg><span class="button-label">すべての登録データを削除</span></button></div>
 </div><input id="addEmbeddingFile" class="sr-only" type="file" accept="image/*"><input id="registrationImportFile" class="sr-only" type="file" accept=".popupface,application/octet-stream,application/json">
 
 </section>
 </main>
-<footer class="app-footer"><div class="footer-inner"><div class="footer-meta"><span id="footerVersion">v1.1.2</span><span aria-hidden="true">·</span><span>MIT License</span></div><a class="footer-link" href="https://github.com/ttomohisa/htmlapps-popup-face-check-in" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></div></footer>
+<footer class="app-footer"><div class="footer-inner"><div class="footer-meta"><span id="footerVersion">v1.2.0</span><span aria-hidden="true">·</span><span>MIT License</span></div><a class="footer-link" href="https://github.com/ttomohisa/htmlapps-popup-face-check-in" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></div></footer>
 <nav class="app-mobile-bottom-bar" id="appMobileBottomBar" style="--app-mobile-bottom-items:4" aria-label="画面" data-en-aria="Views">
 <button class="app-mobile-bottom-item active is-active" type="button" data-mobile-key="register" data-view="register" data-ja="登録" data-en="Register" aria-current="page"><svg class="ui-icon" aria-hidden="true"><use href="#i-register"></use></svg><span class="button-label">登録</span></button>
 <button class="app-mobile-bottom-item" type="button" data-mobile-key="check" data-view="check" data-ja="受付" data-en="Check in"><svg class="ui-icon" aria-hidden="true"><use href="#i-checkin"></use></svg><span class="button-label">受付</span></button>
@@ -464,6 +542,22 @@ html:has(dialog:modal),body:has(dialog:modal){overflow:hidden}
 <dialog id="registrationImportDialog" aria-labelledby="registrationImportDialogHeading"><div class="dialog-head"><h3 id="registrationImportDialogHeading" data-ja="登録データを読み込む" data-en="Load registration data">登録データを読み込む</h3><button class="dialog-close" id="registrationImportClose" type="button" aria-label="閉じる" data-en-aria="Close"><svg class="ui-icon" aria-hidden="true"><use href="#i-x"></use></svg></button></div><div class="dialog-body"><div id="importPasswordStep" class="import-password-step"><div class="file-info"><strong id="registrationImportFileName">—</strong><span data-ja="パスワードを入力して内容を確認します。" data-en="Enter the password to inspect the file.">パスワードを入力して内容を確認します。</span></div><div class="field" style="margin-top:12px"><label for="registrationImportPassword" data-ja="ファイルのパスワード" data-en="File password">ファイルのパスワード</label><div class="password-control"><input id="registrationImportPassword" type="password" autocomplete="current-password"><button class="password-toggle" type="button" data-password-toggle="registrationImportPassword" aria-label="パスワードを表示" aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="#i-eye"></use></svg></button></div></div><div id="registrationImportError" class="dialog-error"></div><div class="file-actions"><button id="registrationImportCancel" class="button" type="button" data-ja="キャンセル" data-en="Cancel"><span class="button-label">キャンセル</span></button><button id="registrationImportDecrypt" class="button primary" type="button" data-ja="内容を確認" data-en="Review contents"><svg class="ui-icon" aria-hidden="true"><use href="#i-lock"></use></svg><span class="button-label">内容を確認</span></button></div></div><div id="importPreview" class="import-preview" hidden><div class="file-dialog-summary"><div><strong id="registrationImportPeople">0</strong><span data-ja="登録者" data-en="people">登録者</span></div><div><strong id="registrationImportRecords">0</strong><span data-ja="照合用データ" data-en="matching records">照合用データ</span></div><div><strong id="registrationImportCreated">—</strong><span data-ja="ファイル作成" data-en="file created">ファイル作成</span></div></div><div id="registrationImportCompatibility" class="file-info"></div><div id="registrationImportMergeBlock"><div class="import-options"><label class="import-option"><input type="radio" name="importMode" value="add" checked><span><strong data-ja="現在の登録に追加" data-en="Add to current registration">現在の登録に追加</strong><span data-ja="今いる登録者と受付履歴を残して追加します。同じ登録情報は重複させません。" data-en="Keep current people and check-in history, then add the file. Duplicate registration IDs are not added twice.">今いる登録者と受付履歴を残して追加します。同じ登録情報は重複させません。</span></span></label><label class="import-option"><input type="radio" name="importMode" value="replace"><span><strong data-ja="現在の登録を置き換え" data-en="Replace current registration">現在の登録を置き換え</strong><span data-ja="現在の登録者と受付履歴を削除して、このファイルの登録者に入れ替えます。" data-en="Delete current people and check-in history, then replace them with the people in this file.">現在の登録者と受付履歴を削除して、このファイルの登録者に入れ替えます。</span></span></label></div><div id="registrationImportDuplicate" class="registration-file-note"></div></div><div class="import-retention"><strong data-ja="読み込み後の保存期間" data-en="Retention after import">読み込み後の保存期間</strong><div class="compact-options"><label class="compact-option"><input type="radio" name="importRetention" value="today" checked><span><strong data-ja="今日だけ" data-en="Today only">今日だけ</strong><span data-ja="今日の終了時に自動で削除" data-en="Automatically deleted at the end of today">今日の終了時に自動で削除</span></span></label><label class="compact-option"><input type="radio" name="importRetention" value="session"><span><strong data-ja="ブラウザを閉じるまで" data-en="Until browser closes">ブラウザを閉じるまで</strong><span data-ja="この利用中だけ一時的に保存" data-en="Temporarily kept for this browser session">この利用中だけ一時的に保存</span></span></label><label class="compact-option"><input type="radio" name="importRetention" value="manual"><span><strong data-ja="手動で削除" data-en="Delete manually">手動で削除</strong><span data-ja="全削除するまでこの端末に保存" data-en="Kept on this device until you delete all">全削除するまでこの端末に保存</span></span></label></div></div><div id="importWorkflowBlock" class="import-retention"><strong data-ja="利用方法" data-en="Use mode">利用方法</strong><div class="workflow-options"><label class="workflow-option"><input type="radio" name="importWorkflow" value="checkin" checked><span><strong data-ja="受付" data-en="Check-in">受付</strong><span data-ja="1人につき1回の受付" data-en="One check-in per person">1人につき1回の受付</span></span></label><label class="workflow-option"><input type="radio" name="importWorkflow" value="entryexit"><span><strong data-ja="入退場" data-en="Entry / exit">入退場</strong><span data-ja="入場・退場を繰り返し記録" data-en="Repeated entry and exit records">入場・退場を繰り返し記録</span></span></label></div><div id="importWorkflowNote" class="registration-file-note"></div></div><div class="file-warning" data-ja="読み込んだ顔の照合用データも生体情報として慎重に取り扱ってください。保存期間はファイルから引き継がず、この端末であらためて選択します。" data-en="Treat imported face-matching data as biometric data. Retention is not inherited from the file; choose it again for this device.">読み込んだ顔の照合用データも生体情報として慎重に取り扱ってください。保存期間はファイルから引き継がず、この端末であらためて選択します。</div><label class="privacy-ack"><input id="registrationImportAck" type="checkbox"><span data-ja="取扱い上の注意を確認しました" data-en="I have reviewed the handling precautions">取扱い上の注意を確認しました</span></label><div id="registrationImportApplyError" class="dialog-error"></div><div class="file-actions"><button id="registrationImportBack" class="button" type="button" data-ja="戻る" data-en="Back"><svg class="ui-icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg><span class="button-label">戻る</span></button><button id="registrationImportApply" class="button primary" type="button" disabled data-ja="読み込む" data-en="Import"><svg class="ui-icon" aria-hidden="true"><use href="#i-file-import"></use></svg><span class="button-label">読み込む</span></button></div></div></div></dialog>
 
 <dialog id="duplicateDialog" aria-labelledby="duplicateDialogHeading"><div class="dialog-head"><h3 id="duplicateDialogHeading" data-ja="すでに登録されている可能性があります" data-en="Possible duplicate registration">すでに登録されている可能性があります</h3><button class="dialog-close" id="duplicateClose" type="button" aria-label="閉じる" data-en-aria="Close"><svg class="ui-icon"><use href="#i-x"></use></svg></button></div><div class="dialog-body"><p data-ja="新しい写真が、次の登録者とかなり似ています。自動では統合しません。" data-en="This photo is very similar to an existing person. It will not be merged automatically.">新しい写真が、次の登録者とかなり似ています。自動では統合しません。</p><div class="duplicate-candidate"><img id="duplicateThumb" alt=""><div><strong id="duplicateName">—</strong><div id="duplicateScore" class="registration-file-note"></div></div></div><div class="file-actions"><button id="duplicateSkip" class="button" type="button" data-ja="スキップ" data-en="Skip"><span class="button-label">スキップ</span></button><button id="duplicateSeparate" class="button" type="button" data-ja="別人として登録" data-en="Register separately"><span class="button-label">別人として登録</span></button><button id="duplicateMerge" class="button primary" type="button" data-ja="この人の写真として追加" data-en="Add photo to this person"><span class="button-label">この人の写真として追加</span></button></div></div></dialog>
+<dialog id="faceRemovalDialog" aria-labelledby="faceRemovalTitle" aria-describedby="faceRemovalLead faceRemovalNote">
+  <div class="dialog-head">
+    <h3 id="faceRemovalTitle" data-ja="名前だけに切り替え" data-en="Switch to name only">名前だけに切り替え</h3>
+    <button id="faceRemovalClose" class="dialog-close" type="button" aria-label="閉じる" data-en-aria="Close"><svg class="ui-icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+  </div>
+  <div class="dialog-body">
+    <p><strong id="faceRemovalName"></strong></p>
+    <p id="faceRemovalLead" data-ja="この人の顔画像と照合用データをこの端末から削除します。名前と受付・入退場の記録は残ります。" data-en="Delete this person's face image and matching data from this device. Their name and attendance history will stay.">この人の顔画像と照合用データをこの端末から削除します。名前と受付・入退場の記録は残ります。</p>
+    <p id="faceRemovalNote" data-ja="元に戻せません。すでに保存した登録ファイルや他の端末のデータは変わりません。" data-en="This cannot be undone. Previously saved files and data on other devices are not changed.">元に戻せません。すでに保存した登録ファイルや他の端末のデータは変わりません。</p>
+    <p id="faceRemovalError" class="dialog-error" role="alert"></p>
+    <div class="file-actions">
+      <button id="faceRemovalCancel" class="button" type="button" autofocus data-ja="キャンセル" data-en="Cancel">キャンセル</button>
+      <button id="faceRemovalConfirm" class="button danger" type="button" data-ja="顔データを削除" data-en="Delete face data"><svg class="ui-icon" aria-hidden="true"><use href="#i-trash"></use></svg><span class="button-label">顔データを削除</span></button>
+    </div>
+  </div>
+</dialog>
 <dialog id="removeEmbeddingDialog" aria-labelledby="removeEmbeddingDialogHeading"><div class="dialog-head"><h3 id="removeEmbeddingDialogHeading" data-ja="追加した写真のデータを削除" data-en="Remove added photo data">追加した写真のデータを削除</h3><button class="dialog-close" id="removeEmbeddingClose" type="button" aria-label="閉じる" data-en-aria="Close"><svg class="ui-icon"><use href="#i-x"></use></svg></button></div><div class="dialog-body"><p id="removeEmbeddingLead"></p><div class="file-actions"><button id="removeEmbeddingCancel" class="button" type="button" data-ja="キャンセル" data-en="Cancel"><span class="button-label">キャンセル</span></button><button id="removeEmbeddingConfirm" class="button danger" type="button"><svg class="ui-icon"><use href="#i-trash"></use></svg><span class="button-label">削除</span></button></div></div></dialog>
 <dialog id="manualReceptionDialog" aria-labelledby="manualReceptionTitle"><div class="dialog-head"><h3 id="manualReceptionTitle">手動で受付</h3><button class="dialog-close" id="manualReceptionClose" type="button" aria-label="閉じる" data-en-aria="Close"><svg class="ui-icon"><use href="#i-x"></use></svg></button></div>
 <div class="dialog-body">
@@ -473,16 +567,49 @@ html:has(dialog:modal),body:has(dialog:modal){overflow:hidden}
   <button id="manualRegister" class="button" type="button" hidden></button>
 </div></dialog>
 <dialog id="preflightDialog" aria-labelledby="preflightTitle"><div class="dialog-head"><h3 id="preflightTitle" data-ja="受付を開始する準備" data-en="Ready to start">受付を開始する準備</h3><button class="dialog-close" id="preflightClose" type="button" aria-label="閉じる" data-en-aria="Close"><svg class="ui-icon"><use href="#i-x"></use></svg></button></div><div class="dialog-body"><p data-ja="本番前に登録者・顔照合・カメラを確認します。" data-en="Check people, matching, and camera before starting.">本番前に登録者・顔照合・カメラを確認します。</p><div id="preflightList" class="preflight-list"></div><div id="preflightError" class="dialog-error"></div><div class="file-actions preflight-actions"><button type="button" id="preflightRegister" class="button " data-ja="登録画面へ" data-en="Go to registration">登録画面へ</button><button type="button" id="preflightManual" class="button " data-ja="名前で手動受付" data-en="Search for manual check-in">名前で手動受付</button><button id="preflightCancel" class="button" type="button" data-ja="キャンセル" data-en="Cancel"><span class="button-label">キャンセル</span></button><button id="preflightStart" class="button primary" type="button"><svg class="ui-icon"><use href="#i-camera"></use></svg><span class="button-label">受付モードを開始</span></button></div></div></dialog>
-<dialog id="helpDialog" aria-labelledby="helpTitle"><div class="dialog-head"><h3 id="helpTitle" data-ja="使い方と注意事項" data-en="How to use and precautions">使い方と注意事項</h3><button class="dialog-close" id="helpClose" aria-label="閉じる" data-en-aria="Close"><svg class="ui-icon" aria-hidden="true"><use href="#i-x"></use></svg></button></div><div class="dialog-body"><h4 data-ja="使い方" data-en="How to use">使い方</h4><ol><li data-ja="開始時に「受付」または「入退場」と、顔データの保存期間を選びます。" data-en="When starting a session, choose Check-in or Entry / exit and how long to keep the data.">開始時に「受付」または「入退場」と、顔データの保存期間を選びます。</li><li data-ja="「登録」で「写真で登録」か「名前で登録」を選びます。同姓同名の人には所属や受付番号を添えられます。" data-en="Choose By photo or By name in Register. For people with the same name, add a group or ticket number.">「登録」で「写真で登録」か「名前で登録」を選びます。同姓同名の人には所属や受付番号を添えられます。</li><li data-ja="「受付」でカメラを開始します。本番では「受付モード」を押すと、登録者・顔照合・カメラを確認してから受付向け画面へ切り替わります。" data-en="Start the camera in Check-in. Use Reception mode to check the roster, face matching and camera before opening the desk.">「受付」でカメラを開始します。本番では「受付モード」を押すと、登録者・顔照合・カメラを確認してから受付向け画面へ切り替わります。</li><li data-ja="手動受付で名前が見つからないときは、その場で名簿に追加してから受付できます。記録を間違えたら「取り消す」を押します。" data-en="If a name is missing in manual reception, add it to the roster, then record attendance. Choose Undo to correct the last action.">手動受付で名前が見つからないときは、その場で名簿に追加してから受付できます。記録を間違えたら「取り消す」を押します。</li><li data-ja="「履歴」では記録を1件ずつ取り消せます。確認後に取り消し、直後なら「元に戻す」で復元できます。" data-en="In History, you can remove an individual record after confirmation. Choose Undo immediately afterward to restore it.">「履歴」では記録を1件ずつ取り消せます。確認後に取り消し、直後なら「元に戻す」で復元できます。</li></ol><h4 data-ja="登録者を探す" data-en="Find attendees">登録者を探す</h4><p data-ja="「登録者」では名前検索と状態フィルターを使えます。受付では「未受付 / 受付済み」、入退場では「会場外 / 会場内」に自動で切り替わります。" data-en="In People, search by name and filter by attendance. The filters show check-in status or whether someone is inside, depending on the session.">「登録者」では名前検索と状態フィルターを使えます。受付では「未受付 / 受付済み」、入退場では「会場外 / 会場内」に自動で切り替わります。</p><h4 data-ja="保存するもの" data-en="What is stored">保存するもの</h4><p data-ja="名前、同姓同名を区別する補足、登録日時、受付・入退場の記録を保存します。写真で登録すると、小さな顔画像と最大3件の照合データも保存します。元の写真、追加写真、カメラ映像は保持しません。" data-en="The app stores names, optional details for duplicate names, registration time and attendance. Photo registrations also store a small portrait and up to three matching samples. Original photos, additional photos and live camera frames are not kept.">名前、同姓同名を区別する補足、登録日時、受付・入退場の記録を保存します。写真で登録すると、小さな顔画像と最大3件の照合データも保存します。元の写真、追加写真、カメラ映像は保持しません。</p><h4 data-ja="保存期間" data-en="Retention">保存期間</h4><p data-ja="「今日だけ / ブラウザを閉じるまで / 手動で削除」から選びます。保存期間は開始後も変更できます。「受付 / 入退場」は記録形式が異なるため途中変更せず、切り替える場合は全削除して新しいセッションを開始します。" data-en="Choose Today only, Until browser closes or Delete manually. You can change retention later. To switch between Check-in and Entry / exit, delete the session data and start a new session.">「今日だけ / ブラウザを閉じるまで / 手動で削除」から選びます。保存期間は開始後も変更できます。「受付 / 入退場」は記録形式が異なるため途中変更せず、切り替える場合は全削除して新しいセッションを開始します。</p><h4 data-ja="判定について" data-en="Face matching">判定について</h4><p data-ja="通常は「見つけやすい / 標準 / 慎重」から選べます。数値スライダーや生の判定値は詳細設定にあります。顔照合は本人確認を保証するものではないため、重要な本人確認やアクセス制御には使わないでください。" data-en="Choose an easier, standard or stricter match. Advanced settings show the thresholds and scores. Face matching can make mistakes. Do not use it to verify identity or control access.">通常は「見つけやすい / 標準 / 慎重」から選べます。数値スライダーや生の判定値は詳細設定にあります。顔照合は本人確認を保証するものではないため、重要な本人確認やアクセス制御には使わないでください。</p><h4 data-ja="プライバシー / 生体情報" data-en="Privacy and biometric data">プライバシー / 生体情報</h4><p data-ja="処理はこの端末のブラウザ内で行います。小さな顔画像や照合用データは個人を識別し得るため、利用目的・必要性・同意や組織内ルールを確認し、アクセスできる人を限定してください。利用終了後は「すべての登録データを削除」で明示的に消去することを推奨します。" data-en="Processing takes place in this browser. Portraits and matching samples may identify people. Confirm the purpose and consent, follow your organization’s rules, and limit who can access the device. When finished, use Delete all registration data.">処理はこの端末のブラウザ内で行います。小さな顔画像や照合用データは個人を識別し得るため、利用目的・必要性・同意や組織内ルールを確認し、アクセスできる人を限定してください。利用終了後は「すべての登録データを削除」で明示的に消去することを推奨します。</p><h4 data-ja="登録データの保存 / 読み込み" data-en="Save and load registration data">登録データの保存 / 読み込み</h4><p data-ja="参加者名だけのCSVと、パスワードで保護した専用登録ファイルを保存できます。専用ファイルには受付・入退場履歴を含めません。読み込み時に保存期間と利用方法を確認します。" data-en="The name-list CSV contains only names. The password-protected registration file can also store portraits and matching samples. Attendance history is separate. Review retention and the import options before loading the file.">参加者名だけのCSVと、パスワードで保護した専用登録ファイルを保存できます。専用ファイルには受付・入退場履歴を含めません。読み込み時に保存期間と利用方法を確認します。</p><h4 data-ja="履歴の検索と出力" data-en="Search and export history">履歴の検索と出力</h4><p data-ja="履歴は名前と記録方法（すべて / 手動 / 顔照合）で絞り込めます。表示件数と全件数を確認でき、絞り込みは解除できます。CSV / JSONは絞り込みに関係なく全履歴を出力します。名前・日時・記録方法・一致度などを含み、顔画像・照合用データ・カメラ映像は含めません。" data-en="Filter history by name and recording method (All / Manual / Face matching), review the shown and total counts, or clear the filters. CSV / JSON always exports all history, regardless of filters. Exports contain names, times, methods and similarity, but no face images, matching data or camera video.">履歴は名前と記録方法（すべて / 手動 / 顔照合）で絞り込めます。表示件数と全件数を確認でき、絞り込みは解除できます。CSV / JSONは絞り込みに関係なく全履歴を出力します。名前・日時・記録方法・一致度などを含み、顔画像・照合用データ・カメラ映像は含めません。</p><details class="build-details">
+
+<dialog id="csvRosterDialog" class="csv-roster" aria-labelledby="csvRosterTitle">
+  <div class="dialog-head">
+    <h3 id="csvRosterTitle" data-ja="CSVでまとめて登録" data-en="Import names from CSV">CSVでまとめて登録</h3>
+    <button id="csvRosterClose" class="dialog-close" type="button" aria-label="閉じる" data-en-aria="Close"><svg class="ui-icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+  </div>
+  <div class="dialog-body">
+    <p data-ja="名前の列だけを読み込みます。メールアドレスや電話番号など、ほかの列は登録しません。" data-en="Only the name column is imported. Email addresses, phone numbers and other columns are not saved.">名前の列だけを読み込みます。メールアドレスや電話番号など、ほかの列は登録しません。</p>
+    <div class="csv-source">
+      <input id="csvRosterFile" type="file" accept=".csv,text/csv" hidden>
+      <button id="csvRosterChoose" class="button" type="button" data-ja="CSVを選ぶ" data-en="Choose CSV">CSVを選ぶ</button>
+      <span id="csvRosterFilename" aria-live="polite"></span>
+    </div>
+    <div id="csvRosterOptions" hidden>
+      <div class="csv-columns">
+        <label><span data-ja="文字コード" data-en="Encoding">文字コード</span>
+          <select id="csvRosterEncoding"><option value="utf-8">UTF-8</option><option value="shift_jis">Shift_JIS / Windows-31J</option></select>
+        </label>
+        <label><span data-ja="名前の列" data-en="Name column">名前の列</span><select id="csvRosterColumn"><option value="">選択してください</option></select></label>
+      </div>
+      <label class="csv-header"><input id="csvRosterHeader" type="checkbox" checked><span data-ja="1行目は見出し" data-en="First row contains headings">1行目は見出し</span></label>
+    </div>
+    <p id="csvRosterSummary" class="csv-summary" aria-live="polite"></p>
+    <p id="csvRosterError" class="csv-error" role="alert"></p>
+    <ul id="csvRosterPreview" tabindex="0" aria-label="登録する名前" data-en-aria="Names to import"></ul>
+  </div>
+  <div class="csv-actions">
+      <button id="csvRosterCancel" class="button" type="button" data-ja="キャンセル" data-en="Cancel">キャンセル</button>
+      <button id="csvRosterSubmit" class="button primary" type="button" data-ja="名簿に追加" data-en="Add to roster" disabled>名簿に追加</button>
+  </div>
+</dialog>
+<dialog id="helpDialog" aria-labelledby="helpTitle"><div class="dialog-head"><h3 id="helpTitle" data-ja="使い方と注意事項" data-en="How to use and precautions">使い方と注意事項</h3><button class="dialog-close" id="helpClose" aria-label="閉じる" data-en-aria="Close"><svg class="ui-icon" aria-hidden="true"><use href="#i-x"></use></svg></button></div><div class="dialog-body"><h4 data-ja="使い方" data-en="How to use">使い方</h4><ol><li data-ja="開始時に「受付」または「入退場」と、顔データの保存期間を選びます。" data-en="When starting a session, choose Check-in or Entry / exit and how long to keep the data.">開始時に「受付」または「入退場」と、顔データの保存期間を選びます。</li><li data-ja="「登録」で「写真で登録」か「名前で登録」を選びます。「名前で登録」ではCSVからまとめて追加できます。同姓同名の人は「登録者」で所属や受付番号を添えられます。" data-en="Choose By photo or By name in Register. Under By name, use Import names from CSV to add several people. To distinguish duplicate names later, add a group or ticket number in People.">「登録」で「写真で登録」か「名前で登録」を選びます。「名前で登録」ではCSVからまとめて追加できます。同姓同名の人は「登録者」で所属や受付番号を添えられます。</li><li data-ja="「受付」でカメラを開始します。本番では「受付モード」を押すと、登録者・顔照合・カメラを確認してから受付向け画面へ切り替わります。" data-en="Start the camera in Check-in. Use Reception mode to check the roster, face matching and camera before opening the desk.">「受付」でカメラを開始します。本番では「受付モード」を押すと、登録者・顔照合・カメラを確認してから受付向け画面へ切り替わります。</li><li data-ja="手動受付で名前が見つからないときは、その場で名簿に追加してから受付できます。記録を間違えたら「取り消す」を押します。" data-en="If a name is missing in manual reception, add it to the roster, then record attendance. Choose Undo to correct the last action.">手動受付で名前が見つからないときは、その場で名簿に追加してから受付できます。記録を間違えたら「取り消す」を押します。</li><li data-ja="「履歴」では記録を1件ずつ取り消せます。確認後に取り消し、直後なら「元に戻す」で復元できます。" data-en="In History, you can remove an individual record after confirmation. Choose Undo immediately afterward to restore it.">「履歴」では記録を1件ずつ取り消せます。確認後に取り消し、直後なら「元に戻す」で復元できます。</li></ol><h4 data-ja="登録者を探す" data-en="Find attendees">登録者を探す</h4><p data-ja="「登録者」では名前検索と状態フィルターを使えます。受付では「未受付 / 受付済み」、入退場では「会場外 / 会場内」に自動で切り替わります。" data-en="In People, search by name and filter by attendance. The filters show check-in status or whether someone is inside, depending on the session.">「登録者」では名前検索と状態フィルターを使えます。受付では「未受付 / 受付済み」、入退場では「会場外 / 会場内」に自動で切り替わります。</p><h4 data-ja="保存するもの" data-en="What is stored">保存するもの</h4><p data-ja="名前、同姓同名を区別する補足、登録日時、受付・入退場の記録を保存します。写真で登録すると、小さな顔画像と最大3件の照合データも保存します。元の写真、追加写真、カメラ映像は保持しません。" data-en="The app stores names, optional details for duplicate names, registration time and attendance. Photo registrations also store a small portrait and up to three matching samples. Original photos, additional photos and live camera frames are not kept.">名前、同姓同名を区別する補足、登録日時、受付・入退場の記録を保存します。写真で登録すると、小さな顔画像と最大3件の照合データも保存します。元の写真、追加写真、カメラ映像は保持しません。</p><h4 data-ja="保存期間" data-en="Retention">保存期間</h4><p data-ja="「今日だけ / ブラウザを閉じるまで / 手動で削除」から選びます。保存期間は開始後も変更できます。「受付 / 入退場」は記録形式が異なるため途中変更せず、切り替える場合は全削除して新しいセッションを開始します。" data-en="Choose Today only, Until browser closes or Delete manually. You can change retention later. To switch between Check-in and Entry / exit, delete the session data and start a new session.">「今日だけ / ブラウザを閉じるまで / 手動で削除」から選びます。保存期間は開始後も変更できます。「受付 / 入退場」は記録形式が異なるため途中変更せず、切り替える場合は全削除して新しいセッションを開始します。</p><h4 data-ja="判定について" data-en="Face matching">判定について</h4><p data-ja="通常は「見つけやすい / 標準 / 慎重」から選べます。数値スライダーや生の判定値は詳細設定にあります。顔照合は本人確認を保証するものではないため、重要な本人確認やアクセス制御には使わないでください。" data-en="Choose an easier, standard or stricter match. Advanced settings show the thresholds and scores. Face matching can make mistakes. Do not use it to verify identity or control access.">通常は「見つけやすい / 標準 / 慎重」から選べます。数値スライダーや生の判定値は詳細設定にあります。顔照合は本人確認を保証するものではないため、重要な本人確認やアクセス制御には使わないでください。</p><h4 data-ja="プライバシー / 生体情報" data-en="Privacy and biometric data">プライバシー / 生体情報</h4><p data-ja="処理はこの端末のブラウザ内で行います。小さな顔画像や照合用データは個人を識別し得るため、利用目的・必要性・同意や組織内ルールを確認し、アクセスできる人を限定してください。利用終了後は「すべての登録データを削除」で明示的に消去することを推奨します。" data-en="Processing takes place in this browser. Portraits and matching samples may identify people. Confirm the purpose and consent, follow your organization’s rules, and limit who can access the device. When finished, use Delete all registration data.">処理はこの端末のブラウザ内で行います。小さな顔画像や照合用データは個人を識別し得るため、利用目的・必要性・同意や組織内ルールを確認し、アクセスできる人を限定してください。利用終了後は「すべての登録データを削除」で明示的に消去することを推奨します。</p><h4 data-ja="登録データの保存 / 読み込み" data-en="Save and load registration data">登録データの保存 / 読み込み</h4><p data-ja="参加者名だけのCSVと、パスワードで保護した専用登録ファイルを保存できます。専用ファイルには受付・入退場履歴を含めません。読み込み時に保存期間と利用方法を確認します。" data-en="The name-list CSV contains only names. The password-protected registration file can also store portraits and matching samples. Attendance history is separate. Review retention and the import options before loading the file.">参加者名だけのCSVと、パスワードで保護した専用登録ファイルを保存できます。専用ファイルには受付・入退場履歴を含めません。読み込み時に保存期間と利用方法を確認します。</p><h4 data-ja="履歴の検索と出力" data-en="Search and export history">履歴の検索と出力</h4><p data-ja="履歴は名前と記録方法（すべて / 手動 / 顔照合）で絞り込めます。表示件数と全件数を確認でき、絞り込みは解除できます。CSV / JSONは絞り込みに関係なく全履歴を出力します。名前・日時・記録方法・一致度などを含み、顔画像・照合用データ・カメラ映像は含めません。" data-en="Filter history by name and recording method (All / Manual / Face matching), review the shown and total counts, or clear the filters. CSV / JSON always exports all history, regardless of filters. Exports contain names, times, methods and similarity, but no face images, matching data or camera video.">履歴は名前と記録方法（すべて / 手動 / 顔照合）で絞り込めます。表示件数と全件数を確認でき、絞り込みは解除できます。CSV / JSONは絞り込みに関係なく全履歴を出力します。名前・日時・記録方法・一致度などを含み、顔画像・照合用データ・カメラ映像は含めません。</p><p data-ja="「登録者」で「名前だけに切り替え」を選ぶと、その人の顔画像と照合用データだけを削除できます。受付の記録は残ります。保存済みの登録ファイルは変わらないため、不要なものは別途削除してください。" data-en="In People, choose Switch to name only to remove a person's face image and matching data while keeping attendance history. Previously saved registration files are unchanged; delete any copies you no longer need.">「登録者」で「名前だけに切り替え」を選ぶと、その人の顔画像と照合用データだけを削除できます。受付の記録は残ります。保存済みの登録ファイルは変わらないため、不要なものは別途削除してください。</p>
+        <details class="build-details">
           <summary>
             <svg class="about-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".8" fill="currentColor" stroke="none"/></svg>
             <span data-ja="アプリ情報" data-en="App information">アプリ情報</span>
             <svg class="about-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </summary>
           <dl class="about-list">
-            <div class="about-row"><dt data-ja="バージョン" data-en="Version">バージョン</dt><dd id="buildVersion">1.1.2</dd></div>
+            <div class="about-row"><dt data-ja="バージョン" data-en="Version">バージョン</dt><dd id="buildVersion">1.2.0</dd></div>
+            <div class="about-row"><dt data-ja="照合エンジンの準備時間" data-en="Matching engine startup">照合エンジンの準備時間</dt><dd id="engineLoadTime">—</dd></div>
             <div class="about-row"><dt data-ja="ライセンス" data-en="License">ライセンス</dt><dd>MIT License</dd></div>
-            <div class="about-row"><dt data-ja="生成日時" data-en="Built (UTC)">生成日時</dt><dd id="builtAt" data-build-utc="2026-12-23T07:00:46.5372877Z">—</dd></div>
+            <div class="about-row"><dt data-ja="生成日時" data-en="Built (UTC)">生成日時</dt><dd id="builtAt" data-build-utc="2026-12-23T08:48:17.3133211Z">—</dd></div>
           </dl>
           <details class="license-details"><summary data-ja="ライセンス全文" data-en="License text">ライセンス全文</summary><pre class="license-text">MIT License
 
@@ -534,7 +661,7 @@ typeof exports=="object"&&typeof module=="object"&&(module.exports=ort);
 </script>
 <script>
 (()=>{'use strict';
-const $=id=>document.getElementById(id);const DB_NAME='htmlapps-face-check';const DB_VERSION=1;const STORE='persons';const SETTINGS_KEY='face-check-settings-v1';const SESSION_META_KEY='face-check-session-v2';const TEMP_META_KEY='face-check-temp-meta-v2';const TEMP_INDEX_KEY='face-check-temp-index-v2';const TEMP_PERSON_PREFIX='face-check-temp-person-v2:';const EMBEDDING_MODEL='sface-2021dec-int8-ort';const LEGACY_EMBEDDING_MODEL='sface-2021dec-fp32';const MAX_EMBEDDINGS=3;const EMBEDDING_DIMENSION=128;const REGISTRATION_FILE_TYPE='popup-face-check-in-registration';const REGISTRATION_FILE_VERSION=1;const NAME_ONLY_FILE_VERSION=2;const REGISTRATION_KDF_ITERATIONS=250000;const CAMERA_INTERVAL=800;const CAMERA_CONFIRM_HITS=2;let db=null,ortApi=null,detector=null,recognizer=null,yunetSession=null,sfaceSession=null,people=[],lang='ja',busy=false,toastTimer=null,stream=null,cameraActive=false,cameraBusy=false,cameraTimer=null,cameraFacing='user',candidateId=null,candidateHits=0,lastPositiveAt=0,checkPreviewUrl=null,lastResultVisual='',recentCheckinId=null,recentCheckinUntil=0,receptionMode=false,lastRegistrationFailures=[],storageMode='today',sessionMeta=null,expiryTimer=null,addEmbeddingTargetId=null,pendingResetCheckinId=null,pendingResetCheckinEventId=null,pendingDeletePersonId=null,pendingRemoveEmbeddingId=null,pendingDuplicateRegistration=null,peopleFilter='all',peopleQuery='',historyQuery='',historyMethod='all',entryExitBlockedId=null,pendingRegistrationFile=null,pendingRegistrationEnvelope=null,pendingRegistrationPayload=null;const thumbUrls=new Map();const attendancePending=new Set();
+const $=id=>document.getElementById(id);const DB_NAME='htmlapps-face-check';const DB_VERSION=2;const STORE='persons';const SETTINGS_KEY='face-check-settings-v1';const SESSION_META_KEY='face-check-session-v2';const TEMP_META_KEY='face-check-temp-meta-v2';const TEMP_INDEX_KEY='face-check-temp-index-v2';const TEMP_PERSON_PREFIX='face-check-temp-person-v2:';const EMBEDDING_MODEL='sface-2021dec-int8-ort';const LEGACY_EMBEDDING_MODEL='sface-2021dec-fp32';const MAX_EMBEDDINGS=3;const EMBEDDING_DIMENSION=128;const REGISTRATION_FILE_TYPE='popup-face-check-in-registration';const REGISTRATION_FILE_VERSION=1;const NAME_ONLY_FILE_VERSION=2;const REGISTRATION_KDF_ITERATIONS=250000;const CAMERA_INTERVAL=800;const CAMERA_CONFIRM_HITS=2;let db=null,ortApi=null,detector=null,recognizer=null,yunetSession=null,sfaceSession=null,people=[],lang='ja',busy=false,toastTimer=null,stream=null,cameraActive=false,cameraBusy=false,cameraTimer=null,cameraFacing='user',candidateId=null,candidateHits=0,lastPositiveAt=0,checkPreviewUrl=null,lastResultVisual='',recentCheckinId=null,recentCheckinUntil=0,receptionMode=false,lastRegistrationFailures=[],storageMode='today',sessionMeta=null,expiryTimer=null,addEmbeddingTargetId=null,pendingResetCheckinId=null,pendingResetCheckinEventId=null,pendingDeletePersonId=null,pendingRemoveEmbeddingId=null,pendingDuplicateRegistration=null,peopleFilter='all',peopleQuery='',historyQuery='',historyMethod='all',entryExitBlockedId=null,pendingRegistrationFile=null,pendingRegistrationEnvelope=null,pendingRegistrationPayload=null;const thumbUrls=new Map();const attendancePending=new Set();
 function nameKey(value) {
   return String(value || '').normalize('NFKC').toLowerCase().replace(/\s+/gu, '');
 }
@@ -555,8 +682,11 @@ function updateHintField() {
   return show;
 }
 let rosterVersion = 0;
+let faceRemovalTarget = null, faceRemovalPending = null, faceRemovalRevision = 0;
+let rosterReplacementPending = false, importFaceRevision = 0;
 function invalidateRoster() {
   rosterVersion++;
+  if ($("csvRosterDialog")?.open) $("csvRosterDialog").close();
   if (pendingDuplicateRegistration) resolveDuplicateRegistration('skip');
 }
 function requireRosterVersion(version) {
@@ -601,6 +731,245 @@ async function registerNameOnly() {
     submit.disabled = false;
   }
 }
+
+// Add a name-only batch without rewriting any existing attendee or event records.
+const CSV_ROSTER_MAX_BYTES = 2 * 1024 * 1024, CSV_ROSTER_MAX_ROWS = 1000, CSV_ROSTER_MAX_COLUMNS = 100;
+let csvRosterFile = null, csvRosterRequest = 0, csvRosterRows = [], csvRosterSaving = false;
+
+function csvRosterProblem(code, line=0) {
+  const error = new Error(code); error.csvRosterCode = code; error.line = line; return error;
+}
+function parseRosterCsv(text) {
+  if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
+  const rows = [];
+  let row = [], field = '', state = 'start', line = 1, rowLine = 1, ended = false;
+  function pushField() {
+    if (row.length >= CSV_ROSTER_MAX_COLUMNS) throw csvRosterProblem('columns', rowLine);
+    row.push(field); field = ''; state = 'start';
+  }
+  function pushRow() {
+    pushField();
+    if (rows.length > CSV_ROSTER_MAX_ROWS) throw csvRosterProblem('rows', rowLine);
+    rows.push({ line:rowLine, values:row }); row = [];
+  }
+  for (let i=0; i<text.length; i++) {
+    const ch = text[i], newline = ch === '\r' || ch === '\n';
+    if (ch === '\0') throw csvRosterProblem('encoding', line);
+    if (state === 'quoted') {
+      if (ch === '"' && text[i+1] === '"') { field += '"'; i++; }
+      else if (ch === '"') state = 'closed';
+      else if (newline) { if (ch === '\r' && text[i+1] === '\n') i++; field += '\n'; line++; }
+      else field += ch;
+      ended = false;
+      continue;
+    }
+    if (newline) {
+      if (ch === '\r' && text[i+1] === '\n') i++;
+      pushRow(); line++; rowLine = line; ended = true;
+    } else if (ch === ',') { pushField(); ended = false; }
+    else {
+      ended = false;
+      if (state === 'closed' || (ch === '"' && state !== 'start')) throw csvRosterProblem('quotes', line);
+      if (ch === '"') state = 'quoted';
+      else { field += ch; state = 'plain'; }
+    }
+  }
+  if (state === 'quoted') throw csvRosterProblem('quotes', rowLine);
+  if (text.length && !ended) pushRow();
+  return rows;
+}
+function rosterCsvPreview(rows, column, header, existingNames) {
+  const data = header ? rows.slice(1) : rows;
+  if (data.length > CSV_ROSTER_MAX_ROWS) throw csvRosterProblem('rows', data[CSV_ROSTER_MAX_ROWS].line);
+  const preview = [], invalid = [], counts = new Map();
+  const existing = new Set(existingNames.map(nameKey));
+  let blanks = 0;
+  for (const row of data) {
+    const name = (row.values[column] ?? '').trim();
+    if (!name) { blanks++; continue; }
+    if (name.length > 80 || /[\u0000-\u001f\u007f]/u.test(name)) { invalid.push(row.line); continue; }
+    const key = nameKey(name);
+    counts.set(key, (counts.get(key) || 0)+1);
+    preview.push({name, line:row.line, key});
+  }
+  for (const item of preview) {
+    item.existing = existing.has(item.key);
+    item.inFile = counts.get(item.key)>1;
+  }
+  return {preview, invalid, blanks};
+}
+function csvRosterMessage(error) {
+  const line = error.line;
+  switch (error.csvRosterCode) {
+    case 'bytes': return t('CSVは2 MiB以下にしてください。','Choose a CSV of 2 MiB or less.');
+    case 'quotes': return t(String(line)+'行目付近で引用符の閉じ方を確認してください。','Check the quotation marks near line '+line+'.');
+    case 'encoding': return t('CSVを読めませんでした。文字コードを変えてお試しください。','Could not read the CSV. Try changing the encoding.');
+    case 'columns': return t(String(line)+'行目の列数が100列を超えています。','Line '+line+' has more than 100 columns.');
+    case 'rows': return t('1回に読み込めるのは、見出しを除いて1,000行までです。','Import up to 1,000 rows at a time, not counting headings.');
+    case 'empty': return t('CSVに名前がありません。','The CSV contains no names.');
+    default: return t('名簿を保存できませんでした。空き容量や保存期間を確認して、もう一度お試しください。','Could not save the roster. Check available storage or the retention setting, then try again.');
+  }
+}
+function clearCsvRoster() {
+  csvRosterRequest++; csvRosterFile = null; csvRosterRows = [];
+  $('csvRosterFile').value = ''; $('csvRosterFilename').textContent = '';
+  $('csvRosterOptions').hidden = true;
+  $('csvRosterEncoding').value = 'utf-8'; $('csvRosterHeader').checked = true;
+  $('csvRosterColumn').replaceChildren();
+  $('csvRosterPreview').replaceChildren();
+  $('csvRosterSummary').textContent = ''; $('csvRosterError').textContent = '';
+  $('csvRosterSubmit').disabled = true;
+}
+function csvRosterSetColumns() {
+  const select = $('csvRosterColumn');
+  select.replaceChildren();
+  const placeholder = document.createElement('option');
+  placeholder.value = ''; placeholder.textContent = t('列を選ぶ','Choose a column');
+  select.append(placeholder);
+  const cols = csvRosterRows.reduce((max, row) => Math.max(max, row.values.length),0);
+  for (let col=0; col<cols; col++) {
+    const option=document.createElement('option'); option.value=String(col);
+    const heading=$('csvRosterHeader').checked ? (csvRosterRows[0]?.values[col] || '').trim().slice(0,80) : '';
+    option.textContent=t(String(col+1)+'列目','Column '+(col+1))+(heading?' · '+heading:'');
+    select.append(option);
+  }
+}
+function renderCsvRoster() {
+  const results = $('csvRosterPreview'), summary = $('csvRosterSummary'), error = $('csvRosterError'), submit = $('csvRosterSubmit');
+  results.replaceChildren(); summary.textContent=''; error.textContent=''; submit.disabled=true;
+  const rawColumn=$('csvRosterColumn').value;
+  if (rawColumn === '' || !csvRosterRows.length) return null;
+  try {
+    const plan = rosterCsvPreview(csvRosterRows, Number(rawColumn), $('csvRosterHeader').checked, people.map(p=>p.name));
+    if (plan.invalid.length) {
+      const lines = plan.invalid.slice(0,5).join(', ') + (plan.invalid.length>5 ? '…':'');
+      error.textContent=t('名前は80文字までです。長すぎる名前や制御文字のある行を修正してください（行: '+lines+'）。',
+        'Names must be at most 80 characters with no control characters. Check these lines: '+lines+'.');
+    }
+    const duplicate = plan.preview.filter(p=>p.existing||p.inFile).length;
+    summary.textContent=t(plan.preview.length+'人を追加 · 空欄 '+plan.blanks+'行を除外',
+      plan.preview.length+' to add · '+plan.blanks+(plan.blanks===1?' blank row skipped':' blank rows skipped'))
+      +(duplicate?t('。同じ名前も別々に登録します。','. Duplicate names are kept separate.'):'');
+    const fragment = document.createDocumentFragment();
+    for (const item of plan.preview) {
+      const row=document.createElement('li'), line=document.createElement('span'), name=document.createElement('b');
+      line.textContent=t(String(item.line)+'行','L'+item.line);
+      name.textContent=item.name;
+      row.append(line,name);
+      if (item.existing||item.inFile) {
+        const note=document.createElement('small');
+        note.textContent=item.existing && item.inFile ? t('登録済み・CSV内にも同じ名前','Name already registered and repeated in CSV') :
+          item.existing ? t('登録済みの同じ名前','Name already registered') : t('CSV内に同じ名前','Name repeated in CSV');
+        row.append(note);
+      }
+      fragment.append(row);
+    }
+    results.append(fragment);
+    if (!plan.preview.length && !plan.invalid.length) error.textContent=t('選んだ列に名前がありません。','The selected column has no names.');
+    submit.disabled=csvRosterSaving||!plan.preview.length||!!plan.invalid.length;
+    return plan;
+  } catch(errorValue) {
+    error.textContent=csvRosterMessage(errorValue);
+    return null;
+  }
+}
+async function readCsvRoster() {
+  const id=++csvRosterRequest, file=csvRosterFile; csvRosterRows=[];
+  $('csvRosterColumn').disabled=true; $('csvRosterHeader').disabled=true;
+  csvRosterSetColumns(); renderCsvRoster();
+  if (!file) return;
+  try {
+    if (file.size>CSV_ROSTER_MAX_BYTES) throw csvRosterProblem('bytes');
+    const bytes=await file.arrayBuffer();
+    if (id!==csvRosterRequest) return;
+    let text;
+    try { text=new TextDecoder($('csvRosterEncoding').value,{fatal:true}).decode(bytes); }
+    catch { throw csvRosterProblem('encoding'); }
+    csvRosterRows=parseRosterCsv(text);
+    if (!csvRosterRows.length) throw csvRosterProblem('empty');
+    csvRosterSetColumns();
+    $('csvRosterColumn').disabled=false; $('csvRosterHeader').disabled=false;
+  } catch(error) {
+    if (id===csvRosterRequest) $('csvRosterError').textContent=csvRosterMessage(error);
+  }
+}
+async function persistCsvRoster(names, version, meta) {
+  requireRosterVersion(version);
+  if (!meta || sessionMeta!==meta) throw new Error('Session changed');
+  const now=Date.now();
+  const additions=names.map(name=>({ id:uuid(), name, createdAt:now, registrationType:'name-only', thumbnail:null, embeddings:[], checkEvents:[] }));
+  if (storageMode==='session') {
+    const entries=await Promise.all(additions.map(async p=>[p.id,JSON.stringify(await serializeTempPerson(p))]));
+    requireRosterVersion(version);
+    if (sessionMeta!==meta) throw new Error('Session changed');
+    const ids=tempIds(), prior=new Set(ids), written=[];
+    try {
+      for (const [id,payload] of entries) {
+        const key=TEMP_PERSON_PREFIX+id;
+        if (prior.has(id)||sessionStorage.getItem(key)!==null) throw new Error('Invalid registration ID');
+        sessionStorage.setItem(key,payload); written.push(key); prior.add(id);
+      }
+      setTempIds([...ids,...entries.map(([id])=>id)]);
+    } catch(error) {
+      for (const key of written) sessionStorage.removeItem(key);
+      throw error;
+    }
+  } else {
+    if (storageMode==='today') for(const p of additions) p.expiresAt=meta.expiresAt||todayExpiry();
+    await tx('readwrite', store=>{ for (const person of additions) store.add(person); });
+  }
+  requireRosterVersion(version);
+  if (sessionMeta!==meta) throw new Error('Session changed');
+  people.push(...additions);
+  return additions.length;
+}
+async function submitCsvRoster() {
+  if (csvRosterSaving || $('csvRosterSubmit').disabled) return;
+  const plan=renderCsvRoster();
+  if (!plan?.preview.length||plan.invalid.length) return;
+  const dialog=$('csvRosterDialog'), version=rosterVersion, meta=sessionMeta;
+  csvRosterSaving=true;
+  for (const id of ['csvRosterChoose','csvRosterEncoding','csvRosterColumn','csvRosterHeader','csvRosterCancel','csvRosterClose','csvRosterSubmit']) $(id).disabled=true;
+  let added=0, message='';
+  try { added=await persistCsvRoster(plan.preview.map(item=>item.name),version,meta); }
+  catch(error) { message=csvRosterMessage(error); }
+  finally {
+    csvRosterSaving=false;
+    for (const id of ['csvRosterChoose','csvRosterEncoding','csvRosterColumn','csvRosterHeader','csvRosterCancel','csvRosterClose']) $(id).disabled=false;
+  }
+  if (added) {
+    renderPeople();
+    dialog.close();
+    showToast(t(String(added)+'人を名簿に追加しました', 'Added '+added+' to the roster'));
+  } else if (dialog.open) {
+    renderCsvRoster();
+    $('csvRosterError').textContent=message;
+    $('csvRosterSubmit').focus();
+  }
+}
+function bindCsvRoster() {
+  const dialog=$('csvRosterDialog');
+  $('csvRosterOpen').addEventListener('click',()=> {
+    if(!sessionMeta){openSessionDialog();return;}
+    clearCsvRoster();
+    dialog.showModal(); $('csvRosterChoose').focus();
+  });
+  for (const id of ['csvRosterClose','csvRosterCancel']) $(id).addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('cancel',event=>{if(csvRosterSaving)event.preventDefault();});
+  dialog.addEventListener('close',()=>{if(!dialog.open)clearCsvRoster();});
+  $('csvRosterChoose').addEventListener('click',()=>$('csvRosterFile').click());
+  $('csvRosterFile').addEventListener('change',event=>{
+    const file=event.target.files[0]; event.target.value='';
+    if(!file)return;
+    csvRosterFile=file; $('csvRosterFilename').textContent=file.name; $('csvRosterOptions').hidden=false;
+    return readCsvRoster();
+  });
+  $('csvRosterEncoding').addEventListener('change',readCsvRoster);
+  $('csvRosterHeader').addEventListener('change',()=>{csvRosterSetColumns();renderCsvRoster();});
+  $('csvRosterColumn').addEventListener('change',renderCsvRoster);
+  $('csvRosterSubmit').addEventListener('click',submitCsvRoster);
+}
+
 function isNameOnly(p) { return p.registrationType === 'name-only'; }
 function registrationFields(p) {
   const fields = isNameOnly(p) ? { registrationType: 'name-only' } : {};
@@ -608,31 +977,131 @@ function registrationFields(p) {
   return fields;
 }
 function portraitHtml(p, className=''){const url=thumbnailUrl(p);return url?`<img class="${className}" src="${url}" alt="">`:`<span aria-hidden="true" class="${className} avatar-placeholder">${icon('people')}</span>`;}
-function t(ja,en){return lang==='ja'?ja:en}function icon(name,extra=''){return `<svg class="ui-icon${extra?' '+extra:''}" aria-hidden="true"><use href="#i-${name}"></use></svg>`}function setButtonLabelIcon(button,text,iconName){const label=button.querySelector('.button-label');if(label)label.textContent=text;else button.textContent=text;if(iconName){const use=button.querySelector('.ui-icon use');if(use)use.setAttribute('href',`#i-${iconName}`)}}function updatePasswordToggle(button){const input=$(button.dataset.passwordToggle),visible=input?.type==='text',use=button.querySelector('use');button.setAttribute('aria-pressed',visible?'true':'false');button.setAttribute('aria-label',visible?t('パスワードを隠す','Hide password'):t('パスワードを表示','Show password'));if(use)use.setAttribute('href',visible?'#i-eye-off':'#i-eye')}function updatePasswordToggleLabels(){document.querySelectorAll('[data-password-toggle]').forEach(updatePasswordToggle)}function resetPasswordVisibility(id){const input=$(id);if(!input)return;input.type='password';const button=document.querySelector(`[data-password-toggle="${id}"]`);if(button)updatePasswordToggle(button)}function bindPasswordToggles(){document.querySelectorAll('[data-password-toggle]').forEach(button=>button.addEventListener('click',()=>{const input=$(button.dataset.passwordToggle);if(!input)return;const start=input.selectionStart,end=input.selectionEnd;input.type=input.type==='password'?'text':'password';updatePasswordToggle(button);input.focus({preventScroll:true});try{input.setSelectionRange(start,end)}catch{}}));updatePasswordToggleLabels()}function todayExpiry(){const d=new Date();d.setHours(23,59,59,999);return d.getTime()}function uuid(){return crypto.randomUUID?crypto.randomUUID():'p-'+Date.now()+'-'+Math.random().toString(16).slice(2)}function safeName(name){return name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim().slice(0,80)||t('名前未入力','Unnamed')}function clamp(v,min,max){return Math.max(min,Math.min(max,v))}function embeddingModelOf(p){return p.embeddingModel||LEGACY_EMBEDDING_MODEL}function embeddingsOf(p){if(Array.isArray(p.embeddings)&&p.embeddings.length)return p.embeddings.map(e=>e instanceof Float32Array?e:new Float32Array(e));if(p.embedding)return[p.embedding instanceof Float32Array?p.embedding:new Float32Array(p.embedding)];return[]}function embeddingCount(p){return embeddingsOf(p).length}function totalEmbeddingCount(){return people.reduce((n,p)=>n+embeddingCount(p),0)}function compatiblePeople(){return people.filter(p=>!isNameOnly(p)&&embeddingModelOf(p)===EMBEDDING_MODEL&&embeddingCount(p)>0)}function incompatiblePeople(){return people.filter(p=>!isNameOnly(p)&&(embeddingModelOf(p)!==EMBEDDING_MODEL||embeddingCount(p)<1))}function sessionModeLabel(mode=storageMode){return mode==='today'?t('今日だけ','Today only'):mode==='session'?t('ブラウザを閉じるまで','Until browser closes'):mode==='manual'?t('手動で削除','Delete manually'):t('未設定','Not set')}function workflowMode(){return sessionMeta?.workflowMode==='entryexit'?'entryexit':'checkin'}function isEntryExit(){return workflowMode()==='entryexit'}function workflowLabel(mode=workflowMode()){return mode==='entryexit'?t('入退場','Entry / exit'):t('受付','Check-in')}function checkEventsOf(p){return Array.isArray(p.checkEvents)?p.checkEvents:[]}function isInside(p){const e=checkEventsOf(p).slice().sort((a,b)=>a.at-b.at).at(-1);return !!e&&e.type==='in'}function nextEntryExitType(p){return isInside(p)?'out':'in'}function eventTypeLabel(type){return type==='out'?t('退場','Exit'):type==='in'?t('入場','Entry'):t('受付','Check-in')}function filteredPeople(){const q=peopleQuery.trim().toLocaleLowerCase();return people.filter(p=>{if(q&&!String(p.name||'').toLocaleLowerCase().includes(q))return false;if(peopleFilter==='all')return true;const done=isEntryExit()?isInside(p):!!p.checkedInAt;return peopleFilter==='done'?done:!done})}
-function showToast(msg,action){clearTimeout(toastTimer);$('toastText').textContent=msg;$('toastAction').hidden=!action;setButtonLabelIcon($('toastAction'),t('元に戻す','Undo'),'reset');$('toastAction').onclick=action||null;$('toast').classList.add('show');toastTimer=setTimeout(()=>$('toast').classList.remove('show'),4200)}
+function t(ja,en){return lang==='ja'?ja:en}function icon(name,extra=''){return `<svg class="ui-icon${extra?' '+extra:''}" aria-hidden="true"><use href="#i-${name}"></use></svg>`}function setButtonLabelIcon(button,text,iconName){const label=button.querySelector('.button-label');if(label)label.textContent=text;else button.textContent=text;if(iconName){const use=button.querySelector('.ui-icon use');if(use)use.setAttribute('href',`#i-${iconName}`)}}function updatePasswordToggle(button){const input=$(button.dataset.passwordToggle),visible=input?.type==='text',use=button.querySelector('use');button.setAttribute('aria-pressed',visible?'true':'false');button.setAttribute('aria-label',visible?t('パスワードを隠す','Hide password'):t('パスワードを表示','Show password'));if(use)use.setAttribute('href',visible?'#i-eye-off':'#i-eye')}function updatePasswordToggleLabels(){document.querySelectorAll('[data-password-toggle]').forEach(updatePasswordToggle)}function resetPasswordVisibility(id){const input=$(id);if(!input)return;input.type='password';const button=document.querySelector(`[data-password-toggle="${id}"]`);if(button)updatePasswordToggle(button)}function bindPasswordToggles(){document.querySelectorAll('[data-password-toggle]').forEach(button=>button.addEventListener('click',()=>{const input=$(button.dataset.passwordToggle);if(!input)return;const start=input.selectionStart,end=input.selectionEnd;input.type=input.type==='password'?'text':'password';updatePasswordToggle(button);input.focus({preventScroll:true});try{input.setSelectionRange(start,end)}catch{}}));updatePasswordToggleLabels()}function todayExpiry(){const d=new Date();d.setHours(23,59,59,999);return d.getTime()}function uuid(){return crypto.randomUUID?crypto.randomUUID():'p-'+Date.now()+'-'+Math.random().toString(16).slice(2)}function safeName(name){return name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim().slice(0,80)||t('名前未入力','Unnamed')}function clamp(v,min,max){return Math.max(min,Math.min(max,v))}function embeddingModelOf(p){return p.embeddingModel||LEGACY_EMBEDDING_MODEL}function embeddingsOf(p){if(Array.isArray(p.embeddings)&&p.embeddings.length)return p.embeddings.map(e=>e instanceof Float32Array?e:new Float32Array(e));if(p.embedding)return[p.embedding instanceof Float32Array?p.embedding:new Float32Array(p.embedding)];return[]}function embeddingCount(p){return embeddingsOf(p).length}function totalEmbeddingCount(){return people.reduce((n,p)=>n+embeddingCount(p),0)}function compatiblePeople(){return people.filter(p=>p!==faceRemovalPending&&!isNameOnly(p)&&embeddingModelOf(p)===EMBEDDING_MODEL&&embeddingCount(p)>0)}function incompatiblePeople(){return people.filter(p=>!isNameOnly(p)&&(embeddingModelOf(p)!==EMBEDDING_MODEL||embeddingCount(p)<1))}function sessionModeLabel(mode=storageMode){return mode==='today'?t('今日だけ','Today only'):mode==='session'?t('ブラウザを閉じるまで','Until browser closes'):mode==='manual'?t('手動で削除','Delete manually'):t('未設定','Not set')}function workflowMode(){return sessionMeta?.workflowMode==='entryexit'?'entryexit':'checkin'}function isEntryExit(){return workflowMode()==='entryexit'}function workflowLabel(mode=workflowMode()){return mode==='entryexit'?t('入退場','Entry / exit'):t('受付','Check-in')}function checkEventsOf(p){return Array.isArray(p.checkEvents)?p.checkEvents:[]}function isInside(p){const e=checkEventsOf(p).slice().sort((a,b)=>a.at-b.at).at(-1);return !!e&&e.type==='in'}function nextEntryExitType(p){return isInside(p)?'out':'in'}function eventTypeLabel(type){return type==='out'?t('退場','Exit'):type==='in'?t('入場','Entry'):t('受付','Check-in')}function filteredPeople(){const q=peopleQuery.trim().toLocaleLowerCase();return people.filter(p=>{if(q&&!String(p.name||'').toLocaleLowerCase().includes(q))return false;if(peopleFilter==='all')return true;const done=isEntryExit()?isInside(p):!!p.checkedInAt;return peopleFilter==='done'?done:!done})}
+let photoUndoOwner = null;
+function announceFaceRemoval(message, person) {
+  const undo = $('toastAction');
+  if (photoUndoOwner !== person && !undo.hidden && typeof undo.onclick === 'function' && $('toast').classList.contains('show')) {
+    // Leave the earlier action and its original description intact.
+    $('faceRemovalStatus').textContent = message;
+  } else {
+    $('faceRemovalStatus').textContent = '';
+    showToast(message);
+  }
+}
+function showToast(msg,action,photoOwner=null){photoUndoOwner=photoOwner;clearTimeout(toastTimer);$('toastText').textContent=msg;$('toastAction').hidden=!action;setButtonLabelIcon($('toastAction'),t('元に戻す','Undo'),'reset');$('toastAction').onclick=action||null;$('toast').classList.add('show');toastTimer=setTimeout(()=>$('toast').classList.remove('show'),4200)}
 function startupError(ja,en){return Object.assign(new Error(t(ja,en)),{ja,en})}
 function setRuntime(ja,en,state=''){const text=$('runtimeText');text.dataset.ja=ja;text.dataset.en=en;text.textContent=t(ja,en);$('runtime').className='runtime'+(state?' '+state:'')}
-function openDb(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB_NAME,DB_VERSION);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains(STORE)){const st=d.createObjectStore(STORE,{keyPath:'id'});st.createIndex('expiresAt','expiresAt')}};r.onsuccess=()=>{db=r.result;resolve(db)};r.onerror=()=>reject(r.error)})}
-function tx(mode, fn) {
-  return new Promise((resolve, reject) => {
-    const tr = db.transaction(STORE, mode);
-    let result;
-    tr.oncomplete = () => resolve(result);
-    tr.onabort = () => reject(tr.error || new Error(t('保存を完了できませんでした', 'Storage transaction was interrupted')));
-    try {
-      result = fn(tr.objectStore(STORE));
-    } catch (error) {
-      tr.abort();
-      reject(error);
-    }
+
+// A separate metadata store fences old snapshots without changing any roster rows or backup format.
+const PRIVACY_STORE = 'rosterPrivacy';
+const PRIVACY_EPOCH_KEY = 'faceRemovalEpoch';
+let rosterPrivacyEpoch = null, rosterReloadRequired = false;
+function markRosterReloadRequired() {
+  if (rosterReloadRequired) return;
+  rosterReloadRequired = true;
+  if (cameraActive || cameraStarting) stopCamera(true);
+  renderRosterReloadNotice();
+  showToast(t('顔データが別のタブで変わりました。再読み込みしてください。','Face data changed in another tab. Reload this page.'));
+}
+function renderRosterReloadNotice() {
+  $('rosterReloadNotice').hidden = !rosterReloadRequired;
+  if (rosterReloadRequired) $('rosterReloadMessage').textContent =
+    t('別のタブで顔データが変わったため、古い名簿での保存を止めました。再読み込みしてください。','Face data changed in another tab, so this roster can no longer be saved. Reload this page.');
+}
+function rosterStaleError() {
+  return startupError('別のタブで顔データが変更されました。再読み込みしてください。','Face data changed in another tab. Reload this page.');
+}
+function openDb() {
+  return new Promise((resolve,reject)=>{
+    const request=indexedDB.open(DB_NAME,DB_VERSION);
+    request.onupgradeneeded=()=>{
+      const d=request.result;
+      if(!d.objectStoreNames.contains(STORE)){
+        const st=d.createObjectStore(STORE,{keyPath:'id'});st.createIndex('expiresAt','expiresAt');
+      }
+      if(!d.objectStoreNames.contains(PRIVACY_STORE))d.createObjectStore(PRIVACY_STORE);
+    };
+    request.onblocked=()=>{
+      setRuntime('このアプリを開いているほかのタブを閉じてください。','Close other tabs running this app.','error');
+    };
+    request.onsuccess=()=>{
+      db=request.result;
+      db.onversionchange=()=>{db.close();markRosterReloadRequired();};
+      resolve(db);
+    };
+    request.onerror=()=>reject(request.error);
   });
 }
-async function putPersistentPerson(p){await tx('readwrite',st=>st.put(p))}async function deletePersistentPerson(id){await tx('readwrite',st=>st.delete(id))}async function clearPersistentPeople(){await tx('readwrite',st=>st.clear())}async function loadPersistentPeople(){return new Promise((resolve,reject)=>{const tr=db.transaction(STORE,'readonly'),r=tr.objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error)})}
+function tx(mode, fn, rotatePrivacy = false) {
+  return new Promise((resolve, reject) => {
+    const guarded = mode==='readwrite';
+    if (guarded && rosterReloadRequired) { reject(rosterStaleError()); return; }
+    const tr = db.transaction([STORE,PRIVACY_STORE], mode);
+    const roster=tr.objectStore(STORE), privacy=tr.objectStore(PRIVACY_STORE);
+    let result, failure, nextEpoch;
+    tr.oncomplete = () => {
+      if (nextEpoch!==undefined) rosterPrivacyEpoch=nextEpoch;
+      resolve(result);
+    };
+    tr.onabort = () => reject(failure || tr.error || new Error(t('保存を完了できませんでした', 'Storage transaction was interrupted')));
+    function abort(error) { failure=error; tr.abort(); }
+    function run() {
+      try {
+        result = fn(roster,privacy,abort);
+        if (rotatePrivacy) { nextEpoch=uuid(); privacy.put(nextEpoch,PRIVACY_EPOCH_KEY); }
+      } catch (error) { abort(error); }
+    }
+    if (!guarded) { run(); return; }
+    const current=privacy.get(PRIVACY_EPOCH_KEY);
+    current.onsuccess=()=>{
+      if ((current.result??null)!==rosterPrivacyEpoch) {
+        abort(rosterStaleError());
+        markRosterReloadRequired();
+        return;
+      }
+      run();
+    };
+  });
+}
+async function requireCurrentRosterPrivacy() {
+  if (rosterReloadRequired) throw rosterStaleError();
+  const expected=rosterPrivacyEpoch;
+  const request=await tx('readonly',(_roster,privacy)=>privacy.get(PRIVACY_EPOCH_KEY));
+  if ((request.result??null)!==expected && (request.result??null)!==rosterPrivacyEpoch) {
+    markRosterReloadRequired();
+    throw rosterStaleError();
+  }
+}
+async function putPersistentPerson(p){await tx('readwrite',st=>st.put(p));}
+async function deletePersistentPerson(id){await tx('readwrite',st=>st.delete(id));}
+async function clearPersistentPeople(){await tx('readwrite',st=>st.clear());}
+async function loadPersistentPeople(adopt=false){
+  const result=await tx('readonly',(roster,privacy)=>({rows:roster.getAll(),epoch:privacy.get(PRIVACY_EPOCH_KEY)}));
+  if(adopt)rosterPrivacyEpoch=result.epoch.result??null;
+  return result.rows.result||[];
+}
+async function removePersistentFaceData(person) {
+  const holder={};
+  await tx('readwrite',(roster,_privacy,abort)=>{
+    const current=roster.get(person.id);
+    current.onsuccess=()=>{
+      const stored=current.result;
+      if(!stored||isNameOnly(stored)){abort(rosterStaleError());return;}
+      // The durable row may have newer attendance from another active tab.
+      const next={...stored,registrationType:'name-only',thumbnail:null,embeddings:[]};
+      delete next.embedding;
+      roster.put(next); holder.person=next;
+    };
+    return holder;
+  },true);
+  return holder.person;
+}
 function bytesToB64(bytes){let out='',chunk=0x8000;for(let i=0;i<bytes.length;i+=chunk)out+=String.fromCharCode(...bytes.subarray(i,Math.min(bytes.length,i+chunk)));return btoa(out)}function tempIds(){try{const v=JSON.parse(sessionStorage.getItem(TEMP_INDEX_KEY)||'[]');return Array.isArray(v)?v:[]}catch{return[]}}function setTempIds(ids){sessionStorage.setItem(TEMP_INDEX_KEY,JSON.stringify([...new Set(ids)]))}
 async function serializeTempPerson(p){let thumbnail=null;if(p.thumbnail){const bytes=new Uint8Array(await p.thumbnail.arrayBuffer());thumbnail={type:p.thumbnail.type||'image/webp',data:bytesToB64(bytes)}}return{...registrationFields(p),id:p.id,name:p.name||'',embeddings:embeddingsOf(p).map(e=>Array.from(e)),embeddingModel:embeddingModelOf(p),thumbnail,createdAt:p.createdAt||Date.now(),checkedInAt:p.checkedInAt||null,checkedInScore:Number.isFinite(p.checkedInScore)?p.checkedInScore:null,checkedInMethod:p.checkedInMethod||null,checkEvents:checkEventsOf(p)}}function hydrateTempPerson(o){return{...registrationFields(o),id:o.id,name:o.name||'',embeddings:(o.embeddings||[]).map(e=>new Float32Array(e)),embeddingModel:o.embeddingModel||EMBEDDING_MODEL,thumbnail:o.thumbnail?new Blob([b64Bytes(o.thumbnail.data)],{type:o.thumbnail.type||'image/webp'}):null,createdAt:o.createdAt||Date.now(),checkedInAt:o.checkedInAt||null,checkedInScore:Number.isFinite(o.checkedInScore)?o.checkedInScore:null,checkedInMethod:o.checkedInMethod||null,checkEvents:Array.isArray(o.checkEvents)?o.checkEvents:[]}}
 async function putTempPerson(p){const version=rosterVersion,payload=JSON.stringify(await serializeTempPerson(p));requireRosterVersion(version);const key=TEMP_PERSON_PREFIX+p.id,wasPresent=sessionStorage.getItem(key)!==null;try{sessionStorage.setItem(key,payload);const ids=tempIds();if(!ids.includes(p.id)){ids.push(p.id);setTempIds(ids)}}catch(e){if(!wasPresent)sessionStorage.removeItem(key);if(e&&e.name==='QuotaExceededError')throw new Error(t('ブラウザを閉じるまでモードの一時保存容量が不足しています。人数を減らすか別の保存期間を選んでください。','Temporary session storage is full. Reduce registrations or choose a different retention period.'));throw e}}function deleteTempPerson(id){sessionStorage.removeItem(TEMP_PERSON_PREFIX+id);setTempIds(tempIds().filter(x=>x!==id))}function clearTempPeople(){for(const id of tempIds())sessionStorage.removeItem(TEMP_PERSON_PREFIX+id);sessionStorage.removeItem(TEMP_INDEX_KEY)}function loadTempPeople(){const out=[];for(const id of tempIds()){try{const raw=sessionStorage.getItem(TEMP_PERSON_PREFIX+id);if(raw)out.push(hydrateTempPerson(JSON.parse(raw)))}catch(e){console.warn('temporary person load failed',id,e)}}return out}
 async function putPerson(p){if(storageMode==='today'){p.expiresAt=sessionMeta?.expiresAt||todayExpiry();await putPersistentPerson(p)}else if(storageMode==='manual'){delete p.expiresAt;await putPersistentPerson(p)}else{delete p.expiresAt;await putTempPerson(p)}}async function deletePerson(id){if(storageMode==='session')deleteTempPerson(id);else await deletePersistentPerson(id)}async function clearPeople(){if(storageMode==='session')clearTempPeople();else await clearPersistentPeople()}async function loadPeople(){return storageMode==='session'?loadTempPeople():loadPersistentPeople()}
-async function purgeExpired(){const now=Date.now(),all=await loadPersistentPeople(),expired=all.filter(p=>p.expiresAt&&p.expiresAt<now);if(!expired.length)return all;await tx('readwrite',st=>expired.forEach(p=>st.delete(p.id)));return all.filter(p=>!expired.includes(p))}
+async function purgeExpired(){const now=Date.now(),all=await loadPersistentPeople(true),expired=all.filter(p=>p.expiresAt&&p.expiresAt<now);if(!expired.length)return all;await tx('readwrite',st=>expired.forEach(p=>st.delete(p.id)));return all.filter(p=>!expired.includes(p))}
 function readJson(store,key){try{return JSON.parse(store.getItem(key)||'null')}catch{return null}}function clearSessionMeta(){localStorage.removeItem(SESSION_META_KEY);sessionStorage.removeItem(TEMP_META_KEY);sessionMeta=null;clearTimeout(expiryTimer);expiryTimer=null}function saveSessionMeta(meta) {
   if (meta.mode === 'session') {
     sessionStorage.setItem(TEMP_META_KEY, JSON.stringify(meta));
@@ -645,7 +1114,7 @@ function readJson(store,key){try{return JSON.parse(store.getItem(key)||'null')}c
   storageMode = meta.mode;
 }
 async function resolveSession(persistent){const temp=readJson(sessionStorage,TEMP_META_KEY),saved=readJson(localStorage,SESSION_META_KEY);if(temp&&temp.mode==='session'){sessionMeta={...temp,workflowMode:temp.workflowMode||'checkin'};storageMode='session';return}if(saved&&['today','manual'].includes(saved.mode)){if(saved.mode==='today'&&saved.expiresAt&&saved.expiresAt<Date.now()){localStorage.removeItem(SESSION_META_KEY)}else{sessionMeta={...saved,workflowMode:saved.workflowMode||'checkin'};storageMode=saved.mode;return}}if(persistent.length){const exp=Math.max(...persistent.map(p=>p.expiresAt||0));sessionMeta={id:uuid(),mode:'today',workflowMode:'checkin',createdAt:Date.now(),expiresAt:exp>Date.now()?exp:todayExpiry(),migrated:true};storageMode='today';localStorage.setItem(SESSION_META_KEY,JSON.stringify(sessionMeta));return}sessionMeta=null}
-function renderSessionUi(){const mode=sessionMeta?sessionModeLabel():t('未設定','Not set'),flow=sessionMeta?workflowLabel():t('未設定','Not set');$('sessionStatus').textContent=t(`保存期間: ${mode} · ${flow}`,`Retention: ${mode} · ${flow}`);$('receptionSessionLabel').textContent=sessionMeta?`${mode} · ${flow}`:mode;let chip=t('保存期間 未設定','Retention not set');if(sessionMeta){chip=(storageMode==='today'?t('今日 23:59まで','Until 23:59 today'):storageMode==='session'?t('ブラウザを閉じるまで','Until browser closes'):t('手動で削除','Delete manually'))}$('expiryChip').textContent=chip;$('sessionChangeBtn').hidden=!sessionMeta;updateWorkflowLabels()}
+function renderSessionUi(){const mode=sessionMeta?sessionModeLabel():t('未設定','Not set'),flow=sessionMeta?workflowLabel():t('未設定','Not set');$('sessionStatus').textContent=t(`保存：${mode}`,`Retention: ${mode}`);const settingLabel=t(`保存期間を変更（${mode}・${flow}）`,`Change retention (${mode} · ${flow})`);$('sessionChangeBtn').setAttribute('aria-label',settingLabel);$('sessionChangeBtn').title=settingLabel;$('receptionSessionLabel').textContent=sessionMeta?`${mode} · ${flow}`:mode;let chip=t('保存期間 未設定','Retention not set');if(sessionMeta){chip=(storageMode==='today'?t('今日 23:59まで','Until 23:59 today'):storageMode==='session'?t('ブラウザを閉じるまで','Until browser closes'):t('手動で削除','Delete manually'))}$('expiryChip').textContent=chip;$('sessionChangeBtn').hidden=!sessionMeta;updateWorkflowLabels()}
 function updateWorkflowLabels(){const ee=isEntryExit();const checkedLabel=$('receptionCheckedLabel'),remainingLabel=$('receptionRemainingLabel');if(checkedLabel)checkedLabel.textContent=ee?t('会場内','inside'):t('受付済み','checked in');if(remainingLabel)remainingLabel.textContent=ee?t('会場外','outside'):t('未受付','remaining');const filters=document.querySelectorAll('[data-people-filter]');filters.forEach(b=>{if(b.dataset.peopleFilter==='pending')b.textContent=ee?t('会場外','Outside'):t('未受付','Not checked in');if(b.dataset.peopleFilter==='done')b.textContent=ee?t('会場内','Inside'):t('受付済み','Checked in')});const title=$('manualReceptionTitle');if(title)title.textContent=ee?t('手動で入退場','Manual entry / exit'):t('手動で受付','Manual check-in');const mb=$('receptionManualBtn');if(mb)setButtonLabelIcon(mb,ee?t('手動で入退場','Manual entry / exit'):t('手動で受付','Manual check-in'),'people');const cl=$('checkedCountLabel');if(cl)cl.textContent=ee?t('会場内','Inside'):t('受付済み','Checked in');const ht=$('historyTitle');if(ht)ht.textContent=ee?t('入退場履歴','Entry / exit history'):t('受付履歴','Check-in history');const ct=$('cameraWorkflowTitle'),cp=$('cameraWorkflowLead'),rt=$('recentWorkflowTitle');if(ct)ct.textContent=ee?t('カメラで入退場','Camera entry / exit'):t('カメラで受付','Camera check-in');if(cp)cp.textContent=ee?t('同じ人と2回連続で一致すると、現在の状態に応じて入場または退場を記録します。','Two consecutive matches record entry or exit based on current status.'):t('同じ人と2回連続で一致したら、自動で受付時刻を記録します。','Two consecutive matches record check-in.');if(rt)rt.textContent=ee?t('直近の入退場','Recent entry / exit'):t('直近の受付','Recent check-ins');const pl=$('checkinProgressLabel'),hcl=$('historyCountLabel'),hrl=$('historyRemainingLabel'),hn=$('historyNotice');if(pl)pl.textContent=ee?t('会場内','inside'):t('受付済み','checked in');if(hcl)hcl.textContent=ee?t('記録','records'):t('受付済み','checked in');if(hrl)hrl.textContent=ee?t('会場内','inside'):t('未受付','remaining');if(hn)hn.textContent=ee?t('入退場記録を取り消すと、その時点の記録だけを削除します。直後は元に戻せます。','Clearing an entry/exit event removes only that event, and can be undone immediately.'):t('受付取消をすると、その人は未受付に戻ります。再度カメラで一致すると新しい時刻で受付できます。','Clearing a check-in returns that person to not checked in. A later match can record a new time.');const hl=$('historyLead');if(hl)hl.textContent=ee?t('このセッションの入場・退場を新しい順に表示します。再入場もすべて記録されます。CSV / JSONに顔データは含めません。','Entry and exit events in this session are shown newest first, including re-entry. CSV / JSON does not contain face data.'):t('このセッションで受付した人を新しい順に表示します。CSV / JSONには顔画像や顔を照合するためのデータを含めません。','People checked in in this session, newest first. CSV / JSON exports do not include face data.')}
 function scheduleSessionExpiry(){clearTimeout(expiryTimer);expiryTimer=null;if(!sessionMeta||storageMode!=='today'||!sessionMeta.expiresAt)return;const delay=sessionMeta.expiresAt-Date.now()+80;if(delay<=0){handleSessionExpiry();return}expiryTimer=setTimeout(handleSessionExpiry,Math.min(delay,2147483647))}
 async function handleSessionExpiry() {
@@ -699,9 +1168,20 @@ async function replaceTempSnapshot(records) {
   }
 }
 async function replaceRosterStorage(records, mode, meta) {
+  if (faceRemovalPending || rosterReplacementPending) throw rosterWriteInProgress();
+  rosterReplacementPending = true;
+  try { await replaceRosterStorageUnlocked(records, mode, meta); }
+  finally { rosterReplacementPending = false; }
+}
+function rosterWriteInProgress() {
+  return new Error(t('名簿を保存中です。少し待ってからお試しください。', 'The roster is being saved. Try again in a moment.'));
+}
+async function replaceRosterStorageUnlocked(records, mode, meta) {
   const version = rosterVersion, previousMeta = sessionMeta;
+  if (rosterReloadRequired) throw rosterStaleError();
   const sameStore = (storageMode === 'session') === (mode === 'session');
   const replace = mode === 'session' ? replaceTempSnapshot : replacePersistentSnapshot;
+  if (storageMode!=='session' && mode==='session') await requireCurrentRosterPrivacy();
   await replace(records);
   requireRosterVersion(version);
   let metadataSaved = false;
@@ -729,6 +1209,7 @@ async function replaceRosterStorage(records, mode, meta) {
 }
 async function changeRetentionMode(mode) {
   if (mode === storageMode) return false;
+  if (faceRemovalPending || rosterReplacementPending) throw rosterWriteInProgress();
   invalidateRoster();
   const meta = { ...sessionMeta, mode, updatedAt: Date.now() };
   if (mode === 'today') meta.expiresAt = todayExpiry();
@@ -740,7 +1221,7 @@ async function changeRetentionMode(mode) {
   return true;
 }
 async function startSelectedSession(){const mode=document.querySelector('input[name="retention"]:checked')?.value||'today',flow=document.querySelector('input[name="workflowMode"]:checked')?.value||'checkin',editing=$('sessionDialog').dataset.mode==='edit'&&!!sessionMeta,btn=$('sessionStartBtn');btn.disabled=true;try{if(editing){const changed=await changeRetentionMode(mode);$('sessionDialog').close();showToast(changed?t(`保存期間を「${sessionModeLabel(mode)}」に変更しました`,`Retention changed to ${sessionModeLabel(mode)}`):t('保存期間は変更されていません','Retention was not changed'));return}await clearPersistentPeople();clearTempPeople();clearSessionMeta();const meta={id:uuid(),mode,workflowMode:flow,createdAt:Date.now()};if(mode==='today')meta.expiresAt=todayExpiry();saveSessionMeta(meta);people=[];peopleFilter='all';peopleQuery='';resetHistoryFilters();renderAll();scheduleSessionExpiry();$('sessionDialog').close();showToast(t(`${workflowLabel(flow)}を開始しました`,`Started ${workflowLabel(flow)}`))}catch(e){console.error(e);showToast(e.message||t('開始できませんでした。','Could not start.'))}finally{btn.disabled=!$('privacyAck').checked}}
-async function clearAllBiometricData(){invalidateRoster();pendingRegistrationFile=null;pendingRegistrationEnvelope=null;pendingRegistrationPayload=null;if($('registrationImportDialog').open)$('registrationImportDialog').close();$('attendeeName').value='';updateHintField();if($('manualReceptionDialog').open)$('manualReceptionDialog').close();resetManualDialog();if(cameraActive||cameraStarting)stopCamera(true);await clearPersistentPeople();clearTempPeople();clearSessionMeta();people=[];pendingDeletePersonId=null;pendingResetCheckinId=null;pendingResetCheckinEventId=null;pendingRemoveEmbeddingId=null;pendingDuplicateRegistration=null;lastRegistrationFailures=[];recentCheckinId=null;recentCheckinUntil=0;candidateId=null;candidateHits=0;entryExitBlockedId=null;peopleFilter='all';peopleQuery='';resetHistoryFilters();if($('peopleSearch'))$('peopleSearch').value='';for(const id of [...thumbUrls.keys()])releaseThumb(id);if(checkPreviewUrl){URL.revokeObjectURL(checkPreviewUrl);checkPreviewUrl=null;$('checkPreview').innerHTML=`<span>${t('ここに照合画像を表示します','Match photo preview appears here')}</span>`}renderAll();setResult(null)}
+async function clearAllBiometricData(){invalidateRoster();if($('faceRemovalDialog').open)$('faceRemovalDialog').close();pendingRegistrationFile=null;pendingRegistrationEnvelope=null;pendingRegistrationPayload=null;if($('registrationImportDialog').open)$('registrationImportDialog').close();$('attendeeName').value='';updateHintField();if($('manualReceptionDialog').open)$('manualReceptionDialog').close();resetManualDialog();if(cameraActive||cameraStarting)stopCamera(true);await clearPersistentPeople();clearTempPeople();clearSessionMeta();people=[];pendingDeletePersonId=null;pendingResetCheckinId=null;pendingResetCheckinEventId=null;pendingRemoveEmbeddingId=null;pendingDuplicateRegistration=null;lastRegistrationFailures=[];recentCheckinId=null;recentCheckinUntil=0;candidateId=null;candidateHits=0;entryExitBlockedId=null;peopleFilter='all';peopleQuery='';resetHistoryFilters();if($('peopleSearch'))$('peopleSearch').value='';for(const id of [...thumbUrls.keys()])releaseThumb(id);if(checkPreviewUrl){URL.revokeObjectURL(checkPreviewUrl);checkPreviewUrl=null;$('checkPreview').innerHTML=`<span>${t('ここに照合画像を表示します','Match photo preview appears here')}</span>`}renderAll();setResult(null)}
 const MATCH_PRESETS={easy:{threshold:.46,margin:.04},standard:{threshold:.50,margin:.06},strict:{threshold:.56,margin:.08}};function settings(){try{return Object.assign({threshold:.50,margin:.06},JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}'))}catch{return{threshold:.50,margin:.06}}}function presetFor(v){return Object.entries(MATCH_PRESETS).find(([,p])=>Math.abs(p.threshold-v.threshold)<.001&&Math.abs(p.margin-v.margin)<.001)?.[0]||'custom'}function updateSettingsUi(save=false){const threshold=clamp(Number($('threshold').value)||.50,.35,.75),margin=clamp(Number($('margin').value)||.06,0,.25),v={threshold,margin};$('threshold').value=threshold.toFixed(2);$('margin').value=margin.toFixed(2);$('thresholdRange').value=threshold;$('marginRange').value=margin;$('decisionRule').textContent=`${t('一致度','Similarity')} ≥ ${threshold.toFixed(2)} ＋ ${t('差','gap')} ≥ ${margin.toFixed(2)}`;const preset=presetFor(v);document.querySelectorAll('[data-preset]').forEach(b=>b.classList.toggle('active',b.dataset.preset===preset));$('presetState').textContent=preset==='easy'?t('見つけやすい','Easier match'):preset==='standard'?t('標準','Standard'):preset==='strict'?t('慎重','Stricter'):t('カスタム','Custom');if(save){localStorage.setItem(SETTINGS_KEY,JSON.stringify(v));candidateId=null;candidateHits=0}}function saveSettings(){updateSettingsUi(true)}function applyPreset(name){const p=MATCH_PRESETS[name]||MATCH_PRESETS.standard;$('threshold').value=p.threshold.toFixed(2);$('margin').value=p.margin.toFixed(2);updateSettingsUi(true);showToast(name==='standard'?t('標準設定に戻しました','Reset to standard settings'):t('判定設定を変更しました','Match settings updated'))}
 function updateLang(){
   $('peopleSearch').placeholder = t('名前で検索','Search by name');
@@ -748,7 +1229,7 @@ function updateLang(){
     if (!el.dataset.jaAria) el.dataset.jaAria = el.getAttribute('aria-label');
     el.setAttribute('aria-label', t(el.dataset.jaAria, el.dataset.enAria));
   }
-$('manualReceptionSearch').placeholder=t('名前で検索','Search by name');document.documentElement.lang=lang;$('langBtn').textContent=lang==='ja'?'EN':'JA';$('langBtn').title=t('英語に切り替え','Switch to Japanese');$('langBtn').setAttribute('aria-label',$('langBtn').title);$('helpBtn').title=t('使い方と注意事項','How to use and precautions');$('helpBtn').setAttribute('aria-label',$('helpBtn').title);document.querySelectorAll('[data-ja][data-en]').forEach(el=>{const label=el.querySelector(':scope > .button-label');if(label)label.textContent=el.dataset[lang];else el.textContent=el.dataset[lang]});updatePasswordToggleLabels();renderAll();if($('sessionDialog').open)renderSessionDialogText($('sessionDialog').dataset.reason)}
+$('manualReceptionSearch').placeholder=t('名前で検索','Search by name');document.documentElement.lang=lang;$('langBtn').textContent=lang==='ja'?'EN':'JA';$('langBtn').title=t('英語に切り替え','Switch to Japanese');$('langBtn').setAttribute('aria-label',$('langBtn').title);$('helpBtn').title=t('使い方と注意事項','How to use and precautions');$('helpBtn').setAttribute('aria-label',$('helpBtn').title);document.querySelectorAll('[data-ja][data-en]').forEach(el=>{const label=el.querySelector(':scope > .button-label');if(label)label.textContent=el.dataset[lang];else el.textContent=el.dataset[lang]});updatePasswordToggleLabels();renderAll();renderRosterReloadNotice();if($('sessionDialog').open)renderSessionDialogText($('sessionDialog').dataset.reason)}
 function go(view){const changed=document.querySelector('.panel.active')?.id!=='view-'+view;document.body.classList.toggle('check-view',view==='check');if(view!=='check'&&receptionMode)exitReceptionMode(false);if(view!=='check'&&(cameraActive||cameraStarting))stopCamera(true);document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id==='view-'+view));document.querySelectorAll('[data-view]').forEach(x=>{const active=x.dataset.view===view;x.classList.toggle('active',active);if(x.classList.contains('app-mobile-bottom-item'))x.classList.toggle('is-active',active);if(active)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});if(view==='people')renderPeople();if(view==='history')renderHistory();if(changed)window.scrollTo({top:0,behavior:'instant'})}
 function thumbnailUrl(p){if(!p.thumbnail)return'';if(thumbUrls.has(p.id))return thumbUrls.get(p.id);const u=URL.createObjectURL(p.thumbnail);thumbUrls.set(p.id,u);return u}function releaseThumb(id){const u=thumbUrls.get(id);if(u)URL.revokeObjectURL(u);thumbUrls.delete(id)}function timeText(ts){return ts?new Date(ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'—'}function scoreText(v){return Number.isFinite(Number(v))?Number(v).toFixed(4):'—'}function checkinMethodOf(p){return p&&p.checkedInMethod==='manual'?'manual':'face'}
 function hintEditor(p, duplicates) {
@@ -759,9 +1240,9 @@ function receptionName(p, duplicates) {
   const name = p.name || t('名前未入力', 'Unnamed');
   return p.nameHint && (duplicates || duplicateNames()).has(nameKey(name)) ? name + ' · ' + p.nameHint : name;
 }
-function cardHtml(p,duplicates=duplicateNames()){const nameOnly=isNameOnly(p),compatible=embeddingModelOf(p)===EMBEDDING_MODEL,count=embeddingCount(p),ee=isEntryExit(),inside=ee&&isInside(p),checked=!ee&&!!p.checkedInAt,active=ee?inside:checked,manual=checked&&checkinMethodOf(p)==='manual',events=checkEventsOf(p),lastEvent=events.length?events[events.length-1]:null;let state;if(ee)state=inside?`<span class="person-state-inside">${t('● 会場内','● Inside')}</span>`:`<span class="person-state-outside">${t('会場外','Outside')}</span>`;else state=checked?`<span class="checkin-badge">✓ ${manual?t('手動 · ','Manual · '):''}${timeText(p.checkedInAt)}</span>`:`<span>${t('未受付','Not checked in')}</span>`;const reset=ee&&lastEvent?`<button class="checkin-reset" data-reset-checkin="${escapeHtml(p.id)}" data-event-id="${escapeHtml(lastEvent.id)}" type="button">${icon('reset')}${t('直近を取消','Undo latest')}</button>`:checked?`<button class="checkin-reset" data-reset-checkin="${escapeHtml(p.id)}" type="button">${icon('reset')}${t('受付取消','Clear')}</button>`:nameOnly?t('写真なし','Name only'):compatible?t('登録済み','Registered'):`<span class="legacy-badge">${t('以前の登録・再登録が必要','Older registration · re-register')}</span>`;const manualLabel=ee?(inside?t('手動で退場','Manual exit'):t('手動で入場','Manual entry')):t('手動で受付','Check in manually'),manualTools=(ee||!checked)?`<div class="person-checkin-tools"><button class="manual-checkin" data-manual-checkin="${escapeHtml(p.id)}" type="button">${icon('user-check')}${manualLabel}</button><span class="manual-checkin-note">${ee?t(`${events.length}件の入退場記録`,`${events.length} entry/exit records`):nameOnly?t('名前で受付','By name'):t('顔照合できないとき','If face matching fails')}</span></div>`:'';return `<article class="person-card${active?' checked':''}${compatible||nameOnly?'':' incompatible'}" data-id="${escapeHtml(p.id)}">${portraitHtml(p,"thumb")}<button class="delete-person" data-delete="${escapeHtml(p.id)}" aria-label="${t('削除','Delete')}">${icon('trash')}</button><input class="name-input" data-name="${escapeHtml(p.id)}" value="${escapeHtml(p.name||'')}" aria-label="${t('名前','Name')}" maxlength="80">${hintEditor(p,duplicates)}<div class="person-meta"><span>${state}</span><span>${reset}</span></div>${manualTools}<div class="person-embedding-tools"><span class="embedding-count">${nameOnly?t("手動受付のみ","Manual check-in only"):`${t('照合用データ','Matching data')} ${count} / ${MAX_EMBEDDINGS}`}</span>${!nameOnly&&compatible&&count<MAX_EMBEDDINGS?`<button class="embedding-action" data-add-embedding="${escapeHtml(p.id)}" type="button">${icon('plus')}${t('写真を追加','Add photo')}</button>`:''}${compatible&&count>1?`<button class="embedding-action" data-remove-embedding="${escapeHtml(p.id)}" type="button">${icon('minus')}${t('追加分を削除','Remove added')}</button>`:''}</div></article>`}
+function cardHtml(p,duplicates=duplicateNames(),showFaceRemoval=false){const nameOnly=isNameOnly(p),compatible=embeddingModelOf(p)===EMBEDDING_MODEL,count=embeddingCount(p),ee=isEntryExit(),inside=ee&&isInside(p),checked=!ee&&!!p.checkedInAt,active=ee?inside:checked,manual=checked&&checkinMethodOf(p)==='manual',events=checkEventsOf(p),lastEvent=events.length?events[events.length-1]:null;let state;if(ee)state=inside?`<span class="person-state-inside">${t('● 会場内','● Inside')}</span>`:`<span class="person-state-outside">${t('会場外','Outside')}</span>`;else state=checked?`<span class="checkin-badge">✓ ${manual?t('手動 · ','Manual · '):''}${timeText(p.checkedInAt)}</span>`:`<span>${t('未受付','Not checked in')}</span>`;const reset=ee&&lastEvent?`<button class="checkin-reset" data-reset-checkin="${escapeHtml(p.id)}" data-event-id="${escapeHtml(lastEvent.id)}" type="button">${icon('reset')}${t('直近を取消','Undo latest')}</button>`:checked?`<button class="checkin-reset" data-reset-checkin="${escapeHtml(p.id)}" type="button">${icon('reset')}${t('受付取消','Clear')}</button>`:nameOnly?t('写真なし','Name only'):compatible?t('登録済み','Registered'):`<span class="legacy-badge">${t('以前の登録・再登録が必要','Older registration · re-register')}</span>`;const manualLabel=ee?(inside?t('手動で退場','Manual exit'):t('手動で入場','Manual entry')):t('手動で受付','Check in manually'),manualTools=(ee||!checked)?`<div class="person-checkin-tools"><button class="manual-checkin" data-manual-checkin="${escapeHtml(p.id)}" type="button">${icon('user-check')}${manualLabel}</button><span class="manual-checkin-note">${ee?t(`${events.length}件の入退場記録`,`${events.length} entry/exit records`):nameOnly?t('名前で受付','By name'):t('顔照合できないとき','If face matching fails')}</span></div>`:'';return `<article class="person-card${active?' checked':''}${compatible||nameOnly?'':' incompatible'}" data-id="${escapeHtml(p.id)}">${portraitHtml(p,"thumb")}<button class="delete-person" data-delete="${escapeHtml(p.id)}" aria-label="${t('削除','Delete')}">${icon('trash')}</button><input class="name-input" data-name="${escapeHtml(p.id)}" value="${escapeHtml(p.name||'')}" aria-label="${t('名前','Name')}" maxlength="80">${hintEditor(p,duplicates)}<div class="person-meta"><span>${state}</span><span>${reset}</span></div>${manualTools}<div class="person-embedding-tools"><span class="embedding-count">${nameOnly?t("手動受付のみ","Manual check-in only"):`${t('照合用データ','Matching data')} ${count} / ${MAX_EMBEDDINGS}`}</span>${!nameOnly&&compatible&&count<MAX_EMBEDDINGS?`<button class="embedding-action" data-add-embedding="${escapeHtml(p.id)}" type="button">${icon('plus')}${t('写真を追加','Add photo')}</button>`:''}${compatible&&count>1?`<button class="embedding-action" data-remove-embedding="${escapeHtml(p.id)}" type="button">${icon('minus')}${t('追加分を削除','Remove added')}</button>`:''}${showFaceRemoval&&!nameOnly&&(count||p.thumbnail)?`<button class="embedding-action" data-remove-face-data="${escapeHtml(p.id)}" type="button">${t('名前だけに切り替え','Switch to name only')}</button>`:''}</div></article>`}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderPeople(){updateHintField();const duplicates=duplicateNames(),visible=filteredPeople(),html=visible.length?visible.map(p=>cardHtml(p,duplicates)).join(''):`<div class="empty" style="grid-column:1/-1">${people.length?t('条件に合う登録者はいません。','No people match the current filter.'):t('まだ登録者はいません。','No one registered yet.')}</div>`;$('peopleGrid').innerHTML=html;$('peopleCount').textContent=people.length;$('registerCount').textContent=people.length;$('embeddingTotal').textContent=totalEmbeddingCount();const done=isEntryExit()?people.filter(isInside).length:people.filter(p=>p.checkedInAt).length;$('checkedCount').textContent=done;$('checkinCountText').textContent=`${done} / ${people.length}`;$('peopleCsvBtn').disabled=!people.length;$('registrationExportBtn').disabled=!people.length;document.querySelectorAll('[data-people-filter]').forEach(b=>{const selected=b.dataset.peopleFilter===peopleFilter;b.classList.toggle('active',selected);b.setAttribute('aria-pressed',String(selected))});renderReceptionStats();const legacy=incompatiblePeople(),notice=$('modelNotice');notice.hidden=!legacy.length;if(legacy.length)notice.textContent=t(`照合方式が更新されたため、以前の方式で登録した${legacy.length}人は照合できません。元画像は保存していないため、顔画像から再登録してください。`,`The matching method has changed, so ${legacy.length} older registration(s) cannot be matched. Re-register them from face photos.`);const recent=people.slice(-4).reverse();$('registerPreview').innerHTML=recent.length?recent.map(p=>cardHtml(p,duplicates)).join(''):`<div class="empty" style="grid-column:1/-1">${t('参加者を登録するとここに表示されます。','Registered attendees appear here.')}</div>`;bindCards();renderHistory();updateWorkflowLabels()}
+function renderPeople(){updateHintField();const duplicates=duplicateNames(),visible=filteredPeople(),html=visible.length?visible.map(p=>cardHtml(p,duplicates,true)).join(''):`<div class="empty" style="grid-column:1/-1">${people.length?t('条件に合う登録者はいません。','No people match the current filter.'):t('まだ登録者はいません。','No one registered yet.')}</div>`;$('peopleGrid').innerHTML=html;$('peopleCount').textContent=people.length;$('registerCount').textContent=people.length;$('embeddingTotal').textContent=totalEmbeddingCount();const done=isEntryExit()?people.filter(isInside).length:people.filter(p=>p.checkedInAt).length;$('checkedCount').textContent=done;$('checkinCountText').textContent=`${done} / ${people.length}`;$('peopleCsvBtn').disabled=!people.length;$('registrationExportBtn').disabled=!people.length;document.querySelectorAll('[data-people-filter]').forEach(b=>{const selected=b.dataset.peopleFilter===peopleFilter;b.classList.toggle('active',selected);b.setAttribute('aria-pressed',String(selected))});renderReceptionStats();const legacy=incompatiblePeople(),notice=$('modelNotice');notice.hidden=!legacy.length;if(legacy.length)notice.textContent=t(`照合方式が更新されたため、以前の方式で登録した${legacy.length}人は照合できません。元画像は保存していないため、顔画像から再登録してください。`,`The matching method has changed, so ${legacy.length} older registration(s) cannot be matched. Re-register them from face photos.`);const recent=people.slice(-4).reverse();$('registerPreview').innerHTML=recent.length?recent.map(p=>cardHtml(p,duplicates)).join(''):`<div class="empty" style="grid-column:1/-1">${t('参加者を登録するとここに表示されます。','Registered attendees appear here.')}</div>`;bindCards();renderHistory();updateWorkflowLabels()}
 function historyRows(){if(isEntryExit()){const rows=[];for(const p of people)for(const e of checkEventsOf(p))rows.push({person:p,eventId:e.id,at:e.at,type:e.type,method:e.method||'face',score:Number.isFinite(e.score)?e.score:null});return rows.sort((a,b)=>b.at-a.at)}return people.filter(p=>p.checkedInAt).map(p=>({person:p,eventId:null,at:p.checkedInAt,type:'checkin',method:checkinMethodOf(p),score:Number.isFinite(p.checkedInScore)?p.checkedInScore:null})).sort((a,b)=>b.at-a.at)}
 function filteredHistoryRows(rows=historyRows()){const q=historyQuery.trim().toLocaleLowerCase();return rows.filter(r=>(!q||String(r.person.name||'').toLocaleLowerCase().includes(q))&&(historyMethod==='all'||r.method===historyMethod))}
 function resetHistoryFilters(){historyQuery='';historyMethod='all'}
@@ -886,12 +1367,12 @@ function localDateTime(ts){return new Date(ts).toLocaleString(lang==='ja'?'ja-JP
 function downloadFile(blob,filename){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function csvCell(value){let v=String(value??'');if(/^[\s]*[=+\-@]/.test(v))v="'"+v;return `"${v.replace(/"/g,'""')}"`}
 function exportHistoryCsv(){const rows=historyRows();if(!rows.length){showToast(t('出力する履歴がありません','No history to export'));return}const ee=isEntryExit(),header=lang==='ja'?(ee?['名前','日時','入退場','方法','一致度']:['名前','受付日時','受付方法','一致度']):(ee?['Name','Date/time','Event','Method','Similarity']:['Name','Checked in at','Method','Similarity']);const body=rows.map(r=>[r.person.name||'',localDateTime(r.at),...(ee?[eventTypeLabel(r.type)]:[]),r.method==='manual'?t('手動','Manual'):t('顔照合','Face matching'),r.method==='manual'?'':Number.isFinite(r.score)?r.score.toFixed(4):'']);const lines=[header,...body].map(r=>r.map(csvCell).join(','));downloadFile(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),`popup-face-check-in-history-${localDateKey()}.csv`);showToast(t('CSVを出力しました','CSV exported'))}
-function exportHistoryJson(){const rows=historyRows();if(!rows.length){showToast(t('出力する履歴がありません','No history to export'));return}const payload={app:'Pop-up Face Check-in',version:'1.1.2',exportedAt:new Date().toISOString(),localDate:localDateKey(),workflowMode:workflowMode(),totalRegistered:people.length,biometricDataIncluded:false,history:rows.map(r=>({id:r.person.id,name:r.person.name||'',event:r.type,method:r.method,at:new Date(r.at).toISOString(),atLocal:localDateTime(r.at),similarity:r.method==='manual'?null:Number.isFinite(r.score)?Number(r.score.toFixed(6)):null}))};downloadFile(new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'}),`popup-face-check-in-history-${localDateKey()}.json`);showToast(t('JSONを出力しました','JSON exported'))}
+function exportHistoryJson(){const rows=historyRows();if(!rows.length){showToast(t('出力する履歴がありません','No history to export'));return}const payload={app:'Pop-up Face Check-in',version:'1.2.0',exportedAt:new Date().toISOString(),localDate:localDateKey(),workflowMode:workflowMode(),totalRegistered:people.length,biometricDataIncluded:false,history:rows.map(r=>({id:r.person.id,name:r.person.name||'',event:r.type,method:r.method,at:new Date(r.at).toISOString(),atLocal:localDateTime(r.at),similarity:r.method==='manual'?null:Number.isFinite(r.score)?Number(r.score.toFixed(6)):null}))};downloadFile(new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'}),`popup-face-check-in-history-${localDateKey()}.json`);showToast(t('JSONを出力しました','JSON exported'))}
 function exportPeopleCsv(){if(!people.length){showToast(t('出力する登録者がいません','No registered people to export'));return}const header=lang==='ja'?['名前']:['Name'];const lines=[header,...people.map(p=>[p.name||''])].map(r=>r.map(csvCell).join(','));downloadFile(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),`popup-face-check-in-people-${localDateKey()}.csv`);showToast(t('参加者リストCSVを保存しました','People-list CSV saved'))}
 function float32ToB64(v){const f=v instanceof Float32Array?v:new Float32Array(v),bytes=new Uint8Array(f.buffer,f.byteOffset,f.byteLength);return bytesToB64(bytes)}
 function b64ToFloat32(v){const bytes=b64Bytes(v);if(bytes.byteLength%4)throw new Error('invalid matching data');const copy=new Uint8Array(bytes.byteLength);copy.set(bytes);return new Float32Array(copy.buffer)}
 async function registrationPersonForExport(p){let thumbnail=null;if(p.thumbnail){const bytes=new Uint8Array(await p.thumbnail.arrayBuffer());thumbnail={type:p.thumbnail.type||'image/webp',data:bytesToB64(bytes)}}return{...registrationFields(p),id:p.id,name:p.name||'',createdAt:p.createdAt||Date.now(),thumbnail,embeddings:embeddingsOf(p).map(float32ToB64)}}
-async function buildRegistrationPayload(){const invalid=people.filter(p=>!isNameOnly(p)&&(embeddingModelOf(p)!==EMBEDDING_MODEL||embeddingCount(p)<1||embeddingsOf(p).some(e=>e.length!==EMBEDDING_DIMENSION)));if(invalid.length)throw new Error(t('以前の方式で登録した人が含まれています。顔画像から再登録してから登録データを保存してください。','Some people use an older matching format. Re-register them from face photos before saving registration data.'));return{fileType:REGISTRATION_FILE_TYPE,formatVersion:people.some(isNameOnly)?NAME_ONLY_FILE_VERSION:REGISTRATION_FILE_VERSION,app:'Pop-up Face Check-in',createdAt:new Date().toISOString(),embeddingModel:EMBEDDING_MODEL,embeddingDimension:EMBEDDING_DIMENSION,maxEmbeddings:MAX_EMBEDDINGS,biometricDataIncluded:people.some(p=>!isNameOnly(p)),checkinHistoryIncluded:false,people:await Promise.all(people.map(registrationPersonForExport))}}
+async function buildRegistrationPayload(){if(storageMode!=='session')await requireCurrentRosterPrivacy();const invalid=people.filter(p=>!isNameOnly(p)&&(embeddingModelOf(p)!==EMBEDDING_MODEL||embeddingCount(p)<1||embeddingsOf(p).some(e=>e.length!==EMBEDDING_DIMENSION)));if(invalid.length)throw new Error(t('以前の方式で登録した人が含まれています。顔画像から再登録してから登録データを保存してください。','Some people use an older matching format. Re-register them from face photos before saving registration data.'));return{fileType:REGISTRATION_FILE_TYPE,formatVersion:people.some(isNameOnly)?NAME_ONLY_FILE_VERSION:REGISTRATION_FILE_VERSION,app:'Pop-up Face Check-in',createdAt:new Date().toISOString(),embeddingModel:EMBEDDING_MODEL,embeddingDimension:EMBEDDING_DIMENSION,maxEmbeddings:MAX_EMBEDDINGS,biometricDataIncluded:people.some(p=>!isNameOnly(p)),checkinHistoryIncluded:false,people:await Promise.all(people.map(registrationPersonForExport))}}
 async function passwordKey(password,salt,usage,iterations=REGISTRATION_KDF_ITERATIONS){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,[usage])}
 async function encryptRegistrationPayload(payload,password){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await passwordKey(password,salt,'encrypt'),plain=new TextEncoder().encode(JSON.stringify(payload)),cipher=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,plain));return{fileType:REGISTRATION_FILE_TYPE,formatVersion:payload.formatVersion,protected:true,protection:{method:'password',cipher:'AES-GCM',kdf:'PBKDF2-SHA-256',iterations:REGISTRATION_KDF_ITERATIONS,salt:bytesToB64(salt),iv:bytesToB64(iv)},payload:bytesToB64(cipher)}}
 async function decryptRegistrationEnvelope(envelope,password){if(!envelope||envelope.fileType!==REGISTRATION_FILE_TYPE||![REGISTRATION_FILE_VERSION,NAME_ONLY_FILE_VERSION].includes(envelope.formatVersion)||!envelope.protected||!envelope.protection||typeof envelope.payload!=='string')throw new Error(t('このファイルはPop-up Face Check-inの登録データではないか、対応していない形式です。','This is not a supported Pop-up Face Check-in registration file.'));const pr=envelope.protection;const iterations=Number(pr.iterations);if(pr.cipher!=='AES-GCM'||pr.kdf!=='PBKDF2-SHA-256'||!Number.isInteger(iterations)||iterations<100000||iterations>1000000)throw new Error(t('この登録データの保護形式には対応していません。','This registration-file protection format is not supported.'));try{const salt=b64Bytes(pr.salt),iv=b64Bytes(pr.iv),key=await passwordKey(password,salt,'decrypt',iterations),plain=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,b64Bytes(envelope.payload)),payload=JSON.parse(new TextDecoder().decode(plain));if(envelope.formatVersion!==payload.formatVersion)throw new Error(t('登録データの形式が一致しません。','Registration format mismatch.'));validateRegistrationPayload(payload);return payload}catch(e){if(e&&e.message&&(/対応|supported|登録データ|registration/.test(e.message)))throw e;throw new Error(t('パスワードが違うか、ファイルが壊れています。','The password is incorrect or the file is damaged.'))}}
@@ -907,7 +1388,7 @@ function validRegistrationRecord(person, version) {
 }
 function validateRegistrationPayload(payload){if(!payload||payload.fileType!==REGISTRATION_FILE_TYPE||![REGISTRATION_FILE_VERSION,NAME_ONLY_FILE_VERSION].includes(payload.formatVersion)||!Array.isArray(payload.people))throw new Error(t('登録データの形式を確認できません。','Could not validate the registration data format.'));if(payload.embeddingModel!==EMBEDDING_MODEL||Number(payload.embeddingDimension)!==EMBEDDING_DIMENSION)throw new Error(t('この登録データは現在の顔照合方式と互換性がありません。元の顔写真から再登録してください。','This registration file is not compatible with the current face-matching method. Re-register from the original face photos.'));if(payload.people.length>10000)throw new Error(t('登録者数が多すぎるため読み込めません。','The registration file contains too many people.'));let total=0;const ids=new Set();for(const p of payload.people){if(!p||typeof p.id!=='string'||!p.id||ids.has(p.id)||!validRegistrationRecord(p,payload.formatVersion))throw new Error(t('登録データの内容が正しくありません。','The registration file contains invalid data.'));ids.add(p.id);total+=p.embeddings.length;if(total>30000)throw new Error(t('照合用データが多すぎるため読み込めません。','The registration file contains too much matching data.'));for(const e of p.embeddings){const v=b64ToFloat32(e);if(v.length!==EMBEDDING_DIMENSION)throw new Error(t('登録データの内容が正しくありません。','The registration file contains invalid data.'))}}return true}
 function openRegistrationExport(){if(!people.length)return;const invalid=incompatiblePeople();if(invalid.length){showToast(t('以前の方式の登録者を再登録してから保存してください','Re-register older registrations before saving'));return}$('registrationExportPeople').textContent=people.length;$('registrationExportRecords').textContent=totalEmbeddingCount();$('registrationPassword').value='';$('registrationPasswordConfirm').value='';resetPasswordVisibility('registrationPassword');resetPasswordVisibility('registrationPasswordConfirm');$('registrationExportError').textContent='';$('registrationExportDialog').showModal();setTimeout(()=>$('registrationPassword').focus(),0)}
-async function saveEncryptedRegistration(){const btn=$('registrationExportConfirm'),password=$('registrationPassword').value,confirmPassword=$('registrationPasswordConfirm').value;$('registrationExportError').textContent='';if(password.length<8){$('registrationExportError').textContent=t('パスワードは8文字以上にしてください。','Use a password of at least 8 characters.');return}if(password!==confirmPassword){$('registrationExportError').textContent=t('2回のパスワードが一致しません。','The two passwords do not match.');return}btn.disabled=true;try{const payload=await buildRegistrationPayload(),envelope=await encryptRegistrationPayload(payload,password),blob=new Blob([JSON.stringify(envelope)],{type:'application/octet-stream'});downloadFile(blob,`popup-face-check-in-registration-${localDateKey()}.popupface`);$('registrationExportDialog').close();$('registrationPassword').value='';$('registrationPasswordConfirm').value='';showToast(t('登録データをパスワードで保護して保存しました','Password-protected registration data saved'))}catch(e){console.error(e);$('registrationExportError').textContent=e.message||String(e)}finally{btn.disabled=false}}
+async function saveEncryptedRegistration(){const btn=$('registrationExportConfirm'),password=$('registrationPassword').value,confirmPassword=$('registrationPasswordConfirm').value;$('registrationExportError').textContent='';if(password.length<8){$('registrationExportError').textContent=t('パスワードは8文字以上にしてください。','Use a password of at least 8 characters.');return}if(password!==confirmPassword){$('registrationExportError').textContent=t('2回のパスワードが一致しません。','The two passwords do not match.');return}btn.disabled=true;const faceRevision=faceRemovalRevision,mode=storageMode,version=rosterVersion;try{const payload=await buildRegistrationPayload(),envelope=await encryptRegistrationPayload(payload,password);if(mode!=='session')await requireCurrentRosterPrivacy();requireRosterVersion(version);if(faceRevision!==faceRemovalRevision||faceRemovalPending)throw new Error(t('顔データが変更されました。もう一度保存してください。','Face data changed. Save the registration file again.'));const blob=new Blob([JSON.stringify(envelope)],{type:'application/octet-stream'});downloadFile(blob,`popup-face-check-in-registration-${localDateKey()}.popupface`);$('registrationExportDialog').close();$('registrationPassword').value='';$('registrationPasswordConfirm').value='';showToast(t('登録データをパスワードで保護して保存しました','Password-protected registration data saved'))}catch(e){console.error(e);$('registrationExportError').textContent=e.message||String(e)}finally{btn.disabled=false}}
 function chooseRegistrationImport(){pendingRegistrationPayload=null;$('registrationImportFile').value='';$('registrationImportFile').click()}
 async function registrationFileSelected(file){if(!file)return;pendingRegistrationFile=file;pendingRegistrationPayload=null;try{const text=await file.text(),envelope=JSON.parse(text);if(!envelope||envelope.fileType!==REGISTRATION_FILE_TYPE)throw new Error();if(pendingRegistrationFile!==file)return;pendingRegistrationEnvelope=envelope;$('registrationImportDecrypt').disabled=false}catch{showToast(t('このファイルはPop-up Face Check-inの登録データではありません','This is not a Pop-up Face Check-in registration file'));return}if($('sessionDialog').open)$('sessionDialog').close();$('registrationImportFileName').textContent=file.name;$('registrationImportPassword').value='';resetPasswordVisibility('registrationImportPassword');$('registrationImportError').textContent='';$('registrationImportApplyError').textContent='';$('importPasswordStep').hidden=false;$('importPreview').hidden=true;$('registrationImportDialog').showModal();setTimeout(()=>$('registrationImportPassword').focus(),0)}
 function importPayloadRecordCount(payload){return payload.people.reduce((n,p)=>n+p.embeddings.length,0)}
@@ -928,6 +1409,7 @@ async function decryptSelectedRegistration() {
     const payload = await decryptRegistrationEnvelope(envelope, password);
     if (pendingRegistrationEnvelope !== envelope) return;
     pendingRegistrationPayload = payload;
+    importFaceRevision = faceRemovalRevision;
     fillRegistrationImportPreview(payload);
   } catch (error) {
     if (pendingRegistrationEnvelope === envelope) $('registrationImportError').textContent = error.message || String(error);
@@ -937,6 +1419,7 @@ async function decryptSelectedRegistration() {
 }
 function registrationRecordForMode(p,mode,expiresAt){const next={...registrationFields(p),id:p.id,name:p.name||'',createdAt:p.createdAt||Date.now(),thumbnail:p.thumbnail||null,embeddings:embeddingsOf(p),embeddingModel:embeddingModelOf(p),checkedInAt:p.checkedInAt||null,checkedInScore:Number.isFinite(p.checkedInScore)?p.checkedInScore:null,checkEvents:checkEventsOf(p)};if(p.checkedInMethod)next.checkedInMethod=p.checkedInMethod;if(mode==='today')next.expiresAt=expiresAt;return next}
 async function commitImportedSnapshot(nextPeople, mode, meta) {
+  if (faceRemovalPending || rosterReplacementPending) throw rosterWriteInProgress();
   invalidateRoster();
   const replacingSession = meta.id !== sessionMeta?.id;
   const records = nextPeople.map(person => registrationRecordForMode(person, mode, meta.expiresAt));
@@ -946,7 +1429,7 @@ async function commitImportedSnapshot(nextPeople, mode, meta) {
   renderAll();
   scheduleSessionExpiry();
 }
-async function applyRegistrationImport(){if(!pendingRegistrationPayload)return;const btn=$('registrationImportApply'),mode=document.querySelector('input[name="importMode"]:checked')?.value||'replace',retention=document.querySelector('input[name="importRetention"]:checked')?.value||'today',selectedFlow=document.querySelector('input[name="importWorkflow"]:checked')?.value||'checkin';$('registrationImportApplyError').textContent='';btn.disabled=true;try{const imported=pendingRegistrationPayload.people.map(hydrateRegistrationPerson),currentIds=new Set(people.map(p=>p.id));let next;if(mode==='add'&&people.length){const additions=imported.filter(p=>!currentIds.has(p.id));next=[...people,...additions]}else next=imported;const flow=mode==='add'&&sessionMeta?workflowMode():selectedFlow;const meta={id:(mode==='add'&&sessionMeta?sessionMeta.id:uuid()),mode:retention,workflowMode:flow,createdAt:(mode==='add'&&sessionMeta?sessionMeta.createdAt:Date.now()),updatedAt:Date.now()};if(retention==='today')meta.expiresAt=todayExpiry();await commitImportedSnapshot(next,retention,meta);$('registrationImportDialog').close();pendingRegistrationFile=null;pendingRegistrationEnvelope=null;pendingRegistrationPayload=null;showToast(mode==='add'?t('登録データを追加しました','Registration data added'):t('登録データを読み込みました','Registration data loaded'));go('people')}catch(e){console.error(e);$('registrationImportApplyError').textContent=e.message||t('登録データを読み込めませんでした。現在のデータはできるだけそのまま残しています。','Could not import registration data. Existing data was kept where possible.')}finally{btn.disabled=!$('registrationImportAck').checked}}
+async function applyRegistrationImport(){if(!pendingRegistrationPayload)return;if(importFaceRevision!==faceRemovalRevision){backRegistrationImport();$('registrationImportError').textContent=t('顔データが変更されました。読み込む内容をもう一度確認してください。','Face data changed. Review the import again.');return;}const btn=$('registrationImportApply'),mode=document.querySelector('input[name="importMode"]:checked')?.value||'replace',retention=document.querySelector('input[name="importRetention"]:checked')?.value||'today',selectedFlow=document.querySelector('input[name="importWorkflow"]:checked')?.value||'checkin';$('registrationImportApplyError').textContent='';btn.disabled=true;try{const imported=pendingRegistrationPayload.people.map(hydrateRegistrationPerson),currentIds=new Set(people.map(p=>p.id));let next;if(mode==='add'&&people.length){const additions=imported.filter(p=>!currentIds.has(p.id));next=[...people,...additions]}else next=imported;const flow=mode==='add'&&sessionMeta?workflowMode():selectedFlow;const meta={id:(mode==='add'&&sessionMeta?sessionMeta.id:uuid()),mode:retention,workflowMode:flow,createdAt:(mode==='add'&&sessionMeta?sessionMeta.createdAt:Date.now()),updatedAt:Date.now()};if(retention==='today')meta.expiresAt=todayExpiry();await commitImportedSnapshot(next,retention,meta);$('registrationImportDialog').close();pendingRegistrationFile=null;pendingRegistrationEnvelope=null;pendingRegistrationPayload=null;showToast(mode==='add'?t('登録データを追加しました','Registration data added'):t('登録データを読み込みました','Registration data loaded'));go('people')}catch(e){console.error(e);$('registrationImportApplyError').textContent=e.message||t('登録データを読み込めませんでした。現在のデータはできるだけそのまま残しています。','Could not import registration data. Existing data was kept where possible.')}finally{btn.disabled=!$('registrationImportAck').checked}}
 function closeRegistrationImport(){const noSession=!sessionMeta;$('registrationImportDialog').close();pendingRegistrationFile=null;pendingRegistrationEnvelope=null;pendingRegistrationPayload=null;if(noSession)openSessionDialog()}
 function backRegistrationImport(){pendingRegistrationPayload=null;$('registrationImportPassword').value='';resetPasswordVisibility('registrationImportPassword');$('registrationImportError').textContent='';$('importPreview').hidden=true;$('importPasswordStep').hidden=false;setTimeout(()=>$('registrationImportPassword').focus(),0)}
 async function saveNameHint(input) {
@@ -977,7 +1460,80 @@ async function savePersonName(input) {
     showToast(t('名前を保存できませんでした。もう一度お試しください。', 'Could not save the name. Please try again.'));
   }
 }
-function bindCards(){document.querySelectorAll('[data-name-hint]').forEach(input=>input.addEventListener('change',()=>saveNameHint(input)));document.querySelectorAll('[data-name]').forEach(i=>{i.addEventListener('change',()=>savePersonName(i))});document.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>openDeletePersonDialog(b.dataset.delete)));document.querySelectorAll('[data-reset-checkin]').forEach(b=>b.addEventListener('click',()=>resetCheckin(b.dataset.resetCheckin,b.dataset.eventId||null)));document.querySelectorAll('[data-manual-checkin]').forEach(b=>b.addEventListener('click',()=>manualCheckin(b.dataset.manualCheckin).catch(()=>showToast(t('記録できませんでした。もう一度お試しください。','Could not record this change. Please try again.')))));document.querySelectorAll('[data-add-embedding]').forEach(b=>b.addEventListener('click',()=>{addEmbeddingTargetId=b.dataset.addEmbedding;$('addEmbeddingFile').click()}));document.querySelectorAll('[data-remove-embedding]').forEach(b=>b.addEventListener('click',()=>removeLastEmbedding(b.dataset.removeEmbedding)))}
+function bindCards(){document.querySelectorAll('[data-name-hint]').forEach(input=>input.addEventListener('change',()=>saveNameHint(input)));document.querySelectorAll('[data-name]').forEach(i=>{i.addEventListener('change',()=>savePersonName(i))});document.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>openDeletePersonDialog(b.dataset.delete)));document.querySelectorAll('[data-reset-checkin]').forEach(b=>b.addEventListener('click',()=>resetCheckin(b.dataset.resetCheckin,b.dataset.eventId||null)));document.querySelectorAll('[data-manual-checkin]').forEach(b=>b.addEventListener('click',()=>manualCheckin(b.dataset.manualCheckin).catch(()=>showToast(t('記録できませんでした。もう一度お試しください。','Could not record this change. Please try again.')))));document.querySelectorAll('[data-add-embedding]').forEach(b=>b.addEventListener('click',()=>{addEmbeddingTargetId=b.dataset.addEmbedding;$('addEmbeddingFile').click()}));document.querySelectorAll('[data-remove-embedding]').forEach(b=>b.addEventListener('click',()=>removeLastEmbedding(b.dataset.removeEmbedding)));document.querySelectorAll('[data-remove-face-data]').forEach(b=>b.addEventListener('click',()=>openFaceRemoval(b.dataset.removeFaceData,b)))}
+function openFaceRemoval(id, opener) {
+  $('faceRemovalStatus').textContent = '';
+  const person = people.find(p => p.id === id);
+  if (!person || isNameOnly(person) || (!person.thumbnail && !embeddingCount(person)) || faceRemovalPending) return;
+  faceRemovalTarget = { person, opener };
+  $('faceRemovalName').textContent = receptionName(person);
+  $('faceRemovalError').textContent = '';
+  $('faceRemovalDialog').showModal();
+}
+function closeFaceRemoval() {
+  if (!faceRemovalPending) $('faceRemovalDialog').close();
+}
+function focusAfterFaceRemoval() {
+  const target = faceRemovalTarget;
+  faceRemovalTarget = null;
+  if (!target) return;
+  const { person, opener } = target;
+  if (opener?.isConnected) opener.focus({ preventScroll: true });
+  else if (document.querySelector('.panel.active')?.id === 'view-people') {
+    const name = [...$('peopleGrid').querySelectorAll('[data-name]')].find(input => input.dataset.name === person.id);
+    (name || $('peopleSearch')).focus({ preventScroll: true });
+  }
+}
+async function confirmFaceRemoval() {
+  const person = faceRemovalTarget?.person;
+  if (!person || !people.includes(person) || isNameOnly(person) || !sessionMeta) {
+    closeFaceRemoval();
+    return;
+  }
+  if (faceRemovalPending) return;
+  if (rosterReplacementPending) {
+    $('faceRemovalError').textContent = t('名簿を保存中です。少し待ってからお試しください。', 'The roster is being saved. Try again in a moment.');
+    return;
+  }
+  const controls = ['faceRemovalClose', 'faceRemovalCancel', 'faceRemovalConfirm'].map($);
+  const error = $('faceRemovalError');
+  faceRemovalPending = person;
+  error.textContent = '';
+  controls.forEach(btn => { btn.disabled = true; });
+  $('faceRemovalDialog').setAttribute('aria-busy','true');
+  try {
+    await savePersonFields(person, { registrationType: 'name-only', thumbnail: null, embeddings: [] });
+    faceRemovalRevision++;
+  } catch {
+    error.textContent = t('顔データを削除できませんでした。もう一度お試しください。',
+      'Could not delete the face data. Try again.');
+    return;
+  } finally {
+    faceRemovalPending = null;
+    controls.forEach(btn => { btn.disabled = false; });
+    $('faceRemovalDialog').removeAttribute('aria-busy');
+    if (error.textContent) controls.at(-1).focus();
+  }
+  const { id } = person;
+  const savedThumb = thumbUrls.get(id);
+  if (savedThumb && $('duplicateThumb').getAttribute('src') === savedThumb) $('duplicateThumb').removeAttribute('src');
+  releaseThumb(id);
+  if (candidateId === id) { candidateId = null; candidateHits = 0; }
+  if (entryExitBlockedId === id) entryExitBlockedId = null;
+  if (pendingDuplicateRegistration?.candidate.p === person) resolveDuplicateRegistration('skip');
+  if (checkPreviewUrl) {
+    URL.revokeObjectURL(checkPreviewUrl);
+    checkPreviewUrl = null;
+    $('checkPreview').textContent = t('ここに照合画像を表示します', 'Match photo preview appears here');
+  }
+  if ((cameraActive || cameraStarting) && !compatiblePeople().length) stopCamera(true);
+  else setResult(null);
+  renderPeople();
+  if ($('manualReceptionDialog').open) renderManualReceptionResults();
+  $('faceRemovalDialog').close();
+  // Keep an unrelated pending attendance Undo. Never retain an Undo whose closure carries this person's photo data.
+  announceFaceRemoval(t('顔データを削除しました。今後は名前で受付できます。', 'Face data deleted. Check in by name from now on.'), person);
+}
 function openDeletePersonDialog(id){const p=people.find(x=>x.id===id);if(!p)return;pendingDeletePersonId=id;$('deletePersonName').textContent=p.name||t('名前未入力','Unnamed');const records=embeddingCount(p);let status;if(isEntryExit()){const events=checkEventsOf(p);status=t(`入退場記録 ${events.length}件 · 現在 ${isInside(p)?'会場内':'会場外'}`,`${events.length} entry/exit record(s) · currently ${isInside(p)?'inside':'outside'}`)}else status=p.checkedInAt?t(`受付済み ${localDateTime(p.checkedInAt)}（${checkinMethodOf(p)==='manual'?'手動':'顔照合'}）`,`Checked in ${localDateTime(p.checkedInAt)} (${checkinMethodOf(p)==='manual'?'manual':'face matching'})`):t('未受付','Not checked in');$('deletePersonDetail').textContent=t(`照合用データ ${records}件 · ${status}`,`${records} matching record(s) · ${status}`);$('deletePersonDialog').showModal()}
 async function confirmDeletePerson(){const id=pendingDeletePersonId,idx=people.findIndex(p=>p.id===id);if(idx<0){$('deletePersonDialog').close();pendingDeletePersonId=null;return}const version=rosterVersion,snapshot=people[idx],name=snapshot.name||t('名前未入力','Unnamed');people.splice(idx,1);try{const writing=personWrites.get(snapshot);if(writing)await writing.catch(()=>{});await deletePerson(id)}catch(e){people.splice(idx,0,snapshot);throw e}if(recentCheckinId===id){recentCheckinId=null;recentCheckinUntil=0}releaseThumb(id);$('deletePersonDialog').close();pendingDeletePersonId=null;renderPeople();showToast(t(`${name} を登録者から削除しました`,`${name} was deleted`),async()=>{if(version!==rosterVersion||people.some(p=>p.id===snapshot.id))return;await insertPerson(snapshot,version);people.sort((a,b)=>a.createdAt-b.createdAt);renderPeople();showToast(t('登録者の削除を元に戻しました','Person deletion undone'))})}
 function resetCheckin(id,eventId=null){const p=people.find(x=>x.id===id);if(!p)return;if(isEntryExit()){const events=checkEventsOf(p),event=eventId?events.find(e=>e.id===eventId):events.at(-1);if(!event)return;pendingResetCheckinId=id;pendingResetCheckinEventId=event.id;$('resetCheckinTitle').textContent=t('入退場記録を取り消す','Clear entry / exit record');$('resetCheckinLead').textContent=t(`この${eventTypeLabel(event.type)}記録を取り消しますか？`,`Clear this ${eventTypeLabel(event.type)} record?`);$('resetCheckinNote').textContent=t('この時点の記録だけを削除します。取り消し直後は「元に戻す」で復元できます。','Only this event is removed. You can undo immediately afterward.');setButtonLabelIcon($('resetCheckinConfirm'),t('記録を取り消す','Clear record'),'reset');$('resetCheckinName').textContent=p.name||t('名前未入力','Unnamed');$('resetCheckinDetail').textContent=`${localDateTime(event.at)} · ${event.method==='manual'?t('手動','Manual'):t('顔照合','Face matching')}`;$('resetCheckinDialog').showModal();return}if(!p.checkedInAt)return;pendingResetCheckinId=id;pendingResetCheckinEventId=null;$('resetCheckinTitle').textContent=t('受付を取り消す','Clear check-in');$('resetCheckinLead').textContent=t('この受付を取り消しますか？','Clear this check-in?');$('resetCheckinNote').textContent=t('取り消すと未受付に戻ります。取り消し直後は「元に戻す」で復元できます。','The person will return to not checked in. You can undo immediately afterward.');setButtonLabelIcon($('resetCheckinConfirm'),t('受付を取り消す','Clear check-in'),'reset');const manual=checkinMethodOf(p)==='manual';$('resetCheckinName').textContent=p.name||t('名前未入力','Unnamed');$('resetCheckinDetail').textContent=`${localDateTime(p.checkedInAt)} · ${manual?t('手動受付','Manual check-in'):t('顔照合で受付','Face-matched check-in')}`;$('resetCheckinDialog').showModal()}
@@ -1035,11 +1591,20 @@ async function savePersonFields(person, fields) {
   const write = async () => {
     requireRosterVersion(version);
     if (!people.includes(person)) throw new Error(t('登録者が変更されました。', 'This registration has changed.'));
+    if (fields.embeddings?.length && (isNameOnly(person) || faceRemovalPending === person)) {
+      throw new Error(t('名前だけの登録に写真は追加できません。', 'Photos cannot be added to a name-only registration.'));
+    }
     const next = { ...person, ...fields };
     if (fields.embeddings) delete next.embedding;
-    await putPerson(next);
-    requireRosterVersion(version);
-    Object.assign(person, fields);
+    if (fields.registrationType==='name-only' && !isNameOnly(person) && storageMode!=='session') {
+      const stored=await removePersistentFaceData(person);
+      requireRosterVersion(version);
+      Object.assign(person,stored);
+    } else {
+      await putPerson(next);
+      requireRosterVersion(version);
+      Object.assign(person, fields);
+    }
     if (fields.embeddings) delete person.embedding;
   };
   const previous = personWrites.get(person);
@@ -1131,7 +1696,7 @@ function similarityTransform(src,dst){const ATA=[[0,0,0,0],[0,0,0,0],[0,0,0,0],[
 const SFACE_TEMPLATE=[[38.2946,51.6963],[73.5318,51.5014],[56.0252,71.7366],[41.5493,92.3655],[70.7299,92.2041]];
 function alignFaceCanvas(source,landmarks){const tf=similarityTransform(landmarks,SFACE_TEMPLATE),c=document.createElement('canvas');c.width=112;c.height=112;const ctx=c.getContext('2d');ctx.fillStyle='#000';ctx.fillRect(0,0,112,112);ctx.setTransform(tf.a,tf.b,-tf.b,tf.a,tf.tx,tf.ty);ctx.drawImage(source,0,0);ctx.setTransform(1,0,0,1,0,0);return c}
 async function extractEmbedding(alignedCanvas){const feeds={[sfaceSession.inputNames[0]]:tensorFromCanvas(alignedCanvas,112,112,'rgb')};const out=await sfaceSession.run(feeds);const first=out[sfaceSession.outputNames[0]],data=tensorData(first);if(!data||data.length!==128){console.error('SFace output shape mismatch',first?.dims||data?.length);throw new Error(t('顔の照合データを作成できませんでした','Could not create face-matching data'))};return normalize(new Float32Array(data))}
-async function initModels(){const started=performance.now();setRuntime('顔の検出と照合を準備しています…','Preparing face detection and matching…');const [y,s]=await Promise.all([assetBytes('yunet','assets/face_detection_yunet_2026may.onnx'),assetBytes('sface','assets/face_recognition_sface_2021dec_int8.static.onnx')]);yunetSession=await ortApi.InferenceSession.create(y,{executionProviders:['wasm'],graphOptimizationLevel:'all'});sfaceSession=await ortApi.InferenceSession.create(s,{executionProviders:['wasm'],graphOptimizationLevel:'all'});if(yunetSession.inputNames.length!==1){console.error('YuNet input mismatch',yunetSession.inputNames);throw startupError('顔検出の準備に失敗しました','Face detection setup failed')}if(sfaceSession.inputNames.length!==1){console.error('SFace input mismatch',sfaceSession.inputNames);throw startupError('顔照合の準備に失敗しました','Face matching setup failed')}detector=yunetSession;recognizer=sfaceSession;const ms=Math.round(performance.now()-started);setRuntime(`準備完了 — 端末内処理 / ${ms} ms`,`Ready — on-device / ${ms} ms`,'ready')}
+async function initModels(){const started=performance.now();setRuntime('顔の検出と照合を準備しています…','Preparing face detection and matching…');const [y,s]=await Promise.all([assetBytes('yunet','assets/face_detection_yunet_2026may.onnx'),assetBytes('sface','assets/face_recognition_sface_2021dec_int8.static.onnx')]);yunetSession=await ortApi.InferenceSession.create(y,{executionProviders:['wasm'],graphOptimizationLevel:'all'});sfaceSession=await ortApi.InferenceSession.create(s,{executionProviders:['wasm'],graphOptimizationLevel:'all'});if(yunetSession.inputNames.length!==1){console.error('YuNet input mismatch',yunetSession.inputNames);throw startupError('顔検出の準備に失敗しました','Face detection setup failed')}if(sfaceSession.inputNames.length!==1){console.error('SFace input mismatch',sfaceSession.inputNames);throw startupError('顔照合の準備に失敗しました','Face matching setup failed')}detector=yunetSession;recognizer=sfaceSession;const ms=Math.round(performance.now()-started);$('engineLoadTime').textContent=ms+' ms';setRuntime('照合準備完了','Matching ready','ready')}
 async function fileToCanvas(file,max=1280){const bmp=await createImageBitmap(file);const scale=Math.min(1,max/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(bmp.width*scale));c.height=Math.max(1,Math.round(bmp.height*scale));c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);bmp.close();return c}
 async function detectExtract(canvas,{requireSingle=true,createThumbnail=true}={}){const faces=await detectFaces(canvas);if(faces.length<1)throw new Error(t('顔を検出できませんでした','No face detected'));if(requireSingle&&faces.length!==1)throw new Error(t(`顔を${faces.length}人検出しました。1人だけにしてください。`,`${faces.length} faces detected. Keep only one person in view.`));let best=faces[0];for(const f of faces)if(f.box[2]*f.box[3]>best.box[2]*best.box[3])best=f;const aligned=alignFaceCanvas(canvas,best.landmarks),emb=await extractEmbedding(aligned);let preview=null;if(createThumbnail){preview=document.createElement('canvas');preview.width=96;preview.height=96;preview.getContext('2d').drawImage(aligned,0,0,96,96)}return{embedding:emb,thumbnailCanvas:preview,faces:faces.length,rect:best.box}}
 function canvasBlob(c){return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(new Error('WebP encode failed')),'image/webp',.72))}
@@ -1206,7 +1771,7 @@ async function registerFiles(files) {
     else setTimeout(() => $('registerProgress').classList.remove('show'), 1800);
   }
 }
-async function addEmbeddingToPerson(id,file){if(!file||busy)return;const p=people.find(x=>x.id===id);if(!p)return;const current=embeddingsOf(p);if(current.length>=MAX_EMBEDDINGS){showToast(t('追加写真は1人3枚までです','Up to three photos per person'));return}busy=true;try{const c=await fileToCanvas(file);const out=await detectExtract(c,{requireSingle:true,createThumbnail:false}),next=[...embeddingsOf(p),out.embedding];if(next.length>MAX_EMBEDDINGS)throw new Error(t('追加写真は1人3枚までです','Up to three photos per person'));await savePersonFields(p,{embeddings:next});renderPeople();showToast(t(`照合用データを追加しました (${next.length}/${MAX_EMBEDDINGS})`,`Matching data added (${next.length}/${MAX_EMBEDDINGS})`))}catch(e){showToast(registrationFailureReason(e));console.error(e)}finally{busy=false;addEmbeddingTargetId=null}}
+async function addEmbeddingToPerson(id,file){if(!file||busy)return;const p=people.find(x=>x.id===id);if(!p||isNameOnly(p)||p===faceRemovalPending)return;const current=embeddingsOf(p);if(current.length>=MAX_EMBEDDINGS){showToast(t('追加写真は1人3枚までです','Up to three photos per person'));return}busy=true;try{const c=await fileToCanvas(file);const out=await detectExtract(c,{requireSingle:true,createThumbnail:false}),next=[...embeddingsOf(p),out.embedding];if(next.length>MAX_EMBEDDINGS)throw new Error(t('追加写真は1人3枚までです','Up to three photos per person'));await savePersonFields(p,{embeddings:next});renderPeople();showToast(t(`照合用データを追加しました (${next.length}/${MAX_EMBEDDINGS})`,`Matching data added (${next.length}/${MAX_EMBEDDINGS})`))}catch(e){showToast(registrationFailureReason(e));console.error(e)}finally{busy=false;addEmbeddingTargetId=null}}
 function removeLastEmbedding(id){const p=people.find(x=>x.id===id);if(!p||embeddingCount(p)<=1)return;pendingRemoveEmbeddingId=id;$('removeEmbeddingLead').textContent=t(`${p.name||'名前未入力'} の、最後に追加した写真から作成した照合用データを削除します。代表画像は変わりません。`, `Remove the matching data made from the most recently added photo for ${p.name||'Unnamed'}. The representative image will not change.`);$('removeEmbeddingDialog').showModal()}
 async function confirmRemoveEmbedding() {
   const person = people.find(p => p.id === pendingRemoveEmbeddingId);
@@ -1226,16 +1791,16 @@ async function confirmRemoveEmbedding() {
   $('removeEmbeddingDialog').close();
   renderPeople();
   const restore = async () => {
-    if (!people.includes(person) || person.embeddings !== remaining) return;
+    if (!people.includes(person) || isNameOnly(person) || person === faceRemovalPending || person.embeddings !== remaining) return;
     try {
       await savePersonFields(person, { embeddings: current });
       renderPeople();
       showToast(t('削除を元に戻しました', 'Removal undone'));
     } catch {
-      showToast(t('復元できませんでした。もう一度お試しください。', 'Could not restore the photo data. Please try again.'), restore);
+      showToast(t('復元できませんでした。もう一度お試しください。', 'Could not restore the photo data. Please try again.'), restore, person);
     }
   };
-  showToast(t('追加した写真の照合用データを削除しました', 'Added photo matching data removed'), restore);
+  showToast(t('追加した写真の照合用データを削除しました', 'Added photo matching data removed'), restore, person);
 }
 function dot(a,b){let s=0;for(let i=0;i<Math.min(a.length,b.length);i++)s+=a[i]*b[i];return s}
 function rankEmbedding(q){const scores=compatiblePeople().map(p=>{const vals=embeddingsOf(p).map((e,i)=>({score:dot(q,e),embeddingIndex:i})).sort((a,b)=>b.score-a.score);return{p,score:vals[0]?.score??-1,embeddingIndex:vals[0]?.embeddingIndex??0}}).filter(x=>x.score>=-1).sort((a,b)=>b.score-a.score);const top=scores[0],second=scores[1],s=settings(),gap=second?top.score-second.score:1;let state='unknown';if(top&&top.score>=s.threshold&&gap>=s.margin)state='match';else if(top&&top.score>=Math.max(.35,s.threshold-.10))state='warn';return{scores,top,second,gap,state}}
@@ -1262,11 +1827,13 @@ async function matchFile(file) {
   setResult(null, { status: 'scanning', label: t('画像を照合中', 'Matching photo'),
     sub: t('画像を処理しています', 'Processing the photo') });
   try {
+    if (db && storageMode!=='session') await requireCurrentRosterPrivacy();
     const canvas = await fileToCanvas(file);
     if (version !== rosterVersion) return;
     checkPreviewUrl = URL.createObjectURL(file);
     preview.innerHTML = `<img src="${checkPreviewUrl}" alt="">`;
     const { embedding } = await detectExtract(canvas, { requireSingle: true, createThumbnail: false });
+    if (db && storageMode!=='session') await requireCurrentRosterPrivacy();
     if (version !== rosterVersion) return;
     const result = rankEmbedding(embedding);
     setResult(result, { status: result.state, rankingOpen: true,
@@ -1307,6 +1874,8 @@ async function startCamera() {
   cameraStarting = true;
   updateCameraUi();
   try {
+    if (db && storageMode!=='session') await requireCurrentRosterPrivacy();
+    if (generation !== cameraGeneration) return;
     const acquired = await navigator.mediaDevices.getUserMedia({ audio: false, video: {
       facingMode: { ideal: cameraFacing }, width: { ideal: 1280 }, height: { ideal: 720 }
     } });
@@ -1371,10 +1940,17 @@ function stopCamera(silent = false) {
 }
 async function switchCamera(){cameraFacing=cameraFacing==='user'?'environment':'user';if(cameraActive){stopCamera(true);await startCamera()}}
 function scheduleCamera(delay=CAMERA_INTERVAL){clearTimeout(cameraTimer);if(cameraActive)cameraTimer=setTimeout(cameraTick,delay)}
-async function recordCheckin(p,score){attendancePending.add(p.id);try{if(isEntryExit()){const event=await appendEntryExitEvent(p,'face',score);entryExitBlockedId=p.id;if(navigator.vibrate)navigator.vibrate(80);renderPeople();return event}if(p.checkedInAt)return false;await savePersonFields(p,{checkedInAt:Date.now(),checkedInScore:score,checkedInMethod:'face'});recentCheckinId=p.id;recentCheckinUntil=Date.now()+2400;renderPeople();if(navigator.vibrate)navigator.vibrate(80);return true}finally{attendancePending.delete(p.id)}}
-async function cameraTick(){if(!cameraActive||cameraBusy)return;const generation=cameraGeneration,dialogVersion=manualDialogVersion;cameraBusy=true;try{if(document.hidden||$('manualReceptionDialog').open)return;const c=videoToCanvas($('cameraVideo'));const out=await detectExtract(c,{requireSingle:true,createThumbnail:false});if(generation!==cameraGeneration||dialogVersion!==manualDialogVersion||$('manualReceptionDialog').open)return;drawCameraOverlay(out.rect,c.width,c.height);const guide=cameraQualityGuide(c,out.rect);setCameraGuide(guide?guide.text:'',guide?guide.kind:'');const result=rankEmbedding(out.embedding);if(result.state==='match'&&result.top){lastPositiveAt=Date.now();const p=result.top.p;if(attendancePending.has(p.id))return;if(isEntryExit()&&entryExitBlockedId&&entryExitBlockedId!==p.id)entryExitBlockedId=null;if(candidateId===p.id)candidateHits++;else{candidateId=p.id;candidateHits=1}if(isEntryExit()){if(entryExitBlockedId===p.id){candidateHits=0;setCameraStatus(t(`${p.name} — 一度カメラから離れてください`,`${p.name} — step away from the camera once`),true);setResult(result,{label:t('記録済み','Recorded'),status:'already',sub:t('同じ人の連続記録を防ぐため、一度顔が映らない状態にしてください。','To prevent duplicate events, move out of view once before the next record.'),confirmation:CAMERA_CONFIRM_HITS,camera:true})}else if(candidateHits>=CAMERA_CONFIRM_HITS){const event=await recordCheckin(p,result.top.score);if(generation!==cameraGeneration)return;setCameraStatus(t(`${p.name} — ${eventTypeLabel(event.type)}を記録`,`${p.name} — ${eventTypeLabel(event.type)} recorded`),true);setResult(result,{label:t(`${eventTypeLabel(event.type)}を記録しました`,`${eventTypeLabel(event.type)} recorded`),status:'checked',sub:localDateTime(event.at),confirmation:CAMERA_CONFIRM_HITS,camera:true});candidateHits=0}else{const next=eventTypeLabel(nextEntryExitType(p));setCameraStatus(t(`${next}を確認中 ${candidateHits}/${CAMERA_CONFIRM_HITS}`,`Confirming ${next} ${candidateHits}/${CAMERA_CONFIRM_HITS}`),true);setResult(result,{label:t(`${next}を確認中`,`Confirming ${next}`),status:'confirming',sub:t('もう一度同じ人と一致すると記録します','One more matching read will record it'),confirmation:candidateHits,camera:true})}}else if(p.checkedInAt){candidateHits=CAMERA_CONFIRM_HITS;if(p.id===recentCheckinId&&Date.now()<recentCheckinUntil){setCameraStatus(t(`${p.name} — 受付完了`,`Check-in complete — ${p.name}`),true);setResult(result,{status:'checked',sub:t(`${timeText(p.checkedInAt)} に記録しました`,`Recorded at ${timeText(p.checkedInAt)}`),confirmation:CAMERA_CONFIRM_HITS,camera:true})}else{if(p.id===recentCheckinId)recentCheckinId=null;setCameraStatus(t(`${p.name} — 受付済み`,`Already checked in — ${p.name}`),true);setResult(result,{status:'already',sub:t(`${timeText(p.checkedInAt)} に受付済みです`,`Checked in at ${timeText(p.checkedInAt)}`),confirmation:CAMERA_CONFIRM_HITS,camera:true})}}else if(candidateHits>=CAMERA_CONFIRM_HITS){const fresh=await recordCheckin(p,result.top.score);if(generation!==cameraGeneration)return;setCameraStatus(t(`${p.name} — 受付完了`,`Checked in — ${p.name}`),true);setResult(result,{status:'checked',sub:fresh?t(`${timeText(p.checkedInAt)} に記録しました`,`Recorded at ${timeText(p.checkedInAt)}`):t('受付済みです','Already checked in'),confirmation:CAMERA_CONFIRM_HITS,camera:true});candidateHits=0}else{setCameraStatus(t(`候補を確認中 ${candidateHits}/${CAMERA_CONFIRM_HITS}`,`Confirming ${candidateHits}/${CAMERA_CONFIRM_HITS}`),true);setResult(result,{status:'confirming',sub:t('もう一度同じ人と一致すれば受付完了にします','One more matching read will check in'),confirmation:candidateHits,camera:true})}}else{candidateId=null;candidateHits=0;if(result.state==='unknown')entryExitBlockedId=null;if(result.state==='warn'){setCameraStatus(t('候補が近いため要確認','Close candidate — review'),true);setResult(result,{status:'warn',sub:t('顔の向きや照明を変えてもう一度お試しください','Try again with a clearer angle or lighting'),camera:true})}else{setCameraStatus(t('登録者と一致しません','No registered match'),true);setResult(result,{status:'unknown',sub:t('登録済みの顔をカメラ中央に映してください','Center a registered face in the camera'),camera:true})}}}catch(e){if(generation!==cameraGeneration||dialogVersion!==manualDialogVersion||$('manualReceptionDialog').open)return;candidateId=null;candidateHits=0;entryExitBlockedId=null;clearCameraOverlay();const text=cameraGuideFromError(e);setCameraGuide(text,'warn');setCameraStatus(text,true);if(Date.now()-lastPositiveAt>2500)setResult(null,{status:'scanning',sub:text,camera:true})}finally{if(generation===cameraGeneration){cameraBusy=false;scheduleCamera(CAMERA_INTERVAL)}}}
+async function recordCheckin(p,score){if(isNameOnly(p)||p===faceRemovalPending)return null;attendancePending.add(p.id);try{if(isEntryExit()){const event=await appendEntryExitEvent(p,'face',score);entryExitBlockedId=p.id;if(navigator.vibrate)navigator.vibrate(80);renderPeople();return event}if(p.checkedInAt)return false;await savePersonFields(p,{checkedInAt:Date.now(),checkedInScore:score,checkedInMethod:'face'});recentCheckinId=p.id;recentCheckinUntil=Date.now()+2400;renderPeople();if(navigator.vibrate)navigator.vibrate(80);return true}finally{attendancePending.delete(p.id)}}
+async function cameraTick(){if(!cameraActive||cameraBusy)return;const generation=cameraGeneration,dialogVersion=manualDialogVersion;cameraBusy=true;try{if(document.hidden||$('manualReceptionDialog').open)return;const c=videoToCanvas($('cameraVideo'));const out=await detectExtract(c,{requireSingle:true,createThumbnail:false});if(db&&storageMode!=='session')await requireCurrentRosterPrivacy();if(generation!==cameraGeneration||dialogVersion!==manualDialogVersion||$('manualReceptionDialog').open)return;drawCameraOverlay(out.rect,c.width,c.height);const guide=cameraQualityGuide(c,out.rect);setCameraGuide(guide?guide.text:'',guide?guide.kind:'');const result=rankEmbedding(out.embedding);if(result.state==='match'&&result.top){lastPositiveAt=Date.now();const p=result.top.p;if(attendancePending.has(p.id))return;if(isEntryExit()&&entryExitBlockedId&&entryExitBlockedId!==p.id)entryExitBlockedId=null;if(candidateId===p.id)candidateHits++;else{candidateId=p.id;candidateHits=1}if(isEntryExit()){if(entryExitBlockedId===p.id){candidateHits=0;setCameraStatus(t(`${p.name} — 一度カメラから離れてください`,`${p.name} — step away from the camera once`),true);setResult(result,{label:t('記録済み','Recorded'),status:'already',sub:t('同じ人の連続記録を防ぐため、一度顔が映らない状態にしてください。','To prevent duplicate events, move out of view once before the next record.'),confirmation:CAMERA_CONFIRM_HITS,camera:true})}else if(candidateHits>=CAMERA_CONFIRM_HITS){const event=await recordCheckin(p,result.top.score);if(!event||generation!==cameraGeneration||isNameOnly(p)||p===faceRemovalPending)return;setCameraStatus(t(`${p.name} — ${eventTypeLabel(event.type)}を記録`,`${p.name} — ${eventTypeLabel(event.type)} recorded`),true);setResult(result,{label:t(`${eventTypeLabel(event.type)}を記録しました`,`${eventTypeLabel(event.type)} recorded`),status:'checked',sub:localDateTime(event.at),confirmation:CAMERA_CONFIRM_HITS,camera:true});candidateHits=0}else{const next=eventTypeLabel(nextEntryExitType(p));setCameraStatus(t(`${next}を確認中 ${candidateHits}/${CAMERA_CONFIRM_HITS}`,`Confirming ${next} ${candidateHits}/${CAMERA_CONFIRM_HITS}`),true);setResult(result,{label:t(`${next}を確認中`,`Confirming ${next}`),status:'confirming',sub:t('もう一度同じ人と一致すると記録します','One more matching read will record it'),confirmation:candidateHits,camera:true})}}else if(p.checkedInAt){candidateHits=CAMERA_CONFIRM_HITS;if(p.id===recentCheckinId&&Date.now()<recentCheckinUntil){setCameraStatus(t(`${p.name} — 受付完了`,`Check-in complete — ${p.name}`),true);setResult(result,{status:'checked',sub:t(`${timeText(p.checkedInAt)} に記録しました`,`Recorded at ${timeText(p.checkedInAt)}`),confirmation:CAMERA_CONFIRM_HITS,camera:true})}else{if(p.id===recentCheckinId)recentCheckinId=null;setCameraStatus(t(`${p.name} — 受付済み`,`Already checked in — ${p.name}`),true);setResult(result,{status:'already',sub:t(`${timeText(p.checkedInAt)} に受付済みです`,`Checked in at ${timeText(p.checkedInAt)}`),confirmation:CAMERA_CONFIRM_HITS,camera:true})}}else if(candidateHits>=CAMERA_CONFIRM_HITS){const fresh=await recordCheckin(p,result.top.score);if(fresh===null||generation!==cameraGeneration||isNameOnly(p)||p===faceRemovalPending)return;setCameraStatus(t(`${p.name} — 受付完了`,`Checked in — ${p.name}`),true);setResult(result,{status:'checked',sub:fresh?t(`${timeText(p.checkedInAt)} に記録しました`,`Recorded at ${timeText(p.checkedInAt)}`):t('受付済みです','Already checked in'),confirmation:CAMERA_CONFIRM_HITS,camera:true});candidateHits=0}else{setCameraStatus(t(`候補を確認中 ${candidateHits}/${CAMERA_CONFIRM_HITS}`,`Confirming ${candidateHits}/${CAMERA_CONFIRM_HITS}`),true);setResult(result,{status:'confirming',sub:t('もう一度同じ人と一致すれば受付完了にします','One more matching read will check in'),confirmation:candidateHits,camera:true})}}else{candidateId=null;candidateHits=0;if(result.state==='unknown')entryExitBlockedId=null;if(result.state==='warn'){setCameraStatus(t('候補が近いため要確認','Close candidate — review'),true);setResult(result,{status:'warn',sub:t('顔の向きや照明を変えてもう一度お試しください','Try again with a clearer angle or lighting'),camera:true})}else{setCameraStatus(t('登録者と一致しません','No registered match'),true);setResult(result,{status:'unknown',sub:t('登録済みの顔をカメラ中央に映してください','Center a registered face in the camera'),camera:true})}}}catch(e){if(generation!==cameraGeneration||dialogVersion!==manualDialogVersion||$('manualReceptionDialog').open)return;candidateId=null;candidateHits=0;entryExitBlockedId=null;clearCameraOverlay();const text=cameraGuideFromError(e);setCameraGuide(text,'warn');setCameraStatus(text,true);if(Date.now()-lastPositiveAt>2500)setResult(null,{status:'scanning',sub:text,camera:true})}finally{if(generation===cameraGeneration){cameraBusy=false;scheduleCamera(CAMERA_INTERVAL)}}}
 function openDeleteAllDialog(){$('deletePeopleCount').textContent=people.length;$('deleteEmbeddingCount').textContent=totalEmbeddingCount();$('deleteCheckinCount').textContent=historyRows().length;$('deleteAllDialog').showModal()}
 function bindUi(){
+  $('rosterReloadBtn').addEventListener('click',()=>location.reload());
+  bindCsvRoster();
+  $('faceRemovalClose').addEventListener('click',closeFaceRemoval);
+  $('faceRemovalCancel').addEventListener('click',closeFaceRemoval);
+  $('faceRemovalConfirm').addEventListener('click',confirmFaceRemoval);
+  $('faceRemovalDialog').addEventListener('close',focusAfterFaceRemoval);
+  $('faceRemovalDialog').addEventListener('cancel',event=>{ if(faceRemovalPending) event.preventDefault(); });
   bindPasswordToggles();
   $('sessionLanguage').addEventListener('change', event => {
     chooseLanguage(event.target.value);
@@ -1422,7 +1998,7 @@ function bindUi(){
     openDeleteAllDialog();
   });
   document.querySelectorAll('[data-view],[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view||b.dataset.go)));$('registerFiles').addEventListener('change',e=>{registerFiles(e.target.files);e.target.value=''});$('registerFilesFallback').addEventListener('change',e=>{registerFiles(e.target.files);e.target.value=''});$('checkFileFallback').addEventListener('change',e=>{matchFile(e.target.files[0]);e.target.value=''});document.querySelectorAll('.file-fallback-button').forEach(b=>b.addEventListener('click',()=>$(b.dataset.target).click()));$('registerFailureBtn').addEventListener('click',openRegistrationFailures);$('registerRetryBtn').addEventListener('click',chooseRegistrationReplacements);$('registerRetryFiles').addEventListener('change',e=>{registerFiles(e.target.files);e.target.value=''});$('addEmbeddingFile').addEventListener('change',e=>{const file=e.target.files[0],id=addEmbeddingTargetId;e.target.value='';if(id&&file)addEmbeddingToPerson(id,file)});$('registrationFailureClose').addEventListener('click',()=>$('registrationFailureDialog').close());$('registrationFailureRetry').addEventListener('click',chooseRegistrationReplacements);$('checkFile').addEventListener('change',e=>matchFile(e.target.files[0]));$('cameraStartBtn').addEventListener('click',()=>cameraActive?stopCamera():startCamera());$('cameraSwitchBtn').addEventListener('click',switchCamera);$('receptionModeBtn').addEventListener('click',enterReceptionMode);$('receptionExitBtn').addEventListener('click',()=>exitReceptionMode(true));$('receptionManualBtn').addEventListener('click',openManualReception);$('manualReceptionClose').addEventListener('click',()=>$('manualReceptionDialog').close());$('manualReceptionSearch').addEventListener('input',()=>{recordedRow=null;renderManualReceptionResults()});$('preflightClose').addEventListener('click',()=>$('preflightDialog').close());$('preflightCancel').addEventListener('click',()=>$('preflightDialog').close());$('preflightStart').addEventListener('click',confirmPreflightStart);$('duplicateClose').addEventListener('click',()=>resolveDuplicateRegistration('skip'));$('duplicateSkip').addEventListener('click',()=>resolveDuplicateRegistration('skip'));$('duplicateSeparate').addEventListener('click',()=>resolveDuplicateRegistration('separate'));$('duplicateMerge').addEventListener('click',()=>resolveDuplicateRegistration('merge'));$('duplicateDialog').addEventListener('cancel',e=>{e.preventDefault();resolveDuplicateRegistration('skip')});$('removeEmbeddingClose').addEventListener('click',()=>{$('removeEmbeddingDialog').close();pendingRemoveEmbeddingId=null});$('removeEmbeddingCancel').addEventListener('click',()=>{$('removeEmbeddingDialog').close();pendingRemoveEmbeddingId=null});$('removeEmbeddingConfirm').addEventListener('click',confirmRemoveEmbedding);$('peopleSearch').addEventListener('input',e=>{peopleQuery=e.target.value;renderPeople()});document.querySelectorAll('[data-people-filter]').forEach(b=>b.addEventListener('click',()=>{peopleFilter=b.dataset.peopleFilter;renderPeople()}));$('historySearch').addEventListener('input',e=>{historyQuery=e.target.value;renderHistory()});document.querySelectorAll('[data-history-method]').forEach(b=>b.addEventListener('click',()=>{historyMethod=b.dataset.historyMethod;renderHistory()}));$('historyClearBtn').addEventListener('click',()=>{resetHistoryFilters();renderHistory();$('historySearch').focus()});$('exportCsvBtn').addEventListener('click',exportHistoryCsv);$('exportJsonBtn').addEventListener('click',exportHistoryJson);$('peopleCsvBtn').addEventListener('click',exportPeopleCsv);$('registrationExportBtn').addEventListener('click',openRegistrationExport);$('registrationImportBtn').addEventListener('click',chooseRegistrationImport);$('sessionImportBtn').addEventListener('click',chooseRegistrationImport);$('registrationImportFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)registrationFileSelected(f)});$('registrationExportClose').addEventListener('click',()=>$('registrationExportDialog').close());$('registrationExportCancel').addEventListener('click',()=>$('registrationExportDialog').close());$('registrationExportConfirm').addEventListener('click',saveEncryptedRegistration);$('registrationImportClose').addEventListener('click',closeRegistrationImport);$('registrationImportCancel').addEventListener('click',closeRegistrationImport);$('registrationImportDecrypt').addEventListener('click',decryptSelectedRegistration);$('registrationImportBack').addEventListener('click',backRegistrationImport);$('registrationImportAck').addEventListener('change',e=>$('registrationImportApply').disabled=!e.target.checked);document.querySelectorAll('input[name="importMode"]').forEach(r=>r.addEventListener('change',syncImportWorkflowAvailability));$('registrationImportApply').addEventListener('click',applyRegistrationImport);$('registrationImportPassword').addEventListener('keydown',e=>{if(e.key==='Enter')decryptSelectedRegistration()});$('registrationImportDialog').addEventListener('cancel',e=>{e.preventDefault();closeRegistrationImport()});const dz=$('dropzone');['dragenter','dragover'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.add('drag')}));['dragleave','drop'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();if(n==='dragleave'&&e.relatedTarget&&dz.contains(e.relatedTarget))return;dz.classList.remove('drag')}));dz.addEventListener('drop',e=>registerFiles(e.dataTransfer.files));$('threshold').addEventListener('change',saveSettings);$('margin').addEventListener('change',saveSettings);$('thresholdRange').addEventListener('input',e=>{$('threshold').value=e.target.value;saveSettings()});$('marginRange').addEventListener('input',e=>{$('margin').value=e.target.value;saveSettings()});document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>applyPreset(b.dataset.preset)));$('settingsResetBtn').addEventListener('click',()=>applyPreset('standard'));$('deletePersonClose').addEventListener('click',()=>{$('deletePersonDialog').close();pendingDeletePersonId=null});$('deletePersonCancel').addEventListener('click',()=>{$('deletePersonDialog').close();pendingDeletePersonId=null});$('deletePersonConfirm').addEventListener('click',async()=>{const btn=$('deletePersonConfirm');btn.disabled=true;try{await confirmDeletePerson()}catch(e){console.error(e);showToast(t('登録者を削除できませんでした','Could not delete the person'))}finally{btn.disabled=false}});$('deletePersonDialog').addEventListener('cancel',()=>{pendingDeletePersonId=null});$('resetCheckinClose').addEventListener('click',()=>{$('resetCheckinDialog').close();pendingResetCheckinId=null;pendingResetCheckinEventId=null});$('resetCheckinCancel').addEventListener('click',()=>{$('resetCheckinDialog').close();pendingResetCheckinId=null;pendingResetCheckinEventId=null});$('resetCheckinConfirm').addEventListener('click',async()=>{const btn=$('resetCheckinConfirm');btn.disabled=true;try{await confirmResetCheckin()}finally{btn.disabled=false}});$('resetCheckinDialog').addEventListener('cancel',()=>{pendingResetCheckinId=null;pendingResetCheckinEventId=null});$('deleteAllBtn').addEventListener('click',openDeleteAllDialog);$('deleteAllClose').addEventListener('click',()=>$('deleteAllDialog').close());$('deleteAllCancel').addEventListener('click',()=>$('deleteAllDialog').close());$('deleteAllConfirm').addEventListener('click',async()=>{$('deleteAllConfirm').disabled=true;try{await clearAllBiometricData();$('deleteAllDialog').close();go('register');showToast(t('すべての登録データを削除しました','All registration data deleted'));openSessionDialog()}finally{$('deleteAllConfirm').disabled=false}});$('sessionChangeBtn').addEventListener('click',()=>{if(cameraActive||cameraStarting)stopCamera(true);if(receptionMode)exitReceptionMode(false);openSessionDialog('edit')});$('sessionCloseBtn').addEventListener('click',()=>$('sessionDialog').close());$('privacyAck').addEventListener('change',e=>$('sessionStartBtn').disabled=!e.target.checked);$('sessionStartBtn').addEventListener('click',startSelectedSession);$('sessionDialog').addEventListener('cancel',e=>{if(!sessionMeta)e.preventDefault()});$('helpBtn').addEventListener('click',()=>$('helpDialog').showModal());$('helpClose').addEventListener('click',()=>$('helpDialog').close());$('helpDialog').addEventListener('click',event=>{const dialog=$('helpDialog');if(!dialog.open||event.target!==dialog||event.detail===0)return;const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close()});$('helpDialog').addEventListener('close',()=>$('helpBtn').focus());$('langBtn').addEventListener('click',()=>chooseLanguage(lang==='ja'?'en':'ja'));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&receptionMode&&!$('manualReceptionDialog').open)exitReceptionMode(true)});document.addEventListener('visibilitychange',()=>{if(document.hidden&&(cameraActive||cameraStarting))stopCamera(true);if(!document.hidden&&storageMode==='today')handleSessionExpiry()});window.addEventListener('beforeunload',()=>{if(stream)stream.getTracks().forEach(x=>x.stop());for(const u of thumbUrls.values())URL.revokeObjectURL(u);if(checkPreviewUrl)URL.revokeObjectURL(checkPreviewUrl)})}
-async function boot(){const stamp=$('builtAt').dataset.buildUtc;if(stamp&&/^\d{4}-/.test(stamp))$('builtAt').textContent=stamp;bindUi();try{const savedLanguage=readJson(localStorage,LANGUAGE_KEY);if(savedLanguage==='en'||savedLanguage==='ja'){lang=savedLanguage;updateLang()}await openDb();const persistent=await purgeExpired();await resolveSession(persistent);people=sessionMeta?(storageMode==='session'?loadTempPeople():await loadPersistentPeople()):[];people.sort((a,b)=>a.createdAt-b.createdAt);renderAll();scheduleSessionExpiry();if(!sessionMeta)openSessionDialog();await waitOrt();await initModels()}catch(e){console.error(e);setRuntime('起動に失敗しました: '+(e.ja||e.message||e),'Startup failed: '+(e.en||e.message||e),'error');showToast(t('顔照合の準備ファイルを確認してください','Check the face-matching setup files'))}}
+async function boot(){const stamp=$('builtAt').dataset.buildUtc;if(stamp&&/^\d{4}-/.test(stamp))$('builtAt').textContent=stamp;bindUi();try{const savedLanguage=readJson(localStorage,LANGUAGE_KEY);if(savedLanguage==='en'||savedLanguage==='ja'){lang=savedLanguage;updateLang()}await openDb();const persistent=await purgeExpired();await resolveSession(persistent);people=sessionMeta?(storageMode==='session'?loadTempPeople():await loadPersistentPeople(true)):[];people.sort((a,b)=>a.createdAt-b.createdAt);renderAll();scheduleSessionExpiry();if(!sessionMeta)openSessionDialog();await waitOrt();await initModels()}catch(e){console.error(e);setRuntime('起動に失敗しました: '+(e.ja||e.message||e),'Startup failed: '+(e.en||e.message||e),'error');showToast(t('顔照合の準備ファイルを確認してください','Check the face-matching setup files'))}}
 boot();
 })();
 </script>

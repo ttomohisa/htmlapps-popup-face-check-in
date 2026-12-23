@@ -43,6 +43,8 @@ function harness({ mode = 'entryexit', people = [], deferred = false, renderResu
     putPerson=testPut; showToast=testToast; downloadFile=testDownload;
     thumbnailUrl=()=>''; renderPeople=()=>renderHistory(); renderAll=()=>renderHistory();
     scheduleSessionExpiry=()=>{}; clearPersistentPeople=async()=>{}; clearTempPeople=()=>{};
+    requireCurrentRosterPrivacy=async()=>{};
+    removePersistentFaceData=async person=>{const next={...person,registrationType:'name-only',thumbnail:null,embeddings:[]};delete next.embedding;await putPerson(next);return next;};
     clearSessionMeta=()=>{sessionMeta=null}; saveSessionMeta=meta=>{sessionMeta=meta};
     replacePersistentSnapshot=async()=>{}; replaceTempSnapshot=async()=>{};`, context);
   if (!renderResults) vm.runInContext('setResult=()=>{}', context);

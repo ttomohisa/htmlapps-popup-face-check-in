@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0
+
+- Import a chosen name column from CSV with encoding and header controls, a preview, and a count of skipped rows. Keep identical names on separate roster entries and save no other columns.
+- Switch a photo-registered attendee to manual check-in without altering their attendance history. Remove their thumbnail and matching samples from the live roster and later exports.
+- Make the current retention period the settings control. Bring the count and the choice between camera and manual check-in together at the top of the desk, with a smaller standby preview.
+- Prevent stale copies in other tabs from writing removed face data back to the shared roster. The browser database gains a metadata store on upgrade; roster records and registration file formats are unchanged. v1.1.x cannot directly open an upgraded database.
+- Update the Japanese and English guides and screenshots.
+
 ## 1.1.2
 
 - Use radio rows for reception and retention settings, and replace the desktop row of tab buttons with an underlined navigation bar. Keep file selection available alongside photo drag-and-drop.

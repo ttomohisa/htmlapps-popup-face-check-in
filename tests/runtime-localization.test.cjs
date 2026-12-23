@@ -62,7 +62,7 @@ test('engine-loading status changes language while its asynchronous load is pend
   engine(h); release(); await loading;
 });
 
-test('model preparation and ready status retain their phase and elapsed time on switches', async () => {
+test('model ready status stays concise in both languages; startup timing is available in app information', async () => {
   const h = setup(); engine(h); await h.run('waitOrt()');
   let release;
   const pendingModel = new Promise(resolve => { release = () => resolve({ inputNames: ['input'] }); });
@@ -75,7 +75,8 @@ test('model preparation and ready status retain their phase and elapsed time on 
   release(); await initializing;
   for (const lang of ['en', 'ja', 'en']) {
     language(h, lang);
-    assert.equal(h.get('runtimeText').textContent, lang === 'en' ? 'Ready — on-device / 137 ms' : '準備完了 — 端末内処理 / 137 ms');
+    assert.equal(h.get('runtimeText').textContent, lang === 'en' ? 'Matching ready' : '照合準備完了');
+    assert.equal(h.get('engineLoadTime').textContent, '137 ms');
     assert.equal(h.get('runtime').className, 'runtime ready');
   }
 });

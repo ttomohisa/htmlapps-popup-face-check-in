@@ -37,7 +37,7 @@ test('scanner/reception root locks remain unchanged and non-modal dialogs add no
 });
 
 test('shared dialog, result and confirmation geometry stays consistent', () => {
-  const geometry = rules.filter(rule => /dialog|\.(?:result-body|confirm-body|confirm-actions)\b/.test(rule.selector) && !rule.selector.includes(':has(dialog:modal)') && !rule.selector.startsWith('#helpDialog'))
+  const geometry = rules.filter(rule => /dialog|\.(?:result-body|confirm-body|confirm-actions)\b/.test(rule.selector) && !rule.selector.includes(':has(dialog:modal)') && !rule.selector.startsWith('#helpDialog') && !rule.selector.startsWith('.csv-roster'))
     .map(rule => [compact(rule.selector), compact(rule.body)]);
   assert.deepEqual(geometry, [
   [

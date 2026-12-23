@@ -16,18 +16,18 @@ Face matching runs locally in the browser. The app does not upload registration 
 
 GitHub Pages delivers the initial HTML. After it loads, face detection, feature extraction, matching, registration, history, and export are processed locally on your device. Runtime/model assets are embedded in the generated standalone HTML.
 
-[![Pop-up Face Check-in registration screen with English controls](assets/screenshot-en.png)](https://ttomohisa.github.io/htmlapps-popup-face-check-in/)
+[![Preview of names before importing a CSV](assets/screenshot-en.png)](https://ttomohisa.github.io/htmlapps-popup-face-check-in/)
 
 [Registration in Japanese](assets/screenshot.png) · [Check-in on a phone](assets/screenshot-mobile.png). The examples use fictional guests with no face data.
 
 ## Features
 
 - **Run reception without a server** — Face detection and matching stay in the browser, with no account, backend, analytics, or cloud database required.
-- **Register once and handle real reception flow** — Add participants in batches, keep up to three matching samples per person, search the list, and use manual check-in when face matching is difficult.
+- **Bring your roster** — Import names from one CSV column, add people by name, or register photos for camera check-in. People with the same name can stay on separate rows.
 - **Choose check-in or entry/exit tracking** — Record one-time attendance or repeated entry, exit, and re-entry events from the same app.
 - **Recover from mistakes safely** — Check-in cancellation, participant deletion, and matching-data removal use clear confirmation and Undo where recovery is safe.
 - **Carry registration data between devices** — Save encrypted `.popupface` registration files with password protection, then import them on another device without including attendance history.
-- **Keep retention explicit** — Choose today only, until the browser closes, or until manually deleted, with a dedicated command to remove all face-related data.
+- **Keep control of face data** — Choose how long to keep the roster. If a guest no longer wants face matching, remove their face data without losing their attendance history.
 
 ## Quick start
 
@@ -64,15 +64,33 @@ Then open the local URL printed by the script. `localhost` is treated as a secur
 ## Usage
 
 1. Select Japanese or English in the setup dialog, then choose **Check-in** or **Entry / exit**.
-2. Choose **Today only**, **Until the browser is closed**, or **Delete manually**. Review the handling precautions, select the acknowledgement, and start the session.
+2. Choose **Today only**, **Until the browser is closed**, or **Delete manually**. Review the handling precautions, select the acknowledgement, and start the session. Select the current retention period to change it later.
 3. Choose **By photo** or **By name** in Register. When adding a name that already exists, enter a group or ticket number to distinguish the guests. A participant registered with photos can have up to three matching samples; original registration photos are not retained by the app after processing.
 4. Open **Check in**. To use face matching, register at least one person by photo and start the camera. The app requires two consecutive matches before recording attendance. **Reception mode** opens a preflight check for the roster, matching engine, and camera.
-5. In manual reception, search for an attendee and record their attendance. If the name is missing, add the guest and then check them in. Choose Undo in the same dialog to correct the last record.
+5. Choose **Find by name** to record an attendee without the camera. If the name is missing, add the guest and then check them in. Choose Undo in the same dialog to correct the last record.
 6. Review recent activity and history. Search history by name, filter by All / Manual / Face matching, and check the shown/total count. Check-in or entry/exit records can be cancelled after confirmation, with Undo immediately afterward.
 7. Export all attendance history as CSV or JSON when needed. History filters affect only the displayed list; both exports always include every record in the session. These exports do not include face thumbnails or face-matching data.
 8. Open **History → Finish session** to review the full record count and optionally save a CSV. **Review data to delete** opens a separate confirmation for deleting the local roster and history. The app cannot delete exported files. Remove any CSV, JSON, or `.popupface` files you no longer need.
 
 Use the **?** in the header for instructions, data handling and app information. Expand **App information** at the end of Help for the version, app license and UTC build time. On a phone, use the bottom navigation to move between registration, the desk and the roster.
+
+### Import a list of names
+
+1. In **Register → By name**, choose **Import names from CSV** and select a CSV file.
+2. Check the encoding and whether the first row contains column titles, then select the column with attendee names. If an Excel CSV displays garbled Japanese, try Shift_JIS / Windows-31J.
+3. Review the preview and skipped rows before adding the names. Blank names are not imported. Identical names, including names already on the roster, stay separate rather than being merged. Add a group or ticket number afterward if staff need to tell people apart.
+
+The limit is 2 MiB, 1,000 data rows and 100 columns per file. Correct invalid names in the CSV before importing; names are not silently shortened.
+
+Only the selected name column is imported. The file and other columns, such as email or phone number, are not saved. Importing does not check anyone in or create face-matching data.
+
+### Stop face matching for one guest
+
+In **People**, find the guest and choose **Switch to name only**. Check the name in the confirmation. Choose **Delete face data** to continue. This removes their face thumbnail and all matching samples from the current roster, without removing their name, distinguishing detail, or attendance history. It can't be undone. You can still find and record them by name.
+
+New `.popupface` exports from this roster no longer contain that guest’s face data. Previously saved copies and copies on another device are unchanged. Remove outdated files where appropriate; replacing the roster with an earlier backup can restore face data from that file. Adding a backup skips IDs already on the current roster, but can restore face data for a guest who was removed from it.
+
+If another tab still shows the old roster, close it or reload it. A tab using the same browser storage cannot save an older roster over the removal. The change does not erase copies that are open or saved elsewhere.
 
 ### Check-in and Entry / Exit modes
 
@@ -101,7 +119,7 @@ Open **People** to see how many people are registered, how many have checked in 
 
 ### Participant list CSV
 
-Contains names only. It does **not** include face thumbnails, matching data, or attendance history.
+The CSV from **People → Name list** contains names only. It does **not** include face thumbnails, matching data, or attendance history. To add the names to another desk, use **Register → By name → Import names from CSV**.
 
 ### Encrypted `.popupface` registration file
 
@@ -110,6 +128,12 @@ The file carries participant names, IDs, registration times, optional group or t
 Choose a password of at least eight characters. The app uses Web Crypto to encrypt the file and does not store the password. On import, enter the password, check the preview, and select the retention period. **Add to current registration** keeps the current history and skips matching participant IDs. **Replace current registration** replaces the roster and clears its attendance history. Export any history you need first.
 
 Because `.popupface` files contain data that can be used to identify people, treat them as sensitive files. Avoid unnecessary sharing or long-term storage, and delete them when they are no longer needed.
+
+### Updating from v1.1.x
+
+On first launch, v1.2.0 updates the browser’s IndexedDB database without replacing existing roster records. If the app asks you to close other tabs, close any tabs running the older version and let the update finish. An older app cannot open the upgraded database in the same browser profile and origin.
+
+If you need to keep using v1.1.x, save an encrypted registration file from your current roster and export attendance separately before updating. In a separate browser profile, open the older version and import the registration file. The registration file formats have not changed; attendance exports are for reference, not for restoration.
 
 ## Publish with GitHub Pages
 
