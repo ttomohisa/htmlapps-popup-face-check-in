@@ -43,8 +43,11 @@ async function assertHeaderActionPalette(page, label) {
     assert.equal(css.color, 'rgb(32, 33, 31)', label + ': darker hover header action ' + selector);
     assert.equal(css.background, 'rgba(0, 0, 0, 0)', label + ': no hover fill ' + selector);
     await page.mouse.move(0, 0);
-    await page.keyboard.press('Tab');
-    await button.focus();
+    // Exercise the actual tab order; programmatic focus can inherit mouse modality.
+    for (let i = 0; i < 30; i++) {
+      await page.keyboard.press('Tab');
+      if (await button.evaluate(el => el === document.activeElement)) break;
+    }
     await waitForColor(selector, 'rgb(102, 105, 99)');
     css = await read(button);
     assert.ok(css.focusVisible && css.outline === 'solid' && parseFloat(css.outlineWidth) >= 2,
