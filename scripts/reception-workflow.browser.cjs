@@ -40,9 +40,14 @@ async function verify(browser, width, height, workflow) {
     assert.ok(await byId('view-people').evaluate(el => el.scrollWidth <= el.clientWidth + 1));
     await byId('helpBtn').click();
     assert.doesNotMatch(await byId('helpDialog').innerText(), /[ぁ-んァ-ヶ一-龯]/u);
-    const noticeFile = page.waitForEvent('download');
-    await byId('noticesDownload').click();
-    assert.equal(await fs.readFile(await (await noticeFile).path(), 'utf8'), await fs.readFile('THIRD_PARTY_NOTICES.md', 'utf8'));
+    const appInfo = byId('helpDialog').locator('details.build-details > summary');
+    await appInfo.click();
+    assert.ok(await byId('noticesDownload').isVisible(), 'App information reveals the third-party notices');
+    const [noticeFile] = await Promise.all([
+      page.waitForEvent('download'),
+      byId('noticesDownload').click()
+    ]);
+    assert.equal(await fs.readFile(await noticeFile.path(), 'utf8'), await fs.readFile('THIRD_PARTY_NOTICES.md', 'utf8'));
     await byId('helpClose').click();
     await nav('check');
     await byId('checkManualBtn').click();
