@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.2.0
+
+- Import a chosen name column from CSV with encoding and header controls, a preview, and a count of skipped rows. Keep identical names on separate roster entries and save no other columns.
+- Switch a photo-registered attendee to manual check-in without altering their attendance history. Remove their thumbnail and matching samples from the live roster and later exports.
+- Make the current retention period the settings control. Bring the count and the choice between camera and manual check-in together at the top of the desk, with a smaller standby preview.
+- Prevent stale copies in other tabs from writing removed face data back to the shared roster. The browser database gains a metadata store on upgrade; roster records and registration file formats are unchanged. v1.1.x cannot directly open an upgraded database.
+- Update the Japanese and English guides and screenshots.
+
+## 1.1.2
+
+- Use radio rows for reception and retention settings, and replace the desktop row of tab buttons with an underlined navigation bar. Keep file selection available alongside photo drag-and-drop.
+- Keep the full app title visible on narrow screens. Move the version into Help alongside the app license and the UTC build time.
+- Show name-only guests without empty photo tiles. Clarify that photo registration keeps a thumbnail and matching data, not the original image.
+- Update the bilingual guides and screenshots for the desktop and phone layouts. Existing rosters, attendance history and registration file formats remain compatible.
+
 ## 1.1.1
 
 - Prepare SFace INT8 with only the image input to prevent 144 ONNX Runtime initializer warnings at startup. The weights, 128-dimensional output and roster compatibility are unchanged.

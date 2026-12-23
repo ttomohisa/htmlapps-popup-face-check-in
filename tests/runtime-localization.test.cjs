@@ -7,7 +7,7 @@ const { harness, source, element } = require('./helpers/app-harness.cjs');
 function setup() {
   const h = harness();
   const translated = [];
-  for (const [selector, el] of [['class="brand-meta"', element()], ['id="runtimeText"', h.get('runtimeText')]]) {
+  for (const [selector, el] of [['class="intro-copy"', element()], ['id="runtimeText"', h.get('runtimeText')]]) {
     const match = source.match(new RegExp(`<[^>]*${selector}[^>]*>([^<]*)`));
     assert.ok(match);
     el.textContent = match[1];
@@ -42,11 +42,11 @@ test('ORT uses a document-relative absolute URL in development and embedded URLs
   assert.equal(h.context.window.ort.env.wasm.wasmPaths, embedded);
 });
 
-test('subtitle and initial preparation status follow repeated JA/EN switches', () => {
+test('intro and initial preparation status follow repeated JA/EN switches', () => {
   const h = setup();
   for (const lang of ['en', 'ja', 'en']) {
     language(h, lang);
-    assert.equal(h.subtitle.textContent, lang === 'en' ? 'Temporary, on-device face matching for events and gatherings' : 'イベントや集まりの受付向け・一時利用・端末内完結の顔照合ツール');
+    assert.equal(h.subtitle.textContent, lang === 'en' ? 'Record check-ins, entries, and exits by face or by name.' : '顔照合または名前で、参加者の受付・入退場を記録できます。');
     assert.equal(h.get('runtimeText').textContent, lang === 'en' ? 'Preparing face matching…' : '顔照合の準備をしています…');
   }
 });
@@ -62,7 +62,7 @@ test('engine-loading status changes language while its asynchronous load is pend
   engine(h); release(); await loading;
 });
 
-test('model preparation and ready status retain their phase and elapsed time on switches', async () => {
+test('model ready status stays concise in both languages; startup timing is available in app information', async () => {
   const h = setup(); engine(h); await h.run('waitOrt()');
   let release;
   const pendingModel = new Promise(resolve => { release = () => resolve({ inputNames: ['input'] }); });
@@ -75,7 +75,8 @@ test('model preparation and ready status retain their phase and elapsed time on 
   release(); await initializing;
   for (const lang of ['en', 'ja', 'en']) {
     language(h, lang);
-    assert.equal(h.get('runtimeText').textContent, lang === 'en' ? 'Ready — on-device / 137 ms' : '準備完了 — 端末内処理 / 137 ms');
+    assert.equal(h.get('runtimeText').textContent, lang === 'en' ? 'Matching ready' : '照合準備完了');
+    assert.equal(h.get('engineLoadTime').textContent, '137 ms');
     assert.equal(h.get('runtime').className, 'runtime ready');
   }
 });

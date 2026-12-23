@@ -48,9 +48,19 @@ function element(tag) {
 }
 for (const target of targets) {
   const html = fs.readFileSync(path.resolve(root, target), 'utf8');
-  test(`${target}: three-part header version matches app metadata`, () => {
+  test(`${target}: Help and footer report the app version; header is version-free`, () => {
     assert.match(config.version, /^\d+\.\d+\.\d+$/);
-    assert.equal(html.match(/class="(?:version-badge|version)"[^>]*>([^<]+)/)?.[1], `v${config.version}`);
+    const header = html.match(/<header\b[\s\S]*?<\/header>/)[0];
+    assert.doesNotMatch(header, /class="(?:version-badge|version)"|v\d+\.\d+\.\d+/);
+    assert.equal(html.match(/id="buildVersion">([^<]+)/)?.[1], config.version);
+    assert.equal(html.match(/id="footerVersion">([^<]+)/)?.[1], 'v' + config.version);
+    const stamp = html.match(/id="builtAt" data-build-utc="([^"]+)"/)?.[1];
+    if (target.startsWith('src/')) assert.equal(stamp, '__BUILD_UTC__');
+    else {
+      const report = JSON.parse(fs.readFileSync(path.join(root, 'dist/build-size-report.json'), 'utf8'));
+      assert.equal(stamp, report.builtAtUtc);
+      assert.match(stamp, /^\d{4}-\d{2}-\d{2}T.*Z$/);
+    }
     if (popup) assert.ok(html.includes(`app:'Pop-up Face Check-in',version:'${config.version}'`), 'history export app version matches');
     if (!video && !popup && !target.startsWith('src/')) {
       const start = html.search(/const APP_CONFIG\s*=/);

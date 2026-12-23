@@ -13,4 +13,13 @@ if($html -match "connect-src\s+(?:'self'|https?:)"){throw 'Standalone HTML must 
 if($html -match '<script\s+src='){throw 'Standalone HTML must not contain an external script src.'}
 if($html -match 'assets/ort\.wasm\.min\.js'){throw 'Standalone HTML still references the local ORT script.'}
 if($html -match 'https?://[^"'' ]+\.(?:js|wasm|onnx)'){throw 'Standalone HTML contains an external runtime asset URL.'}
+$stamp = [regex]::Match($html, 'data-build-utc="(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{7}Z)"')
+if (-not $stamp.Success -or $html.Contains('__BUILD_UTC__')) { throw 'Missing real UTC build time in standalone Help.' }
+$defaultOutput = Join-Path $Root 'dist\index.html'
+if ((Test-Path -LiteralPath $defaultOutput -PathType Leaf) -and (Get-Item -LiteralPath $Path).FullName -eq (Get-Item -LiteralPath $defaultOutput).FullName) {
+  $report = Get-Content -Raw -Encoding UTF8 (Join-Path $Root 'dist\build-size-report.json')
+  # Compare the text, since newer ConvertFrom-Json versions may parse ISO dates automatically.
+  $reported = [regex]::Match($report, '"builtAtUtc"\s*:\s*"([^"]+)"')
+  if (-not $reported.Success -or $reported.Groups[1].Value -cne $stamp.Groups[1].Value) { throw 'Help and build report timestamps differ.' }
+}
 Write-Host '[OK] Standalone verification passed.' -ForegroundColor Green

@@ -248,12 +248,29 @@ test('removing an extra photo and undoing it preserve the saved vectors on failu
 
 test('a synchronous failure staging a persistent snapshot aborts its pending clear', async () => {
   const h = harness();
-  let aborted = false;
-  h.context.failingTransaction = { objectStore: () => ({ clear() {}, put() { throw Error('Failed to stage record'); } }),
-    abort() { aborted = true; } };
+  const steps = [];
+  h.context.failingTransaction = {
+    objectStore(name) {
+      if (name === 'rosterPrivacy') return { get(key) {
+        assert.equal(key, 'faceRemovalEpoch');
+        const request = { result: undefined }; // No removals yet; the expected epoch is null.
+        queueMicrotask(() => { steps.push('epoch read'); request.onsuccess(); });
+        return request;
+      } };
+      assert.equal(name, 'persons');
+      return {
+        clear() { steps.push('clear staged'); },
+        put() { steps.push('put failed'); throw Error('Failed to stage record'); }
+      };
+    },
+    abort() {
+      steps.push('aborted');
+      queueMicrotask(() => this.onabort());
+    }
+  };
   h.run('db={transaction:()=>failingTransaction}');
   await assert.rejects(h.run("tx('readwrite', store => { store.clear(); store.put({}); })"), /Failed to stage record/);
-  assert.equal(aborted, true);
+  assert.deepEqual(steps, ['epoch read', 'clear staged', 'put failed', 'aborted']);
 });
 
 test('canceling a pending decryption keeps its roster out of a later import', async () => {

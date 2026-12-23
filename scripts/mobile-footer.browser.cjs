@@ -3,13 +3,11 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url'),{chromium}=require('playwright');
 const cfg={"slug": "popup-face-check-in", "bp": 640, "footer": "body > .app-footer", "badge": "[data-ja=\"\u5b8c\u5168\u30ed\u30fc\u30ab\u30eb\u51e6\u7406\"]", "nav": "#appMobileBottomBar", "open": "#helpBtn", "lang": "#langBtn", "head": ".dialog-head", "end": "#helpDialog .dialog-body > :last-child"};
 
-async function assertHeaderVersionFits(page, width, height, label) {
-  const expected = 'v' + JSON.parse(fs.readFileSync(path.resolve('app.config.json'), 'utf8')).version;
-  const version = page.locator('.app-header .version-badge, .app-header .version');
-  assert.equal(await version.count(), 1, label + ': one header version');
-  assert.equal((await version.textContent()).trim(), expected, label + ': current version');
-  assert.equal(await version.isVisible(), true, label + ': header version visible');
-  const box = await version.evaluate(el => {
+async function assertHeaderTitleFits(page, width, height, label) {
+  assert.equal(await page.locator('.app-header .version-badge, .app-header .version').count(), 0, label + ': no header version');
+  const title = page.locator('.app-header .brand-title');
+  assert.equal(await title.textContent(), 'Pop-up Face Check-in');
+  const box = await title.evaluate(el => {
     const range = document.createRange(); range.selectNodeContents(el); const r = range.getBoundingClientRect();
     let left = 0, right = innerWidth, top = 0, bottom = innerHeight;
     for (let p = el; p; p = p.parentElement) {
@@ -21,7 +19,31 @@ async function assertHeaderVersionFits(page, width, height, label) {
     return { x:r.left, y:r.top, right:r.right, bottom:r.bottom, width:r.width, height:r.height, left, clipRight:right, top, clipBottom:bottom,
       overlapsActions: r.left < actions.right && r.right > actions.left && r.top < actions.bottom && r.bottom > actions.top };
   });
-  assert.ok(box.width > 0 && box.height > 0 && box.x >= box.left - .5 && box.right <= box.clipRight + .5 && box.y >= box.top - .5 && box.bottom <= box.clipBottom + .5 && !box.overlapsActions, label + ': full version glyphs fit viewport/ancestor clips without action overlap ' + JSON.stringify(box));
+  assert.ok(box.width > 0 && box.height > 0 && box.x >= box.left - .5 && box.right <= box.clipRight + .5 && box.y >= box.top - .5 && box.bottom <= box.clipBottom + .5 && !box.overlapsActions, label + ': full title glyphs fit viewport/ancestor clips without action overlap ' + JSON.stringify(box));
+}
+
+async function assertHeaderActionPalette(page, label) {
+  const read = locator => locator.evaluate(button => {
+    const css = getComputedStyle(button);
+    return { color: css.color, background: css.backgroundColor };
+  });
+  const waitForColor = (selector, color) => page.waitForFunction(
+    ([selector, color]) => getComputedStyle(document.querySelector(selector)).color === color, [selector, color]);
+  for (const selector of [cfg.lang, cfg.open]) {
+    const button = page.locator(selector);
+    await page.mouse.move(0, 0);
+    await waitForColor(selector, 'rgb(102, 105, 99)');
+    let css = await read(button);
+    assert.equal(css.color, 'rgb(102, 105, 99)', label + ': neutral header action ' + selector);
+    assert.equal(css.background, 'rgba(0, 0, 0, 0)', label + ': transparent header action ' + selector);
+    await button.hover();
+    await waitForColor(selector, 'rgb(32, 33, 31)');
+    css = await read(button);
+    assert.equal(css.color, 'rgb(32, 33, 31)', label + ': darker hover header action ' + selector);
+    assert.equal(css.background, 'rgba(0, 0, 0, 0)', label + ': no hover fill ' + selector);
+    await page.mouse.move(0, 0);
+    await waitForColor(selector, 'rgb(102, 105, 99)');
+  }
 }
 
 async function main(){const evidence=path.resolve(process.env.BROWSER_EVIDENCE_DIR || 'test-results/mobile-footer');fs.mkdirSync(evidence,{recursive:true});const browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL || undefined});
@@ -35,19 +57,35 @@ page.on('request',r=>{if(/^https?:/.test(r.url()))requests.push(r.url())});
 try{await page.goto(pathToFileURL(path.resolve(file)).href);await page.locator(cfg.open).waitFor();
 if(cfg.slug==='popup-face-check-in'){await page.locator('#sessionDialog').waitFor();await page.locator('#privacyAck').check();await page.locator('#sessionStartBtn').click();await page.locator('#sessionDialog').waitFor({state:'hidden'});await page.locator('#runtime.ready').waitFor({timeout:60000});}
 if(await page.locator('html').getAttribute('lang')!==language)await page.locator(cfg.lang).click();
-await assertHeaderVersionFits(page, width, height, label);
+await assertHeaderTitleFits(page, width, height, label);
+if (cfg.slug==='popup-face-check-in' && [320, 1360].includes(width)) await assertHeaderActionPalette(page, label);
+if (width === 320) {
+  await page.locator(cfg.nav+' [data-view="check"]').click();
+  const measured = await page.evaluate(() => ({page:document.documentElement.scrollWidth,viewport:innerWidth,panels:[...document.querySelectorAll('#view-check .check-layout > .workspace')].map(el=>el.getBoundingClientRect().right)}));
+  assert.ok(measured.page <= measured.viewport && measured.panels.every(right=>right<=measured.viewport+0.5),label+': camera and results fit the desk '+JSON.stringify(measured));
+  await page.locator(cfg.nav+' [data-view="register"]').click();
+}
+
 if(file==='dist/index.html'&&[1360,320,360,390].includes(width))await page.screenshot({path:path.join(evidence,`main-${language}-${width}.png`)});
 assert.equal(await page.locator('#helpBtn').getAttribute('aria-label'),language==='ja'?'使い方と注意事項':'How to use and precautions',label+': Help accessible name');
 const helpSymbol=await page.locator('#helpBtn use').getAttribute('href');
 assert.match(await page.locator(helpSymbol+' path').first().getAttribute('d'),/a2\.35/,label+': question hook');
 const helpDot=page.locator(helpSymbol+' circle[cy="17"]');assert.equal(await helpDot.count(),1,label+': bottom dot');assert.equal(await helpDot.getAttribute('fill'),'currentColor');assert.ok(Number(await helpDot.getAttribute('r'))>=.8,label+': visible dot radius');
 assert.equal((await page.locator(cfg.badge).textContent()).trim(),language==='en'?'Fully local processing':'完全ローカル処理',label+': canonical badge');
+assert.equal(await page.locator(cfg.badge).isVisible(), width > cfg.bp, label + ': local badge visibility');
 if(await page.locator(cfg.badge).isVisible()){const r=await page.locator(cfg.badge).boundingBox();assert.ok(r&&r.x>=0&&r.x+r.width<=width,label+': visible badge fits');}
 assert.equal(await page.locator(cfg.footer).isVisible(),width>cfg.bp,label+': informational footer');assert.equal(await page.locator(cfg.nav).isVisible(),width<=600,label+': functional controls');if(width<=600){const r=await page.locator(cfg.nav).boundingBox();assert.ok(r&&r.x>=0&&r.x+r.width<=width&&r.y>=0&&r.y+r.height<=height,label+': functional bar fits viewport');}
 if(cfg.slug==='text-inspector'){await page.locator('#textInput').fill('Synthetic local text.');assert.equal(await page.locator('#textInput').inputValue(),'Synthetic local text.');}
 if(cfg.slug==='pomodoro-timer'&&width<=cfg.bp){await page.locator('#mobileToggleButton').click();await page.locator('#mobileToggleButton').click();assert.match(await page.locator('#timerTime').textContent(),/\d+:\d+/);}
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),label+': page width');
 await page.locator(cfg.open).click();const body=page.locator('#helpDialog .dialog-body');const headerBefore=await page.locator('#helpDialog .dialog-head').boundingBox();
+const about = page.locator('#helpDialog .build-details');
+await about.locator(':scope > summary').focus();
+await page.keyboard.press('Enter');
+assert.equal(await about.getAttribute('open'), '', label + ': keyboard opens App information');
+assert.equal(await page.locator('#helpDialog').isVisible(), true, label + ': keyboard keeps Help open');
+assert.equal(await page.locator('#buildVersion').textContent(), JSON.parse(fs.readFileSync('app.config.json')).version);
+assert.match(await page.locator('#builtAt').textContent(), /^\d{4}-.*Z$/);
 await body.evaluate(e=>{e.scrollTop=e.scrollHeight});
 assert.ok(await body.evaluate(e=>e.scrollHeight<=e.clientHeight||e.scrollTop>0),label+': Help body scrolls');
 assert.deepEqual(await page.locator('#helpDialog .dialog-head').boundingBox(),headerBefore,label+': Help heading stays in place');

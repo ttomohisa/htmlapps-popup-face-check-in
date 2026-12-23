@@ -84,6 +84,11 @@ function New-PayloadInfo(
 
 New-Item -ItemType Directory -Force $Dist | Out-Null
 $html = Get-Content $Template -Raw -Encoding UTF8
+# Use one real instant for the offline Help and its build report.
+$builtAtUtc = [DateTime]::UtcNow.ToString('o', [Globalization.CultureInfo]::InvariantCulture)
+$buildMarker = '__BUILD_UTC__'
+if (-not $html.Contains('data-build-utc="__BUILD_UTC__"')) { throw 'Missing build timestamp marker in the Help template.' }
+$html = $html.Replace($buildMarker, $builtAtUtc)
 $notices = [Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $Root 'THIRD_PARTY_NOTICES.md')))
 $html = $html.Replace('href="../THIRD_PARTY_NOTICES.md"', ('href="data:text/plain;charset=utf-8;base64,' + $notices + '"'))
 $ortJs = Get-Content (Join-Path $Assets 'ort.wasm.min.js') -Raw -Encoding UTF8
@@ -182,7 +187,7 @@ foreach ($info in @($ortWasmInfo,$ortMjsInfo,$yunetInfo,$sfaceInfo)) {
 $report = [PSCustomObject]@{
   app = 'Pop-up Face Check-in'
   version = [string]((Get-Content -Raw -Encoding UTF8 (Join-Path $Root 'app.config.json') | ConvertFrom-Json).version)
-  builtAtUtc = [DateTime]::UtcNow.ToString('o')
+  builtAtUtc = $builtAtUtc
   output = 'dist/index.html'
   outputBytes = [int64]$outBytes
   outputMiB = $outMiB

@@ -37,7 +37,7 @@ test('scanner/reception root locks remain unchanged and non-modal dialogs add no
 });
 
 test('shared dialog, result and confirmation geometry stays consistent', () => {
-  const geometry = rules.filter(rule => /dialog|\.(?:result-body|confirm-body|confirm-actions)\b/.test(rule.selector) && !rule.selector.includes(':has(dialog:modal)') && !rule.selector.startsWith('#helpDialog'))
+  const geometry = rules.filter(rule => /dialog|\.(?:result-body|confirm-body|confirm-actions)\b/.test(rule.selector) && !rule.selector.includes(':has(dialog:modal)') && !rule.selector.startsWith('#helpDialog') && !rule.selector.startsWith('.csv-roster'))
     .map(rule => [compact(rule.selector), compact(rule.body)]);
   assert.deepEqual(geometry, [
   [
@@ -107,6 +107,14 @@ test('shared dialog, result and confirmation geometry stays consistent', () => {
   [
     ".file-dialog-summary",
     "grid-template-columns:1fr1fr"
+  ],
+  [
+    ".header-btn,.header-btn.icon-only,.dialog-close",
+    "width:44px;height:44px;min-width:44px"
+  ],
+  [
+    ".license-text,.dialog-body.license-text",
+    "margin:0014px;padding:02px;color:var(--muted);font-family:inherit;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;"
   ]
 ]);
 });
