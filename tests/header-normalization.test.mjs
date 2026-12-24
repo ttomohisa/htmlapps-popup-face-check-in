@@ -108,7 +108,7 @@ for (const target of targets) {
         assert.equal(el.title, destination, `${id} title`);
         assert.equal(el.getAttribute('aria-label'), destination, `${id} accessible name`);
       }
-      const help = video ? pair('使い方と注意事項', 'How to use & notes') : popup ? pair('使い方と注意事項', 'How to use and precautions') : translate('helpTitle');
+      const help = video ? pair('使い方と注意事項', 'How to use & notes') : popup ? pair('使い方と注意事項', 'How to use & notes') : translate('helpTitle');
       for (const id of helpIds) {
         assert.equal(get(id).title, help, `${id} title`);
         assert.equal(get(id).getAttribute('aria-label'), help, `${id} accessible name`);
