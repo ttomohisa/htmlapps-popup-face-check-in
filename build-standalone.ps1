@@ -84,6 +84,7 @@ function New-PayloadInfo(
 
 New-Item -ItemType Directory -Force $Dist | Out-Null
 $html = Get-Content $Template -Raw -Encoding UTF8
+$html = & (Join-Path $Root 'scripts/expand-app-info.ps1') -Template $html
 # Use one real instant for the offline Help and its build report.
 $builtAtUtc = [DateTime]::UtcNow.ToString('o', [Globalization.CultureInfo]::InvariantCulture)
 $buildMarker = '__BUILD_UTC__'

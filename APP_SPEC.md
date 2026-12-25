@@ -101,3 +101,11 @@ Current stable Chromium / Firefox / Safari on desktop and mobile. Camera use req
 - Help opens from the question-mark button. The close button, Escape and a click outside the dialog close it; clicking inside does not. The heading and close control stay in view as the body scrolls. Closing Help returns focus to its opener.
 - At the end of Help, the expandable 「アプリ情報」 / “App information” section shows the app version, the MIT license of the app itself and the UTC timestamp set when this HTML was built. Keep the bundled third-party license notices available offline.
 - The desktop local-processing label reads 「完全ローカル処理」 / “Fully local processing”. On phones, hide this label and the informational footer, not the navigation used to register people, run the desk and view records.
+
+## 保存版のアプリ情報
+
+- ヘッダーにはアプリ名、言語切替、ヘルプを置く。バージョン、本体ライセンス、GitHubリンクはPCのフッターに置き、幅820px以下ではこのフッターを隠す。編集や保存に使う操作は引き続き表示する。
+- ヘルプの末尾には、最初は閉じた「アプリ情報」を置く。版、生成日時（UTC）、本体ライセンスの原文、ソースコードの入手先をオフラインで参照できるようにする。
+- バージョン情報のコピーには公開情報だけを含める。入力内容とファイル名を除き、クリップボードが使えない場合は手動でコピーできるようにする。
+- 配布する依存物を変更するときは著作権表示、原文、変更表示、ソース提供条件を確認する。`src/app-info.json` の同梱文書とハッシュを確認し、`scripts/expand-app-info.ps1` でビルド時に組み込む。
+- 保存したHTMLをネットワークのない状態で開き、日英の切り替え、狭い幅での操作、ライセンスの末尾、キーボード操作、ヘルプを閉じた後のフォーカスを確認する。

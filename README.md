@@ -72,7 +72,7 @@ Then open the local URL printed by the script. `localhost` is treated as a secur
 7. Export all attendance history as CSV or JSON when needed. History filters affect only the displayed list; both exports always include every record in the session. These exports do not include face thumbnails or face-matching data.
 8. Open **History → Finish session** to review the full record count and optionally save a CSV. **Review data to delete** opens a separate confirmation for deleting the local roster and history. The app cannot delete exported files. Remove any CSV, JSON, or `.popupface` files you no longer need.
 
-Use the **?** in the header for instructions, data handling and app information. Expand **App information** at the end of Help for the version, app license and UTC build time. On a phone, use the bottom navigation to move between registration, the desk and the roster.
+Use the **?** in the header for instructions, data handling and app information. Expand **About this app** at the end of Help for the version, app license and UTC build time. On a phone, use the bottom navigation to move between registration, the desk and the roster.
 
 ### Import a list of names
 
@@ -233,3 +233,7 @@ Licensed under the [MIT License](LICENSE).
 ## Regression validation
 
 Use Node.js 22 or later and PowerShell for repository validation. After building both `dist/index.html` and `popup-face-check-in.html`, run `node scripts/test-regressions.cjs`. The gate runs all source tests and the application regressions against both release copies, failing on any test or missing prerequisite. `--source-only` runs the complete source suite without rebuilding. The standalone build remains Node-free. Verify scrolling, touch, focus, and camera behavior in a real browser. For offline release checks, follow [VERIFY_OFFLINE.md](VERIFY_OFFLINE.md).
+
+## Version and licensing
+
+In Help, open **About this app** for the version, UTC build time, full app license and source address. This works even in a saved HTML file with no connection. **Copy version info** copies only public build details. Input and filenames stay out of the clipboard. Review the separate credits and licenses for bundled software or assets.

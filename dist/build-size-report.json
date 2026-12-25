@@ -1,10 +1,10 @@
 {
   "app": "Pop-up Face Check-in",
   "version": "1.2.0",
-  "builtAtUtc": "2026-12-24T22:49:44.3895245Z",
+  "builtAtUtc": "2026-12-25T08:26:50.1561037Z",
   "output": "dist/index.html",
-  "outputBytes": 14205481,
-  "outputMiB": 13.5,
+  "outputBytes": 14562488,
+  "outputMiB": 13.9,
   "runtimeNetworkBlocked": true,
   "assets": [
     {

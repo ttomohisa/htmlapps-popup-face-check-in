@@ -12,7 +12,12 @@ foreach($token in @("connect-src blob:;","window.__FACE_CHECK_EMBEDDED__=true","
 if($html -match "connect-src\s+(?:'self'|https?:)"){throw 'Standalone HTML must not allow network connect-src origins; only blob: is permitted for the embedded WASM runtime.'}
 if($html -match '<script\s+src='){throw 'Standalone HTML must not contain an external script src.'}
 if($html -match 'assets/ort\.wasm\.min\.js'){throw 'Standalone HTML still references the local ORT script.'}
-if($html -match 'https?://[^"'' ]+\.(?:js|wasm|onnx)'){throw 'Standalone HTML contains an external runtime asset URL.'}
+# The upstream notices include package URLs. Exclude only their exact HTML-encoded text.
+$notice = [IO.File]::ReadAllText((Join-Path $Root 'THIRD_PARTY_NOTICES.md')).Trim().Replace("`r`n", "`n")
+$noticeBlock = '<pre>' + [Net.WebUtility]::HtmlEncode($notice) + '</pre>'
+$runtime = $html.Replace("`r`n", "`n")
+if (!$runtime.Contains($noticeBlock)) { throw 'The standalone file must include the original notices.' }
+if($runtime.Replace($noticeBlock,'') -match 'https?://[^"'' ]+\.(?:js|wasm|onnx)'){throw 'Standalone HTML contains an external runtime asset URL.'}
 $stamp = [regex]::Match($html, 'data-build-utc="(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{7}Z)"')
 if (-not $stamp.Success -or $html.Contains('__BUILD_UTC__')) { throw 'Missing real UTC build time in standalone Help.' }
 $defaultOutput = Join-Path $Root 'dist\index.html'

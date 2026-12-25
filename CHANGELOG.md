@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
+- Add a version-only copy action with a manual fallback when clipboard access is denied.
+
 ## 1.2.0
 
 - Import a chosen name column from CSV with encoding and header controls, a preview, and a count of skipped rows. Keep identical names on separate roster entries and save no other columns.
