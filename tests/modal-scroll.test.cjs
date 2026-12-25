@@ -115,6 +115,10 @@ test('shared dialog, result and confirmation geometry stays consistent', () => {
   [
     ".license-text,.dialog-body.license-text",
     "margin:0014px;padding:02px;color:var(--muted);font-family:inherit;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;"
+  ],
+  [
+    '[data-bk-panel="help"].dialog-body,[data-bk-panel="help"].help-body',
+    'flex:11auto;min-height:0;overscroll-behavior:contain'
   ]
 ]);
 });
