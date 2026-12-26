@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 - 2026-12-26
+
+- Choosing and retrying registration or check-in photos now uses the visible picker for keyboard input. Tab skips invisible controls. Enter or Space opens the picker once.
+
 ## Unreleased
 
 - Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
