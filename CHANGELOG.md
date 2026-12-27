@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.2 - 2026-12-27
+
+- Assistive technology can announce status messages.
+
 ## 1.2.1 - 2026-12-26
 
 - Choosing and retrying registration or check-in photos now uses the visible picker for keyboard input. Tab skips invisible controls. Enter or Space opens the picker once.

@@ -241,3 +241,7 @@ In Help, open **About this app** for the version, UTC build time, full app licen
 ## v1.2.1
 
 Choosing and retrying registration or check-in photos now uses the visible picker for keyboard input. Tab skips invisible controls. Enter or Space opens the picker once.
+
+## v1.2.2
+
+Assistive technology can announce status messages.

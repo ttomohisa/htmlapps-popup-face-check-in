@@ -113,3 +113,7 @@ Current stable Chromium / Firefox / Safari on desktop and mobile. Camera use req
 ## v1.2.1 — 操作要件
 
 登録・照合写真の選択と再選択で、Tab移動が画面に見える選択操作だけに止まります。Enter・Spaceでファイルを選べます。
+
+## v1.2.2 — 操作要件
+
+操作結果の通知を支援技術で受け取れるようにしました。
